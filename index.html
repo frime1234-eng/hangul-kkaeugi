@@ -557,6 +557,15 @@ button:focus-visible{ outline: 3px solid var(--acc); outline-offset: 2px; }
   .opt-word{ font-size: 24px; }
   .finish-card{ max-width: 620px; margin: 14px auto 0; }
 }
+/* 1024 가로처럼 폭이 좀더 좁은 태블릿: 보상 칩을 더 조밀하게 */
+@media (min-width: 900px) and (max-width: 1179px){
+  .rc-state{ display: none; }
+  .rc-emoji{ font-size: 16px; }
+  .rc-name{ font-size: 11.5px; }
+  .reward-chip{ padding: 4px 5px; gap: 3px; }
+  .board-grid{ grid-template-columns: repeat(12, minmax(0, 30px)); }
+  .board-head{ font-size: 11px; }
+}
 @media (prefers-reduced-motion: reduce){
   *, *::before, *::after{ animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
