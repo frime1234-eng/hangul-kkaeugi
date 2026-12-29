@@ -575,6 +575,7 @@ button:focus-visible{ outline: 3px solid var(--acc); outline-offset: 2px; }
 .bar-title{ line-height:1.25; }
 
 /* ===== 다음 버튼 강조 + 통통 튀는 배지 ===== */
+.nav-btn{ white-space:nowrap; }
 .next-wrap{ flex:1; position:relative; display:flex; min-width:0; }
 .next-wrap .nav-btn{ width:100%; }
 .next-wrap.hot{ animation: nextBounce 1s ease-in-out infinite; }
@@ -762,7 +763,12 @@ button:focus-visible{ outline: 3px solid var(--acc); outline-offset: 2px; }
   .s3-wrap .card-side .btn.big{ min-height:52px; font-size:20px; padding:8px 26px; min-width:200px; }
   .s3-wrap .s3-trace{ gap:6px; padding:12px 14px 12px; justify-content:center; }
   #traceCanvas3{ width:min(100%, calc(100dvh - 316px), 410px); max-width:410px; }
-  .s3-wrap .nav-row{ max-width:760px; width:100%; margin:22px auto 0; }
+  .s3-wrap .nav-row{ max-width:760px; width:100%; margin:30px auto 0; }
+  /* 4단계: 다음 배지가 버튼 위에 들어갈 자리 */
+  .s4-wrap .nav-row{ max-width:760px; width:100%; margin:34px auto 0; }
+  /* 5단계: 정답 뒤 나타나는 다음 문제 버튼 */
+  .s5-next-row{ max-width:760px; width:100%; margin:18px auto 0; }
+  .s5-next-row[hidden]{ display:none; }
 
   /* 6단계 */
   .s6-tabs .tab{ min-height:50px; font-size:20px; }
@@ -788,6 +794,10 @@ button:focus-visible{ outline: 3px solid var(--acc); outline-offset: 2px; }
   .s6-board{ min-height:46px; padding:4px 12px; }
   .s6-board-text{ font-size:30px; }
   .s6-note{ margin-top:6px; font-size:12px; }
+}
+@media (max-width: 420px){
+  .tabs-4 .tab{ font-size:15px; }
+  .tab-n{ font-size:10px; }
 }
 
 </style>
