@@ -28,6 +28,23 @@
   async function traces(W, canvas, n, gap){
     for (var i = 0; i < n; i++){ drawAll(W, canvas); if (i < n - 1) await sleep(gap || 1080); }
   }
+  function traceGuide(W, D){
+    var p = D.querySelector('.stroke-svg .sb-path');
+    if (!p) return;
+    var d = p.getAttribute('d') || '';
+    var nums = d.match(/-?[0-9.]+/g) || [];
+    var pts = [];
+    for (var i = 0; i + 1 < nums.length; i += 2) pts.push([+nums[i], +nums[i + 1]]);
+    if (!pts.length) return;
+    var canvas = D.querySelector('#traceCanvas');
+    var r = canvas.getBoundingClientRect();
+    function pe(type, pt){
+      canvas.dispatchEvent(new W.MouseEvent(type, { bubbles: true, cancelable: true, clientX: r.left + pt[0] / 300 * r.width, clientY: r.top + pt[1] / 300 * r.height }));
+    }
+    pe('pointerdown', pts[0]);
+    for (var k = 1; k < pts.length; k++) pe('pointermove', pts[k]);
+    pe('pointerup', pts[pts.length - 1]);
+  }
   async function main(){
     await load('./index.html?shots=' + Date.now());
     await sleep(450);
@@ -41,14 +58,15 @@
     if (go === 's1'){
       click($(D, '[data-act="go"][data-stage="1"]'));
       await sleep(700);
-      await traces(W, $(D, '#traceCanvas'), 5, 1080);
+      for (var t = 0; t < 5; t++){ traceGuide(W, D); if (t < 4) await sleep(1080); }
       await sleep(650);
     } else if (go === 's1mid'){
       click($(D, '[data-act="go"][data-stage="1"]'));
       await sleep(700);
-      await traces(W, $(D, '#traceCanvas'), 1, 1080);
-      drawAll(W, $(D, '#traceCanvas'));
-      await sleep(260);
+      traceGuide(W, D);
+      await sleep(1080);
+      traceGuide(W, D);
+      await sleep(240);
     } else if (go === 's2'){
       click($(D, '[data-act="go"][data-stage="2"]'));
       await sleep(400);
@@ -56,21 +74,25 @@
       click($(D, '.tile[data-act="s2-v"][data-i="0"]'));
       await sleep(850);
       await traces(W, $(D, '#traceCanvas2'), 5, 1080);
-      await sleep(650);
+      await sleep(350);
+      click($(D, '[data-act="s2-clear"]'));
+      await sleep(250);
     } else if (go === 's3'){
       click($(D, '[data-act="go"][data-stage="3"]'));
       await sleep(500);
       await traces(W, $(D, '#traceCanvas3'), 5, 1080);
-      await sleep(650);
+      await sleep(350);
+      click($(D, '[data-act="s3-clear"]'));
+      await sleep(250);
     } else if (go === 's6'){
       click($(D, '[data-act="go"][data-stage="6"]'));
       await sleep(600);
       click($(D, '.s6-chip[data-text="고양이"]'));
       await sleep(400);
-      await traces(W, $(D, '#traceCanvas6'), 1, 0);
-      await sleep(1040);
       drawAll(W, $(D, '#traceCanvas6'));
-      await sleep(260);
+      await sleep(1080);
+      drawAll(W, $(D, '#traceCanvas6'));
+      await sleep(1080);
     } else if (go === 's6combo'){
       click($(D, '[data-act="go"][data-stage="6"]'));
       await sleep(500);
