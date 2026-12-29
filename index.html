@@ -596,6 +596,7 @@ button:focus-visible{ outline: 3px solid var(--acc); outline-offset: 2px; }
 .next-badge::after{ content:''; position:absolute; left:50%; bottom:-8px; transform:translateX(-50%); border:7px solid transparent; border-top-color:#FFC53D; border-bottom:0; }
 @keyframes badgeBob{ 0%,100%{ transform:translateX(-50%) translateY(0) rotate(-2deg); } 50%{ transform:translateX(-50%) translateY(-6px) rotate(2deg); } }
 .nav-row{ position:relative; }
+.s5-next-row{ margin-top:38px; }
 
 /* ===== 5번 쓰기 별 카운트 ===== */
 .tries{ display:flex; align-items:center; justify-content:center; gap:6px; min-height:38px; }
@@ -767,7 +768,7 @@ button:focus-visible{ outline: 3px solid var(--acc); outline-offset: 2px; }
   /* 4단계: 다음 배지가 버튼 위에 들어갈 자리 */
   .s4-wrap .nav-row{ max-width:760px; width:100%; margin:34px auto 0; }
   /* 5단계: 정답 뒤 나타나는 다음 문제 버튼 */
-  .s5-next-row{ max-width:760px; width:100%; margin:18px auto 0; }
+  .s5-next-row{ max-width:760px; width:100%; margin:38px auto 0; }
   .s5-next-row[hidden]{ display:none; }
 
   /* 6단계 */
