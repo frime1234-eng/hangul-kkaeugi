@@ -3,10 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="color-scheme" content="light dark">
+<meta name="color-scheme" content="light">
 <title>한글 깨우기</title>
 <meta name="theme-color" content="#FFE8A3">
-<meta name="theme-color" content="#1E2636" media="(prefers-color-scheme: dark)">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="한글 깨우기">
@@ -31,9 +30,11 @@ if ('serviceWorker' in navigator) {
   고른 것: 3) 크레용 그림 스티커 도화지. 다섯 살이 처음 한글을 깨우는 손에는 오려 붙인 종이 카드와 스티커가 맞다.
   바탕: 햇살 같은 버터빛 노란 색지(#FFE8A3). 그 위에 모서리가 조금씩 다른 흰 종이 카드를 비스테이프로 붙였다.
   글꼴: 제목·글자는 Jua, 설명은 Pretendard. 테이프와 단추 색은 단계마다 주홍·청록·노랑·파랑·보라.
-  어두운 모드: 같은 색지를 밤 조명 아래로 낮춘 짙은 남색 바탕(#1E2636), 종이 카드는 #2B3447.
+  테마: 6살 아이용으로 기기 설정(다크 모드 포함)과 상관없이 항상 밝고 따뜻한 버터빛 색지 한 가지로 통일한다.
+  그래서 color-scheme: light, prefers-color-scheme 미디어쿼리 없음, theme-color는 #FFE8A3 하나뿐이다.
 */
 :root{
+  color-scheme: light;
   --ground: #FFE8A3;
   --paper: #FFFDF6;
   --paper-line: #E8D3A0;
@@ -56,49 +57,18 @@ if ('serviceWorker' in navigator) {
   --shadow-ink: rgba(120,80,20,.18);
   --shadow-paper: rgba(120,80,20,.12);
 }
-@media (prefers-color-scheme: dark){
-  :root{
-    --ground: #1E2636;
-    --paper: #2B3447;
-    --paper-line: #46536E;
-    --ink: #FFF4DC;
-    --ink-soft: #CBBE9F;
-    --danger: #E5534B;
-    --trace: #FF8A6B;
-    --ghost: rgba(255,244,220,.18);
-    --trace-bg: rgba(255,255,255,.05);
-    --bar-bg: rgba(30,38,54,.9);
-    --opt-bg: #333E55;
-    --soft-empty: #58657F;
-    --shadow-ink: rgba(0,0,0,.4);
-    --shadow-paper: rgba(0,0,0,.3);
-  }
-}
 /* 단계별 색: 테이프·번호·버튼에 함께 쓴다 */
 .stage-1{ --acc:#B93A26; --acc-shadow:#7E2517; --acc-soft:#FFDCD3; --acc-ink:#9E2E1D; --acc-tape:#FFB4A4; }
 .stage-2{ --acc:#0E7A6B; --acc-shadow:#07594E; --acc-soft:#CFF0E8; --acc-ink:#0A5E54; --acc-tape:#9FDCCF; }
 .stage-3{ --acc:#8A5A00; --acc-shadow:#5E3D00; --acc-soft:#FFE9B5; --acc-ink:#7A4F00; --acc-tape:#FFD98A; }
 .stage-4{ --acc:#2453A8; --acc-shadow:#173878; --acc-soft:#D8E6FF; --acc-ink:#1E4690; --acc-tape:#B5CDFB; }
 .stage-5{ --acc:#5B39A3; --acc-shadow:#3D2474; --acc-soft:#E7DCFF; --acc-ink:#4A2D8C; --acc-tape:#D4C1FB; }
-@media (prefers-color-scheme: dark){
-  :root{ --acc-ink:#6FE0CC; }
-  .stage-1{ --acc-soft:#4C2A24; --acc-ink:#FF9B85; }
-  .stage-2{ --acc-soft:#163F3A; --acc-ink:#6FE0CC; }
-  .stage-3{ --acc-soft:#453714; --acc-ink:#FFD166; }
-  .stage-4{ --acc-soft:#20345C; --acc-ink:#8FB5FF; }
-  .stage-5{ --acc-soft:#31264F; --acc-ink:#C2A6FF; }
-  .tape::before{ filter: brightness(.72); }
-  .cell.filled{ color:#fff; }
-  .reward-chip{ background:#323C52; }
-  .reward-chip.open{ background:#4A3F1E; border-color:#C79A2A; box-shadow: 0 2px 0 #7A6320; }
-  .btn.primary{ color:#fff; }
-  .stamp-btn{ border-color:#FFE6DE; }
-  .stamp-btn.done{ border-color: var(--acc); }
-}
 *{ box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 html, body{ margin:0; padding:0; }
+html{ background-color: var(--ground); color-scheme: light; }
 body{
-  min-height: 100vh;
+  min-height: 100dvh;
+  width: 100%;
   background-color: var(--ground);
   background-image: radial-gradient(rgba(170,120,30,.12) 2px, transparent 2.4px), radial-gradient(rgba(170,120,30,.08) 2px, transparent 2.4px);
   background-size: 40px 40px, 40px 40px;
@@ -112,9 +82,6 @@ body{
   overflow-x: hidden;
   padding-bottom: env(safe-area-inset-bottom);
   transition: background-color .2s ease, color .2s ease;
-}
-@media (prefers-color-scheme: dark){
-  body{ background-image: radial-gradient(rgba(255,255,255,.05) 2px, transparent 2.4px), radial-gradient(rgba(255,255,255,.035) 2px, transparent 2.4px); }
 }
 [hidden]{ display: none !important; }
 .jua{ font-family: Jua, Pretendard, sans-serif; font-weight: 400; }
@@ -165,7 +132,7 @@ button:focus-visible{ outline: 3px solid var(--acc); outline-offset: 2px; }
   transition: transform .08s ease, box-shadow .08s ease;
 }
 .btn:active{ transform: translateY(2px); box-shadow: 0 1px 0 var(--shadow-ink); }
-.btn:disabled{ opacity: .45; box-shadow: none; cursor: default; }
+.btn:disabled{ opacity: 1; background: transparent; color: var(--ink-soft); border-style: dashed; box-shadow: none; cursor: default; }
 .btn.primary{ background: var(--acc); color: #fff; border-color: transparent; box-shadow: 0 4px 0 var(--acc-shadow); }
 .btn.primary:active{ box-shadow: 0 1px 0 var(--acc-shadow); }
 .btn.ghost{ background: transparent; border-style: dashed; color: var(--ink-soft); box-shadow: none; }
@@ -173,7 +140,15 @@ button:focus-visible{ outline: 3px solid var(--acc); outline-offset: 2px; }
 .btn.danger{ background: var(--danger); color: #fff; border-color: transparent; box-shadow: 0 4px 0 rgba(0,0,0,.25); }
 
 /* ===== 집 화면 ===== */
-.home-grid{ display: block; }
+/* 세로(폰) 화면 순서: 인사 → 다음 보상 → 1~5단계 → 스티커 판 → 보상 상자 → 부모님 */
+.home-grid{ display: flex; flex-direction: column; }
+.home-left, .home-right{ display: contents; }
+.hero{ order: 1; }
+.next-card{ order: 2; }
+.steps-wrap{ order: 3; }
+.board{ order: 4; }
+.shelf{ order: 5; }
+.parent-row{ order: 6; }
 .hero{ padding: 16px 16px 14px; display: flex; flex-direction: column; align-items: flex-start; gap: 4px; overflow: hidden; }
 .hero-title{ margin: 0; font-family: Jua, Pretendard, sans-serif; font-size: 34px; line-height: 1.2; padding-right: 76px; }
 .hero-sub{ margin: 0; font-size: 16px; font-weight: 700; color: var(--ink-soft); padding-right: 60px; }
@@ -230,7 +205,9 @@ button:focus-visible{ outline: 3px solid var(--acc); outline-offset: 2px; }
 .reward-chip{ display: flex; align-items: center; gap: 6px; min-height: 54px; padding: 6px 8px; border-radius: 14px; border: 1.5px solid var(--paper-line); background: #FFF9E8; color: var(--ink); text-align: left; cursor: pointer; position: relative; transition: transform .08s ease; }
 .reward-chip:active{ transform: scale(.97); }
 .reward-chip.open{ background: #FFF1BF; border-color: #E0B33A; box-shadow: 0 2px 0 #E2C165; }
-.reward-chip.locked{ opacity: .62; background: transparent; }
+.reward-chip.locked{ background: #F7EEDB; border-style: dashed; }
+.reward-chip.locked .rc-name{ color: var(--ink-soft); }
+.reward-chip.locked .rc-emoji{ filter: grayscale(1); opacity: .7; }
 .rc-emoji{ font-size: 24px; line-height: 1; flex-shrink: 0; }
 .rc-body{ display: flex; flex-direction: column; min-width: 0; flex: 1; }
 .rc-n{ font-size: 12px; font-weight: 800; color: var(--ink-soft); line-height: 1.2; }
@@ -268,12 +245,25 @@ button:focus-visible{ outline: 3px solid var(--acc); outline-offset: 2px; }
 .letter-word{ font-family: Jua, Pretendard, sans-serif; font-size: 24px; }
 .letter-sound{ font-size: 14px; font-weight: 800; color: var(--acc-ink); background: var(--acc-soft); padding: 2px 10px; border-radius: 999px; }
 .trace-box{ display: flex; flex-direction: column; align-items: center; gap: 6px; }
+/* 1단계: 세로 화면에서는 왼쪽/오른쪽 묶음을 풀어 순서대로 쌓는다 */
+.s1-wrap{ display: flex; flex-direction: column; }
+.s1-left, .s1-right{ display: contents; }
+.s1-wrap .tabs{ order: 1; }
+.s1-wrap .progress-line{ order: 2; }
+.s1-wrap .letter-card{ order: 3; }
+.s1-wrap .trace-card{ order: 4; }
+.s1-wrap .nav-row{ order: 5; }
+.trace-card{ display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 12px 12px 14px; }
+.try-line.center{ text-align: center; margin: 0; }
 #traceCanvas{ width: 100%; max-width: 300px; aspect-ratio: 1/1; height: auto; display: block; touch-action: none; border-radius: 18px; background: var(--trace-bg); border: 2px dashed var(--paper-line); cursor: crosshair; }
 .trace-badge{ font-weight: 800; font-size: 15px; color: var(--ink-soft); text-align: center; min-height: 24px; }
 .trace-badge.won{ color: var(--acc-ink); }
 .letter-actions{ display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
 
 /* ===== 2단계 ===== */
+.s2-wrap{ display: flex; flex-direction: column; }
+.s2-left, .s2-right{ display: contents; }
+.syl-card{ padding: 12px 12px 14px; }
 .build-card{ padding: 16px 12px 14px; }
 .build-slots{ display: flex; align-items: center; justify-content: center; gap: 6px; }
 .slot{ display: grid; place-items: center; width: 64px; height: 64px; border-radius: 16px; background: var(--acc-soft); font-family: Jua, Pretendard, sans-serif; font-size: 38px; color: var(--ink); border: 2px dashed transparent; }
@@ -290,18 +280,19 @@ button:focus-visible{ outline: 3px solid var(--acc); outline-offset: 2px; }
 .tile{ min-height: 62px; border-radius: 16px; border: 2px solid var(--paper-line); background: var(--paper); font-family: Jua, Pretendard, sans-serif; font-size: 32px; color: var(--ink); cursor: pointer; box-shadow: 0 3px 0 var(--shadow-ink); transition: transform .08s ease; padding: 0; }
 .tile:active{ transform: translateY(2px); box-shadow: none; }
 .tile.sel{ background: var(--acc); color: #fff; border-color: transparent; box-shadow: 0 3px 0 var(--acc-shadow); transform: translateY(-2px); }
-.syl-head{ display: flex; justify-content: space-between; align-items: baseline; margin: 18px 4px 8px; }
-.syl-head h2{ font-family: Jua, Pretendard, sans-serif; font-weight: 400; font-size: 18px; margin: 0; color: var(--ink-soft); }
+.syl-head{ display: flex; justify-content: space-between; align-items: baseline; margin: 0 2px 8px; }
+.syl-head h2{ font-family: Jua, Pretendard, sans-serif; font-weight: 400; font-size: 19px; margin: 0; color: var(--ink); }
 .syl-head span{ font-weight: 800; color: var(--ink-soft); font-size: 15px; }
 .syl-grid{ display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 8px; }
 .syli{ min-height: 52px; border-radius: 14px; border: 1.5px solid var(--paper-line); background: var(--paper); color: var(--ink); font-family: Jua, Pretendard, sans-serif; font-size: 24px; cursor: pointer; padding: 0; }
-.syli:disabled{ color: var(--soft-empty); background: transparent; border-style: dashed; font-size: 18px; cursor: default; }
+.syli:disabled{ color: #86703F; background: transparent; border-style: dashed; font-size: 18px; cursor: default; }
 .syli.made{ background: var(--acc-soft); border-color: transparent; box-shadow: 0 2px 0 rgba(0,0,0,.08); }
 .syli.pop{ animation: tilePop .3s ease; }
 @keyframes tilePop{ 0%{ transform: scale(.9); } 50%{ transform: scale(1.12); } 100%{ transform: scale(1); } }
 
 /* ===== 3·4단계 카드 ===== */
 .word-card, .sent-card{ padding: 16px 16px 18px; display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.card-side{ display: flex; flex-direction: column; align-items: center; gap: 10px; width: 100%; min-width: 0; }
 .picture{ display: flex; align-items: center; justify-content: center; gap: 4px; width: 100%; min-height: 150px; padding: 14px 10px; border: none; border-radius: 18px; background: var(--acc-soft); cursor: pointer; }
 .picture:active .pic-emoji{ transform: scale(.94); }
 .pic-emoji{ font-size: 108px; line-height: 1.1; display: inline-block; transition: transform .12s ease; }
@@ -352,7 +343,6 @@ button:focus-visible{ outline: 3px solid var(--acc); outline-offset: 2px; }
 .toast{ position: fixed; left: 50%; top: calc(env(safe-area-inset-top) + 62px); z-index: 300; display: flex; align-items: center; gap: 8px; padding: 9px 18px; border-radius: 999px; background: #3A2A12; color: #FFF6DD; font-weight: 800; font-size: 17px; white-space: nowrap; pointer-events: none; opacity: 0; transform: translate(-50%, -14px) scale(.85); transition: opacity .18s ease, transform .22s cubic-bezier(.2,1.5,.4,1); box-shadow: 0 8px 20px rgba(0,0,0,.25); }
 .toast.show{ opacity: 1; transform: translate(-50%, 0) scale(1); }
 .toast-glyph{ font-size: 23px; line-height: 1; font-family: Jua, Pretendard, sans-serif; }
-@media (prefers-color-scheme: dark){ .toast{ background: #FFF1C9; color: #3A2A12; } }
 
 /* ===== 보상·부모님 덮개 ===== */
 .overlay{ position: fixed; inset: 0; z-index: 100; display: flex; align-items: center; justify-content: center; padding: 14px; background: rgba(24,16,8,.62); }
@@ -417,8 +407,9 @@ button:focus-visible{ outline: 3px solid var(--acc); outline-offset: 2px; }
 
 .kind-movie{ background: #150E24; }
 .theater{ position: absolute; inset: 0; display: grid; place-items: center; }
-.screen{ position: relative; width: 84%; aspect-ratio: 16/10; background: #0A1030; border-radius: 10px; overflow: hidden; border: 6px solid #E9C46A; box-shadow: 0 0 0 2px #6B3B1C, 0 12px 30px rgba(0,0,0,.5); }
-.screen video{ position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; background: #000; }
+/* 보상 영화관의 스크린. 앱 화면 section.screen 과 이름이 겹치지 않도록 movie-screen 을 쓴다. */
+.movie-screen{ position: relative; width: 84%; aspect-ratio: 16/10; background: #0A1030; border-radius: 10px; overflow: hidden; border: 6px solid #E9C46A; box-shadow: 0 0 0 2px #6B3B1C, 0 12px 30px rgba(0,0,0,.5); }
+.movie-screen video{ position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; background: #000; }
 .curtain{ position: absolute; top: 0; bottom: 0; width: 18%; background: repeating-linear-gradient(90deg, #B3122B 0 12px, #7C0B1F 12px 24px); z-index: 3; animation: curtainOpen 1.7s ease-in-out .4s forwards; }
 .curtain.left{ left: 0; } .curtain.right{ right: 0; animation-name: curtainOpenR; }
 @keyframes curtainOpen{ to{ transform: translateX(-102%); } }
@@ -443,17 +434,126 @@ button:focus-visible{ outline: 3px solid var(--acc); outline-offset: 2px; }
 .pwarn{ margin: 4px 0 0; font-weight: 800; font-size: 18px; text-align: center; }
 .pnote{ margin: 0 0 4px; font-size: 13px; color: var(--ink-soft); font-weight: 600; line-height: 1.45; }
 
-/* ===== 넓은 화면 ===== */
+/* ===== 넓은 화면 (태블릿 가로: 1024×768, 1180×820, 1280×800 등) ===== */
 @media (min-width: 900px){
-  html[data-wide] .home-wrap{ max-width: 1000px; }
-  html[data-wide] .home-grid{ display: grid; grid-template-columns: minmax(0,1.05fr) minmax(0,.95fr); grid-template-areas: "hero board" "next board" "steps shelf" "steps parent"; column-gap: 22px; align-items: start; }
-  html[data-wide] .hero{ grid-area: hero; }
-  html[data-wide] .next-card{ grid-area: next; }
-  html[data-wide] .steps-wrap{ grid-area: steps; }
-  html[data-wide] .board{ grid-area: board; margin-top: 12px; }
-  html[data-wide] .shelf{ grid-area: shelf; }
-  html[data-wide] .parent-row{ grid-area: parent; }
-  html[data-wide] .stage-wrap{ max-width: 560px; }
+  .bar{ padding: calc(6px + env(safe-area-inset-top)) 20px 6px; box-shadow: 0 1px 0 rgba(120,80,20,.14); }
+  .wrap{ padding: 11px 22px 16px; }
+
+  /* 홈: 왼쪽 = 인사 + 1~5단계 / 오른쪽 = 다음 보상 + 스티커 판 + 보상 상자 */
+  .wrap.home-wrap{ max-width: 1440px; }
+  .home-grid{ display: grid; grid-template-columns: minmax(0,1.04fr) minmax(0,.96fr); column-gap: 20px; align-items: start; }
+  .home-left{ display: flex; flex-direction: column; gap: 12px; grid-column: 1; grid-row: 1; min-width: 0; }
+  .home-right{ display: flex; flex-direction: column; gap: 10px; grid-column: 2; grid-row: 1; min-width: 0; }
+  .home-left > *, .home-right > *{ order: initial; }
+  .home-left > .paper, .home-left > .steps-wrap, .home-right > .paper{ margin-top: 0; }
+  .home-left .parent-row{ margin-top: 0; text-align: left; padding-left: 4px; }
+
+  .hero{ padding: 14px 18px 12px; gap: 2px; }
+  .hero-title{ font-size: 31px; }
+  .hero-sub{ font-size: 15px; }
+  .hello-btn{ margin-top: 6px; }
+
+  .sec-title{ margin: 4px 4px 2px; font-size: 21px; }
+  .steps{ gap: 14px; }
+  .step-card{ margin-top: 0; min-height: 78px; padding: 10px 14px 10px 12px; gap: 14px; }
+  .step-no{ width: 46px; height: 46px; font-size: 25px; }
+  .step-title{ font-size: 21px; }
+  .step-sub{ font-size: 13.5px; }
+  .step-prog{ font-size: 13px; }
+  .step-arrow{ font-size: 32px; }
+
+  .next-card{ padding: 8px 14px; }
+  .next-top{ font-size: 12px; line-height: 1.35; }
+  .next-main{ margin-top: 2px; gap: 10px; }
+  .next-emoji{ font-size: 30px; }
+  .next-name{ font-size: 18px; }
+  .next-sub{ font-size: 13px; margin-top: 0; }
+  .rdots{ margin-top: 5px; gap: 5px; }
+  .rdot{ width: 12px; height: 12px; }
+
+  .board{ padding: 10px 14px 10px; }
+  .board-title-row{ margin-bottom: 4px; }
+  .board-title-row h2{ font-size: 18px; }
+  .board-total{ font-size: 14px; }
+  .board-group + .board-group{ margin-top: 6px; }
+  .board-head{ font-size: 11.5px; line-height: 1.25; margin-bottom: 2px; }
+  .board-grid{ grid-template-columns: repeat(12, minmax(0, 32px)); gap: 4px; justify-content: center; }
+  .cell{ font-size: 14px; }
+
+  .shelf{ padding: 8px 12px 10px; }
+  .shelf .board-title-row{ margin-bottom: 4px; }
+  .shelf-sub{ font-size: 12px; }
+  .shelf-grid{ grid-template-columns: repeat(4, minmax(0,1fr)); gap: 6px; }
+  .reward-chip{ min-height: 42px; padding: 4px 6px; gap: 4px; border-radius: 12px; }
+  .rc-emoji{ font-size: 18px; }
+  .rc-n{ font-size: 11px; }
+  .rc-name{ font-size: 12.5px; }
+
+  /* 단계 공통 */
+  .stage-wrap{ max-width: 1240px; }
+  .stage-hint{ font-size: 17px; }
+
+  /* 1단계: 왼쪽 글자·그림·소리 / 오른쪽 큰 따라 그리기 캔버스 */
+  .s1-wrap{ display: grid; grid-template-columns: minmax(0,.84fr) minmax(0,1.16fr); column-gap: 20px; align-items: stretch; }
+  .s1-left{ display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+  .s1-right{ display: flex; flex-direction: column; min-width: 0; }
+  .s1-left > *, .s1-right > *{ order: initial; }
+  .s1-left .tabs{ margin: 0; }
+  .s1-left .tab{ min-height: 52px; font-size: 20px; }
+  .s1-left .progress-line{ margin: 0 2px; }
+  .s1-left .letter-card{ flex: 1; justify-content: center; gap: 14px; padding: 18px 16px; margin-top: 0; }
+  .big-letter{ font-size: 158px; min-width: 176px; min-height: 176px; border-radius: 30px; }
+  .letter-head{ gap: 20px; }
+  .letter-emoji{ font-size: 58px; }
+  .letter-word{ font-size: 28px; }
+  .letter-sound{ font-size: 15px; }
+  .letter-actions .btn{ min-height: 56px; font-size: 19px; padding: 10px 22px; }
+  .s1-left .nav-row{ margin-top: 0; }
+  .s1-left .nav-btn{ min-height: 58px; font-size: 21px; }
+  .trace-card{ flex: 1; justify-content: center; padding: 16px 16px 14px; margin-top: 0; }
+  #traceCanvas{ width: min(100%, calc(100dvh - 200px), 560px); max-width: 560px; }
+  .trace-badge{ font-size: 16px; }
+
+  /* 2단계: 왼쪽 글자 만들기 / 오른쪽 만든 글자 모음 */
+  .s2-wrap{ display: grid; grid-template-columns: minmax(0,1.06fr) minmax(0,.94fr); column-gap: 20px; align-items: start; }
+  .s2-left{ display: flex; flex-direction: column; min-width: 0; }
+  .s2-right{ display: block; min-width: 0; }
+  .s2-left .stage-hint{ margin: 0 2px 10px; }
+  .s2-left .build-card{ margin-top: 12px; }
+  .s2-left .tile-label{ margin: 12px 4px 6px; }
+  .slot{ width: 74px; height: 74px; font-size: 44px; border-radius: 18px; }
+  .tile{ min-height: 68px; font-size: 36px; }
+  .syl-card{ margin-top: 0; padding: 14px 14px 16px; }
+  .syl-head h2{ font-size: 21px; }
+  .syl-head span{ font-size: 16px; }
+  .syl-grid{ grid-template-columns: repeat(6, minmax(0,1fr)); gap: 8px; }
+  .syli{ min-height: 66px; font-size: 30px; }
+
+  /* 3·4단계: 왼쪽 그림 / 오른쪽 글자·소리 */
+  .s3-wrap, .s4-wrap{ max-width: 1040px; }
+  .s3-wrap .progress-line, .s4-wrap .progress-line{ margin-bottom: 14px; }
+  .word-card, .sent-card{ display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); align-items: center; gap: 26px; padding: 22px 26px; }
+  .picture{ min-height: 300px; padding: 20px; }
+  .pic-emoji{ font-size: 156px; }
+  .pic-emoji.small{ font-size: 76px; vertical-align: 18px; }
+  .word-big{ font-size: 104px; }
+  .sentence{ margin: 0; font-size: 40px; line-height: 1.5; }
+  .card-side{ gap: 16px; }
+  .card-side .try-line{ font-size: 16px; }
+  .card-side .btn.big{ min-height: 58px; font-size: 22px; padding: 12px 30px; min-width: 240px; }
+  .s3-wrap .stamp-btn, .s4-wrap .stamp-btn{ display: block; max-width: 760px; margin: 16px auto 0; }
+  .s3-wrap .nav-row, .s4-wrap .nav-row{ max-width: 760px; margin: 12px auto 0; }
+
+  /* 5단계: 큼직한 중앙 퀴즈 카드 */
+  .s5-wrap{ max-width: 1000px; }
+  .quiz-card{ padding: 20px 22px 24px; gap: 16px; }
+  .quiz-num{ font-size: 28px; }
+  .quiz-sub{ font-size: 16px; }
+  .quiz-listen{ min-height: 62px; font-size: 24px; padding: 8px 34px; }
+  .opt{ min-height: 190px; gap: 8px; }
+  .opt-emoji{ font-size: 104px; }
+  .opt-word{ font-size: 24px; }
+  .finish-card{ max-width: 620px; margin: 14px auto 0; }
 }
 @media (prefers-reduced-motion: reduce){
   *, *::before, *::after{ animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
@@ -790,23 +890,27 @@ function renderHome(){
   }
   root.innerHTML = barHTML('한글 깨우기', true) +
     '<div class="wrap home-wrap"><div class="home-grid">' +
-      '<section class="paper tape hero">' +
-        '<div class="hero-side" aria-hidden="true"><span>✏️</span><span>🌈</span></div>' +
-        '<h1 class="hero-title">한글이랑 놀자!</h1>' +
-        '<p class="hero-sub">손가락으로 콕콕 누르며 스티커를 모아 봐.</p>' +
-        '<button class="hello-btn" data-act="hello">🔊 인사 듣기</button>' +
-      '</section>' +
-      banner +
-      '<div class="steps-wrap"><h2 class="sec-title">오늘은 뭐 할까?</h2><div class="steps">' + stepsHTML() + '</div></div>' +
-      '<section class="paper board">' +
-        '<div class="board-title-row"><h2>내 스티커 판</h2><span class="board-total">⭐ ' + c + ' / ' + total + '</span></div>' +
-        boardHTML() +
-      '</section>' +
-      '<section class="paper shelf">' +
-        '<div class="board-title-row"><h2>보상 선물 상자</h2><span class="shelf-sub">모은 스티커만큼 열려요</span></div>' +
-        '<div class="shelf-grid">' + shelfHTML(c) + '</div>' +
-      '</section>' +
-      '<div class="parent-row"><button class="parent-btn" data-act="parent">👩‍👧 부모님</button></div>' +
+      '<div class="home-left">' +
+        '<section class="paper tape hero">' +
+          '<div class="hero-side" aria-hidden="true"><span>✏️</span><span>🌈</span></div>' +
+          '<h1 class="hero-title">한글이랑 놀자!</h1>' +
+          '<p class="hero-sub">손가락으로 콕콕 누르며 스티커를 모아 봐.</p>' +
+          '<button class="hello-btn" data-act="hello">🔊 인사 듣기</button>' +
+        '</section>' +
+        '<div class="steps-wrap"><h2 class="sec-title">오늘은 뭐 할까?</h2><div class="steps">' + stepsHTML() + '</div></div>' +
+        '<div class="parent-row"><button class="parent-btn" data-act="parent">👩‍👧 부모님</button></div>' +
+      '</div>' +
+      '<div class="home-right">' +
+        banner +
+        '<section class="paper board">' +
+          '<div class="board-title-row"><h2>내 스티커 판</h2><span class="board-total">⭐ ' + c + ' / ' + total + '</span></div>' +
+          boardHTML() +
+        '</section>' +
+        '<section class="paper shelf">' +
+          '<div class="board-title-row"><h2>보상 선물 상자</h2><span class="shelf-sub">모은 스티커만큼 열려요</span></div>' +
+          '<div class="shelf-grid">' + shelfHTML(c) + '</div>' +
+        '</section>' +
+      '</div>' +
     '</div></div>';
   refreshCounts();
   updateMuteUI();
@@ -830,34 +934,40 @@ function renderStage1(){
   const kind = i < 10 ? 'c' : 'v';
   const done = has('s1-' + i);
   root.innerHTML = barHTML('1단계 · 소리·글자') +
-    '<div class="wrap stage-wrap">' +
-      '<div class="tabs">' +
-        '<button class="tab ' + (kind === 'c' ? 'on' : '') + '" data-act="s1-kind" data-kind="c">자음 10</button>' +
-        '<button class="tab ' + (kind === 'v' ? 'on' : '') + '" data-act="s1-kind" data-kind="v">모음 10</button>' +
-      '</div>' +
-      '<div class="progress-line"><div class="sp-bar"><i style="width:' + ((i + 1) / 20 * 100).toFixed(1) + '%"></i></div><span>' + (i + 1) + ' / 20</span></div>' +
-      '<div class="paper tape letter-card">' +
-        '<div class="letter-head">' +
-          '<button class="big-letter" id="bigLetter" data-act="s1-say" aria-label="' + L.name + ' 소리 듣기">' + L.ch + '</button>' +
-          '<div class="letter-side">' +
-            '<div class="letter-emoji" aria-hidden="true">' + L.emoji + '</div>' +
-            '<div class="letter-word">' + L.word + '</div>' +
-            '<div class="letter-sound">\'' + L.sound + '\' 소리</div>' +
-          '</div>' +
+    '<div class="wrap stage-wrap s1-wrap">' +
+      '<div class="s1-left">' +
+        '<div class="tabs">' +
+          '<button class="tab ' + (kind === 'c' ? 'on' : '') + '" data-act="s1-kind" data-kind="c">자음 10</button>' +
+          '<button class="tab ' + (kind === 'v' ? 'on' : '') + '" data-act="s1-kind" data-kind="v">모음 10</button>' +
         '</div>' +
-        '<div class="trace-box">' +
+        '<div class="progress-line"><div class="sp-bar"><i style="width:' + ((i + 1) / 20 * 100).toFixed(1) + '%"></i></div><span>' + (i + 1) + ' / 20</span></div>' +
+        '<div class="paper tape letter-card">' +
+          '<div class="letter-head">' +
+            '<button class="big-letter" id="bigLetter" data-act="s1-say" aria-label="' + L.name + ' 소리 듣기">' + L.ch + '</button>' +
+            '<div class="letter-side">' +
+              '<div class="letter-emoji" aria-hidden="true">' + L.emoji + '</div>' +
+              '<div class="letter-word">' + L.word + '</div>' +
+              '<div class="letter-sound">\'' + L.sound + '\' 소리</div>' +
+            '</div>' +
+          '</div>' +
+          '<div class="letter-actions">' +
+            '<button class="btn primary big" data-act="s1-say">🔊 소리 듣기</button>' +
+          '</div>' +
+          '<p class="try-line center">' + L.tip + '</p>' +
+        '</div>' +
+        '<div class="nav-row">' +
+          '<button class="btn nav-btn" data-act="s1-prev"' + (i === 0 ? ' disabled' : '') + '>← 이전</button>' +
+          '<button class="btn nav-btn primary" data-act="s1-next">' + (i === 19 ? '2단계로 →' : '다음 →') + '</button>' +
+        '</div>' +
+      '</div>' +
+      '<div class="s1-right">' +
+        '<div class="paper tape trace-card">' +
           '<canvas id="traceCanvas" aria-label="' + L.ch + ' 따라 그리기"></canvas>' +
           '<div class="trace-badge ' + (done ? 'won' : '') + '" id="traceBadge">' + (done ? '⭐ 다 그렸어요! 멋져!' : '👆 손가락으로 따라 그려 봐!') + '</div>' +
+          '<div class="letter-actions">' +
+            '<button class="btn ghost" data-act="s1-clear">🧽 지우기</button>' +
+          '</div>' +
         '</div>' +
-        '<div class="letter-actions">' +
-          '<button class="btn primary big" data-act="s1-say">🔊 소리 듣기</button>' +
-          '<button class="btn ghost" data-act="s1-clear">🧽 지우기</button>' +
-        '</div>' +
-        '<p class="try-line" style="text-align:center;margin:0">' + L.tip + '</p>' +
-      '</div>' +
-      '<div class="nav-row">' +
-        '<button class="btn nav-btn" data-act="s1-prev"' + (i === 0 ? ' disabled' : '') + '>← 이전</button>' +
-        '<button class="btn nav-btn primary" data-act="s1-next">' + (i === 19 ? '2단계로 →' : '다음 →') + '</button>' +
       '</div>' +
     '</div>';
   refreshCounts();
@@ -887,7 +997,7 @@ function bindTrace(){
 
   const idx = s1.idx;
   const L = LETTERS[idx];
-  const SIZE = 300, DPR = 2, CELL = 10;
+  const SIZE = 300, DPR = 4, CELL = 10;
   canvas.width = SIZE * DPR; canvas.height = SIZE * DPR;
   ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
   ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.lineWidth = 22;
@@ -1028,24 +1138,30 @@ function initStage2(){
 }
 function stage2HTML(){
   return barHTML('2단계 · 글자 만들기') +
-    '<div class="wrap stage-wrap">' +
-      '<p class="stage-hint">자음을 누르고, 모음을 누르면 글자가 돼요!</p>' +
-      '<div class="paper tape build-card">' +
-        '<div class="build-slots">' +
-          '<div class="slot" id="slotC">?</div>' +
-          '<span class="op">+</span>' +
-          '<div class="slot" id="slotV">?</div>' +
-          '<span class="op">=</span>' +
-          '<button class="slot result" id="slotR" data-act="s2-say" aria-label="만든 글자 듣기" disabled>?</button>' +
+    '<div class="wrap stage-wrap s2-wrap">' +
+      '<div class="s2-left">' +
+        '<p class="stage-hint">자음을 누르고, 모음을 누르면 글자가 돼요!</p>' +
+        '<div class="paper tape build-card">' +
+          '<div class="build-slots">' +
+            '<div class="slot" id="slotC">?</div>' +
+            '<span class="op">+</span>' +
+            '<div class="slot" id="slotV">?</div>' +
+            '<span class="op">=</span>' +
+            '<button class="slot result" id="slotR" data-act="s2-say" aria-label="만든 글자 듣기" disabled>?</button>' +
+          '</div>' +
+          '<div class="build-msg" id="buildMsg">자음 하나, 모음 하나를 골라 봐!</div>' +
         '</div>' +
-        '<div class="build-msg" id="buildMsg">자음 하나, 모음 하나를 골라 봐!</div>' +
+        '<h2 class="tile-label">자음</h2>' +
+        '<div class="tiles tiles-c">' + CONSONANTS.map((c, i) => '<button class="tile" data-act="s2-c" data-i="' + i + '">' + c + '</button>').join('') + '</div>' +
+        '<h2 class="tile-label">모음</h2>' +
+        '<div class="tiles tiles-v">' + VOWELS.map((v, i) => '<button class="tile" data-act="s2-v" data-i="' + i + '">' + v + '</button>').join('') + '</div>' +
       '</div>' +
-      '<h2 class="tile-label">자음</h2>' +
-      '<div class="tiles tiles-c">' + CONSONANTS.map((c, i) => '<button class="tile" data-act="s2-c" data-i="' + i + '">' + c + '</button>').join('') + '</div>' +
-      '<h2 class="tile-label">모음</h2>' +
-      '<div class="tiles tiles-v">' + VOWELS.map((v, i) => '<button class="tile" data-act="s2-v" data-i="' + i + '">' + v + '</button>').join('') + '</div>' +
-      '<div class="syl-head"><h2>만든 글자 모음</h2><span id="sylCount">0 / 24</span></div>' +
-      '<div class="syl-grid" id="sylGrid"></div>' +
+      '<div class="s2-right">' +
+        '<div class="paper tape syl-card">' +
+          '<div class="syl-head"><h2>만든 글자 모음</h2><span id="sylCount">0 / 24</span></div>' +
+          '<div class="syl-grid" id="sylGrid"></div>' +
+        '</div>' +
+      '</div>' +
     '</div>';
 }
 function updateStage2(){
@@ -1119,13 +1235,15 @@ function renderStage3(){
   if(!root) return;
   const i = s3.i, w = WORDS[i], done = has('s3-' + i);
   root.innerHTML = barHTML('3단계 · 단어 카드') +
-    '<div class="wrap stage-wrap">' +
+    '<div class="wrap stage-wrap s3-wrap">' +
       '<div class="progress-line"><div class="sp-bar"><i style="width:' + ((i + 1) / WORDS.length * 100).toFixed(1) + '%"></i></div><span>' + (i + 1) + ' / ' + WORDS.length + '</span></div>' +
       '<div class="paper tape word-card">' +
         '<button class="picture" data-act="s3-say" aria-label="' + w.w + ' 소리 듣기"><span class="pic-emoji">' + w.emoji + '</span></button>' +
-        '<div class="word-big" id="wordBig">' + Array.from(w.w).map(ch => '<span class="wch">' + ch + '</span>').join('') + '</div>' +
-        '<button class="btn primary big" data-act="s3-say">🔊 들어 보기</button>' +
-        '<p class="try-line">그림을 보고 같이 읽어 봐!</p>' +
+        '<div class="card-side">' +
+          '<div class="word-big" id="wordBig">' + Array.from(w.w).map(ch => '<span class="wch">' + ch + '</span>').join('') + '</div>' +
+          '<button class="btn primary big" data-act="s3-say">🔊 들어 보기</button>' +
+          '<p class="try-line">그림을 보고 같이 읽어 봐!</p>' +
+        '</div>' +
       '</div>' +
       '<button class="stamp-btn ' + (done ? 'done' : '') + '" data-act="s3-done" id="btnWordDone"' + (done ? ' disabled' : '') + '>' + (done ? '⭐ 스티커를 받았어!' : '✋ 읽었어요! (스티커 받기)') + '</button>' +
       '<div class="nav-row">' +
@@ -1157,16 +1275,18 @@ function renderStage4(){
   if(!root) return;
   const i = s4.i, s = SENTENCES[i], done = has('s4-' + i);
   root.innerHTML = barHTML('4단계 · 짧은 문장') +
-    '<div class="wrap stage-wrap">' +
+    '<div class="wrap stage-wrap s4-wrap">' +
       '<div class="progress-line"><div class="sp-bar"><i style="width:' + ((i + 1) / SENTENCES.length * 100).toFixed(1) + '%"></i></div><span>' + (i + 1) + ' / ' + SENTENCES.length + '</span></div>' +
       '<div class="paper tape sent-card">' +
         '<button class="picture" data-act="s4-say" aria-label="문장 소리 듣기">' +
           '<span class="pic-emoji">' + s.emojis[0] + '</span>' +
           (s.emojis[1] ? '<span class="pic-emoji small">' + s.emojis[1] + '</span>' : '') +
         '</button>' +
-        '<p class="sentence" id="sentLine">' + s.text.split(' ').map(w => '<span class="sw">' + w + '</span>').join(' ') + '</p>' +
-        '<button class="btn primary big" data-act="s4-say">🔊 들어 보기</button>' +
-        '<p class="try-line">천천히 따라 읽어 봐!</p>' +
+        '<div class="card-side">' +
+          '<p class="sentence" id="sentLine">' + s.text.split(' ').map(w => '<span class="sw">' + w + '</span>').join(' ') + '</p>' +
+          '<button class="btn primary big" data-act="s4-say">🔊 들어 보기</button>' +
+          '<p class="try-line">천천히 따라 읽어 봐!</p>' +
+        '</div>' +
       '</div>' +
       '<button class="stamp-btn ' + (done ? 'done' : '') + '" data-act="s4-done" id="btnSentDone"' + (done ? ' disabled' : '') + '>' + (done ? '⭐ 스티커를 받았어!' : '✋ 읽었어요! (스티커 받기)') + '</button>' +
       '<div class="nav-row">' +
@@ -1199,7 +1319,7 @@ function renderStage5(){
   if(!root) return;
   if(s5.i >= QUIZ.length){
     root.innerHTML = barHTML('5단계 · 듣고 찾기') +
-      '<div class="wrap stage-wrap">' +
+      '<div class="wrap stage-wrap s5-wrap">' +
         '<div class="paper tape finish-card">' +
           '<div class="finish-emoji" aria-hidden="true">🏆</div>' +
           '<h2>10문제를 모두 맞혔어요!</h2>' +
@@ -1213,7 +1333,7 @@ function renderStage5(){
   }
   const q = QUIZ[s5.i];
   root.innerHTML = barHTML('5단계 · 듣고 찾기') +
-    '<div class="wrap stage-wrap">' +
+    '<div class="wrap stage-wrap s5-wrap">' +
       '<div class="progress-line"><div class="sp-bar"><i style="width:' + ((s5.i + 1) / QUIZ.length * 100).toFixed(1) + '%"></i></div><span>' + (s5.i + 1) + ' / ' + QUIZ.length + '</span></div>' +
       '<div class="paper tape quiz-card">' +
         '<div class="quiz-top"><span class="quiz-num">문제 ' + (s5.i + 1) + '</span><span class="quiz-sub">소리를 듣고 알맞은 그림을 눌러!</span></div>' +
@@ -1393,7 +1513,7 @@ function sceneMovie(el){
       '<div class="film-walk">🐰</div>' +
       '<div class="film-caption">한글 대장의 별나라 여행</div>' +
     '</div>';
-  el.innerHTML = '<div class="theater"><div class="screen" id="movieScreen">' +
+  el.innerHTML = '<div class="theater"><div class="movie-screen" id="movieScreen">' +
     (MOVIE.enabled ? '<video src="' + MOVIE.src + '" autoplay muted playsinline loop></video>' : fallback) +
     '</div></div>';
   if(MOVIE.enabled){

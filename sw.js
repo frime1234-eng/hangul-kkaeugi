@@ -10,7 +10,7 @@
 //   · fetch    — 페이지 이동은 네트워크 우선(실패 시 캐시된 index.html),
 //                정적 파일은 캐시 우선 + 뒤에서 갱신(stale-while-revalidate)
 
-const CACHE_VERSION = 'v1.0.0';
+const CACHE_VERSION = 'v1.0.1';
 const CACHE_NAME = `hangul-kkaeugi-shell-${CACHE_VERSION}`;
 const SCOPE_URL = new URL('./', self.location.href);
 
