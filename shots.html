@@ -115,7 +115,12 @@
     } else if (go === 's5'){
       click($(D, '[data-act="go"][data-stage="5"]'));
       await sleep(700);
-      click($$(D, '#quizOptions .opt')[1]);
+      var opts5 = $$(D, '#quizOptions .opt');
+      for (var oi = 0; oi < opts5.length; oi++){
+        click(opts5[oi]);
+        await sleep(80);
+        if (opts5[oi].classList.contains('right')) break;
+      }
       await sleep(600);
     }
     st.textContent = 'READY';
