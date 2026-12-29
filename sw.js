@@ -1,7 +1,7 @@
 // sw.js — 한글 깨우기 서비스 워커 (앱 셸 + 오디오 전체 오프라인 캐시)
 //
 // 캐시 대상: 이 앱의 정적 파일 전부
-//   index.html, manifest.json, 아이콘 3종, audio/*.mp3 69개
+//   index.html, manifest.json, 아이콘 3종, audio/*.mp3 106개 (letter 40 · guide 17 · syl 24 · word 12 · sent 8 · phrase 5)
 //   → 상대 경로 './' 로 저장하므로 저장소가 어느 주소에 올라가도 그 하위 경로(scope) 안에서만 동작한다.
 // 캐시하지 않음: 이 앱 범위 밖 요청 · 다른 출처 요청 · GET 이외의 요청.
 // 정책:
@@ -10,7 +10,7 @@
 //   · fetch    — 페이지 이동은 네트워크 우선(실패 시 캐시된 index.html),
 //                정적 파일은 캐시 우선 + 뒤에서 갱신(stale-while-revalidate)
 
-const CACHE_VERSION = 'v1.0.1';
+const CACHE_VERSION = 'v1.1.0';
 const CACHE_NAME = `hangul-kkaeugi-shell-${CACHE_VERSION}`;
 const SCOPE_URL = new URL('./', self.location.href);
 
@@ -21,6 +21,23 @@ const APP_SHELL = [
   './icon-192.png',
   './icon-512.png',
   './apple-touch-icon.png',
+  './audio/guide_01.mp3',
+  './audio/guide_02.mp3',
+  './audio/guide_03.mp3',
+  './audio/guide_04.mp3',
+  './audio/guide_05.mp3',
+  './audio/guide_06.mp3',
+  './audio/guide_07.mp3',
+  './audio/guide_08.mp3',
+  './audio/guide_09.mp3',
+  './audio/guide_10.mp3',
+  './audio/guide_11.mp3',
+  './audio/guide_12.mp3',
+  './audio/guide_13.mp3',
+  './audio/guide_14.mp3',
+  './audio/guide_15.mp3',
+  './audio/guide_16.mp3',
+  './audio/guide_17.mp3',
   './audio/letter_01.mp3',
   './audio/letter_02.mp3',
   './audio/letter_03.mp3',
@@ -41,6 +58,26 @@ const APP_SHELL = [
   './audio/letter_18.mp3',
   './audio/letter_19.mp3',
   './audio/letter_20.mp3',
+  './audio/letter_21.mp3',
+  './audio/letter_22.mp3',
+  './audio/letter_23.mp3',
+  './audio/letter_24.mp3',
+  './audio/letter_25.mp3',
+  './audio/letter_26.mp3',
+  './audio/letter_27.mp3',
+  './audio/letter_28.mp3',
+  './audio/letter_29.mp3',
+  './audio/letter_30.mp3',
+  './audio/letter_31.mp3',
+  './audio/letter_32.mp3',
+  './audio/letter_33.mp3',
+  './audio/letter_34.mp3',
+  './audio/letter_35.mp3',
+  './audio/letter_36.mp3',
+  './audio/letter_37.mp3',
+  './audio/letter_38.mp3',
+  './audio/letter_39.mp3',
+  './audio/letter_40.mp3',
   './audio/phrase_1_well.mp3',
   './audio/phrase_2_sticker.mp3',
   './audio/phrase_3_oops.mp3',
