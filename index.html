@@ -1,0 +1,1700 @@
+<!doctype html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>한글 깨우기</title>
+<meta name="theme-color" content="#FFE8A3">
+<meta name="theme-color" content="#1E2636" media="(prefers-color-scheme: dark)">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="한글 깨우기">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<script>
+/* PWA: 서비스워커 등록 (오프라인 캐시). 게임·학습 로직과는 무관하다. */
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('./sw.js').catch(function () {});
+  });
+}
+</script>
+<style>
+/*
+  이 페이지가 될 수 있는 것 셋:
+   1) 자석 글자판 — 민트빛 철판 냉장고 문에 자석 자음·모음이 붙어 있는 것
+   2) 한글 원목 블록 상자 — 단풍나무 블록을 쏟아 놓은 놀이방 바닥
+   3) 크레용 그림과 스티커가 붙은 도화지 — 노란 색지에 테이프로 붙인 흰 종이 카드와 스티커 판
+  고른 것: 3) 크레용 그림 스티커 도화지. 다섯 살이 처음 한글을 깨우는 손에는 오려 붙인 종이 카드와 스티커가 맞다.
+  바탕: 햇살 같은 버터빛 노란 색지(#FFE8A3). 그 위에 모서리가 조금씩 다른 흰 종이 카드를 비스테이프로 붙였다.
+  글꼴: 제목·글자는 Jua, 설명은 Pretendard. 테이프와 단추 색은 단계마다 주홍·청록·노랑·파랑·보라.
+  어두운 모드: 같은 색지를 밤 조명 아래로 낮춘 짙은 남색 바탕(#1E2636), 종이 카드는 #2B3447.
+*/
+:root{
+  --ground: #FFE8A3;
+  --paper: #FFFDF6;
+  --paper-line: #E8D3A0;
+  --ink: #3A2A12;
+  --ink-soft: #6E5B3C;
+  --teal: #0E7A6B;
+  --teal-shadow: #07594E;
+  --acc: #0E7A6B;
+  --acc-shadow: #07594E;
+  --acc-soft: #CFF0E8;
+  --acc-ink: #0B665A;
+  --acc-tape: #FFD98A;
+  --danger: #B3261E;
+  --trace: #E0472F;
+  --ghost: rgba(58,42,18,.15);
+  --trace-bg: rgba(255,255,255,.55);
+  --bar-bg: rgba(255,232,163,.9);
+  --opt-bg: #FFFFFF;
+  --soft-empty: #D7C18B;
+  --shadow-ink: rgba(120,80,20,.18);
+  --shadow-paper: rgba(120,80,20,.12);
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --ground: #1E2636;
+    --paper: #2B3447;
+    --paper-line: #46536E;
+    --ink: #FFF4DC;
+    --ink-soft: #CBBE9F;
+    --danger: #E5534B;
+    --trace: #FF8A6B;
+    --ghost: rgba(255,244,220,.18);
+    --trace-bg: rgba(255,255,255,.05);
+    --bar-bg: rgba(30,38,54,.9);
+    --opt-bg: #333E55;
+    --soft-empty: #58657F;
+    --shadow-ink: rgba(0,0,0,.4);
+    --shadow-paper: rgba(0,0,0,.3);
+  }
+}
+/* 단계별 색: 테이프·번호·버튼에 함께 쓴다 */
+.stage-1{ --acc:#B93A26; --acc-shadow:#7E2517; --acc-soft:#FFDCD3; --acc-ink:#9E2E1D; --acc-tape:#FFB4A4; }
+.stage-2{ --acc:#0E7A6B; --acc-shadow:#07594E; --acc-soft:#CFF0E8; --acc-ink:#0A5E54; --acc-tape:#9FDCCF; }
+.stage-3{ --acc:#8A5A00; --acc-shadow:#5E3D00; --acc-soft:#FFE9B5; --acc-ink:#7A4F00; --acc-tape:#FFD98A; }
+.stage-4{ --acc:#2453A8; --acc-shadow:#173878; --acc-soft:#D8E6FF; --acc-ink:#1E4690; --acc-tape:#B5CDFB; }
+.stage-5{ --acc:#5B39A3; --acc-shadow:#3D2474; --acc-soft:#E7DCFF; --acc-ink:#4A2D8C; --acc-tape:#D4C1FB; }
+@media (prefers-color-scheme: dark){
+  :root{ --acc-ink:#6FE0CC; }
+  .stage-1{ --acc-soft:#4C2A24; --acc-ink:#FF9B85; }
+  .stage-2{ --acc-soft:#163F3A; --acc-ink:#6FE0CC; }
+  .stage-3{ --acc-soft:#453714; --acc-ink:#FFD166; }
+  .stage-4{ --acc-soft:#20345C; --acc-ink:#8FB5FF; }
+  .stage-5{ --acc-soft:#31264F; --acc-ink:#C2A6FF; }
+  .tape::before{ filter: brightness(.72); }
+  .cell.filled{ color:#fff; }
+  .reward-chip{ background:#323C52; }
+  .reward-chip.open{ background:#4A3F1E; border-color:#C79A2A; box-shadow: 0 2px 0 #7A6320; }
+  .btn.primary{ color:#fff; }
+  .stamp-btn{ border-color:#FFE6DE; }
+  .stamp-btn.done{ border-color: var(--acc); }
+}
+*{ box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body{ margin:0; padding:0; }
+body{
+  min-height: 100vh;
+  background-color: var(--ground);
+  background-image: radial-gradient(rgba(170,120,30,.12) 2px, transparent 2.4px), radial-gradient(rgba(170,120,30,.08) 2px, transparent 2.4px);
+  background-size: 40px 40px, 40px 40px;
+  background-position: 0 0, 20px 20px;
+  color: var(--ink);
+  font-family: Pretendard, system-ui, -apple-system, sans-serif;
+  font-size: 17px;
+  line-height: 1.5;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+  overflow-x: hidden;
+  padding-bottom: env(safe-area-inset-bottom);
+  transition: background-color .2s ease, color .2s ease;
+}
+@media (prefers-color-scheme: dark){
+  body{ background-image: radial-gradient(rgba(255,255,255,.05) 2px, transparent 2.4px), radial-gradient(rgba(255,255,255,.035) 2px, transparent 2.4px); }
+}
+[hidden]{ display: none !important; }
+.jua{ font-family: Jua, Pretendard, sans-serif; font-weight: 400; }
+button{ font: inherit; color: inherit; -webkit-appearance: none; appearance: none; }
+button:focus-visible{ outline: 3px solid var(--acc); outline-offset: 2px; }
+
+/* ===== 공통 막대 ===== */
+.bar{
+  position: sticky; top: 0; z-index: 40;
+  display: flex; align-items: center; gap: 8px;
+  padding: calc(8px + env(safe-area-inset-top)) 12px 8px;
+  background: var(--bar-bg);
+  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+}
+.bar-title{ flex: 1; min-width: 0; font-family: Jua, Pretendard, sans-serif; font-size: 21px; line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.bar-back{ flex-shrink: 0; min-height: 44px; padding: 0 13px; border-radius: 999px; border: 1.5px solid var(--paper-line); background: var(--paper); font-weight: 800; font-size: 15px; cursor: pointer; box-shadow: 0 2px 0 var(--shadow-ink); }
+.bar-back:active{ transform: translateY(2px); box-shadow: none; }
+.count-pill{ flex-shrink: 0; display: inline-flex; align-items: center; min-height: 36px; padding: 4px 11px; border-radius: 999px; border: 1.5px solid var(--paper-line); background: var(--paper); font-weight: 800; font-size: 15px; white-space: nowrap; }
+.icon-btn{ flex-shrink: 0; width: 44px; height: 44px; border-radius: 50%; border: 1.5px solid var(--paper-line); background: var(--paper); font-size: 21px; line-height: 1; cursor: pointer; display: grid; place-items: center; padding: 0; }
+.icon-btn:active{ transform: scale(.94); }
+
+.wrap{ width: 100%; max-width: 520px; margin: 0 auto; padding: 4px 16px 28px; }
+.screen[hidden]{ display: none; }
+
+/* ===== 종이 카드 · 테이프 ===== */
+.paper{
+  position: relative;
+  background: var(--paper);
+  border: 1.5px solid var(--paper-line);
+  border-radius: 22px 18px 24px 16px / 18px 24px 16px 22px;
+  box-shadow: 0 2px 0 var(--shadow-ink), 0 10px 22px var(--shadow-paper);
+}
+.tape{ margin-top: 12px; }
+.tape::before{
+  content: ''; position: absolute; top: -11px; left: 50%; width: 76px; height: 22px;
+  transform: translateX(-50%) rotate(-2deg);
+  background: var(--acc-tape, #FFD98A); opacity: .92; border-radius: 3px;
+  box-shadow: 0 1px 2px rgba(90,60,20,.14); pointer-events: none;
+}
+
+/* ===== 버튼 ===== */
+.btn{
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  min-height: 48px; padding: 10px 16px; border-radius: 16px;
+  border: 1.5px solid var(--paper-line); background: var(--paper); color: var(--ink);
+  font-weight: 800; cursor: pointer;
+  box-shadow: 0 3px 0 var(--shadow-ink);
+  transition: transform .08s ease, box-shadow .08s ease;
+}
+.btn:active{ transform: translateY(2px); box-shadow: 0 1px 0 var(--shadow-ink); }
+.btn:disabled{ opacity: .45; box-shadow: none; cursor: default; }
+.btn.primary{ background: var(--acc); color: #fff; border-color: transparent; box-shadow: 0 4px 0 var(--acc-shadow); }
+.btn.primary:active{ box-shadow: 0 1px 0 var(--acc-shadow); }
+.btn.ghost{ background: transparent; border-style: dashed; color: var(--ink-soft); box-shadow: none; }
+.btn.big{ font-family: Jua, Pretendard, sans-serif; font-weight: 400; font-size: 20px; min-height: 54px; padding: 12px 20px; }
+.btn.danger{ background: var(--danger); color: #fff; border-color: transparent; box-shadow: 0 4px 0 rgba(0,0,0,.25); }
+
+/* ===== 집 화면 ===== */
+.home-grid{ display: block; }
+.hero{ padding: 16px 16px 14px; display: flex; flex-direction: column; align-items: flex-start; gap: 4px; overflow: hidden; }
+.hero-title{ margin: 0; font-family: Jua, Pretendard, sans-serif; font-size: 34px; line-height: 1.2; padding-right: 76px; }
+.hero-sub{ margin: 0; font-size: 16px; font-weight: 700; color: var(--ink-soft); padding-right: 60px; }
+.hero-side{ position: absolute; right: 10px; top: 12px; display: flex; font-size: 38px; line-height: 1; transform: rotate(7deg); pointer-events: none; }
+.hello-btn{ margin-top: 8px; min-height: 44px; padding: 6px 14px; border-radius: 999px; border: 1.5px dashed var(--acc-ink); background: transparent; color: var(--acc-ink); font-weight: 800; font-size: 15px; cursor: pointer; }
+.hello-btn:active{ transform: scale(.96); }
+
+.next-card{ margin-top: 14px; padding: 12px 14px 12px; }
+.next-top{ display: flex; justify-content: space-between; align-items: center; font-size: 13px; font-weight: 800; color: var(--ink-soft); }
+.next-main{ display: flex; align-items: center; gap: 10px; margin-top: 4px; }
+.next-emoji{ font-size: 40px; line-height: 1; }
+.next-text{ min-width: 0; }
+.next-name{ font-family: Jua, Pretendard, sans-serif; font-size: 22px; line-height: 1.2; }
+.next-sub{ font-size: 15px; font-weight: 800; color: var(--acc-ink); margin-top: 2px; }
+.rdots{ display: flex; gap: 6px; margin-top: 10px; flex-wrap: wrap; }
+.rdot{ width: 18px; height: 18px; border-radius: 50%; border: 2px dashed var(--soft-empty); background: transparent; }
+.rdot.on{ background: var(--acc); border: 2px solid var(--acc); }
+
+.sec-title{ margin: 20px 4px 0; font-family: Jua, Pretendard, sans-serif; font-size: 22px; font-weight: 400; }
+.steps{ display: flex; flex-direction: column; }
+.step-card{
+  display: flex; align-items: center; gap: 11px; width: 100%;
+  margin-top: 11px; padding: 10px 12px 10px 10px; min-height: 68px;
+  text-align: left; cursor: pointer;
+  transition: transform .08s ease;
+}
+.step-card:active{ transform: scale(.98); }
+.step-no{ flex-shrink: 0; width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center; background: var(--acc); color: #fff; font-size: 23px; line-height: 1; box-shadow: inset 0 -3px 0 rgba(0,0,0,.15); }
+.step-body{ flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+.step-title{ font-family: Jua, Pretendard, sans-serif; font-size: 20px; line-height: 1.25; }
+.step-sub{ font-size: 13px; font-weight: 600; color: var(--ink-soft); line-height: 1.35; }
+.step-prog{ font-size: 12.5px; font-weight: 800; color: var(--acc-ink); margin-top: 2px; }
+.step-arrow{ flex-shrink: 0; font-size: 30px; line-height: 1; color: var(--acc-ink); font-weight: 800; }
+
+.board{ margin-top: 16px; padding: 14px 12px 12px; }
+.board-title-row{ display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 10px; }
+.board-title-row h2{ margin: 0; font-family: Jua, Pretendard, sans-serif; font-size: 21px; font-weight: 400; }
+.board-total{ font-weight: 800; color: var(--acc-ink); white-space: nowrap; font-size: 15px; }
+.board-group + .board-group{ margin-top: 12px; }
+.board-head{ display: flex; justify-content: space-between; gap: 8px; font-size: 13px; font-weight: 800; color: var(--ink-soft); margin-bottom: 5px; }
+.board-grid{ display: grid; grid-template-columns: repeat(10, minmax(0,1fr)); gap: 5px; }
+.cell{ aspect-ratio: 1/1; border-radius: 50%; display: grid; place-items: center; min-width: 0; overflow: hidden; font-family: Jua, Pretendard, sans-serif; font-size: 14px; font-weight: 700; line-height: 1; }
+.cell.empty{ background: transparent; border: 1.5px dashed var(--soft-empty); }
+.cell.filled{ color: #fff; box-shadow: inset 0 -2px 0 rgba(0,0,0,.14); }
+.cell.filled.st-1{ background: #B93A26; }
+.cell.filled.st-2{ background: #0E7A6B; }
+.cell.filled.st-3{ background: #8A5A00; }
+.cell.filled.st-4{ background: #2453A8; }
+.cell.filled.st-5{ background: #5B39A3; }
+
+.shelf{ margin-top: 14px; padding: 14px 12px 14px; }
+.shelf-sub{ font-size: 13px; font-weight: 700; color: var(--ink-soft); }
+.shelf-grid{ display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.reward-chip{ display: flex; align-items: center; gap: 6px; min-height: 54px; padding: 6px 8px; border-radius: 14px; border: 1.5px solid var(--paper-line); background: #FFF9E8; color: var(--ink); text-align: left; cursor: pointer; position: relative; transition: transform .08s ease; }
+.reward-chip:active{ transform: scale(.97); }
+.reward-chip.open{ background: #FFF1BF; border-color: #E0B33A; box-shadow: 0 2px 0 #E2C165; }
+.reward-chip.locked{ opacity: .62; background: transparent; }
+.rc-emoji{ font-size: 24px; line-height: 1; flex-shrink: 0; }
+.rc-body{ display: flex; flex-direction: column; min-width: 0; flex: 1; }
+.rc-n{ font-size: 12px; font-weight: 800; color: var(--ink-soft); line-height: 1.2; }
+.rc-name{ font-family: Jua, Pretendard, sans-serif; font-size: 14px; line-height: 1.25; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.rc-state{ font-size: 15px; flex-shrink: 0; }
+.reward-chip.shake{ animation: shake .35s ease; }
+
+.parent-row{ text-align: center; margin-top: 22px; }
+.parent-btn{ min-height: 44px; padding: 8px 18px; border-radius: 999px; border: 1.5px dashed var(--ink-soft); background: transparent; color: var(--ink-soft); font-weight: 700; font-size: 14px; cursor: pointer; }
+
+/* ===== 단계 공통 ===== */
+.stage-hint{ margin: 4px 2px 12px; font-size: 16px; font-weight: 700; color: var(--ink-soft); }
+.stage-hint.center{ text-align: center; }
+.progress-line{ display: flex; align-items: center; gap: 10px; margin: 2px 2px 10px; font-weight: 800; font-size: 15px; color: var(--ink-soft); }
+.sp-bar{ flex: 1; height: 12px; background: var(--paper); border: 1.5px solid var(--paper-line); border-radius: 999px; overflow: hidden; }
+.sp-bar i{ display: block; height: 100%; background: var(--acc); border-radius: 999px; }
+.nav-row{ display: flex; gap: 10px; margin-top: 16px; }
+.nav-btn{ flex: 1; min-height: 54px; font-family: Jua, Pretendard, sans-serif; font-weight: 400; font-size: 20px; }
+.nav-btn.primary{ animation: none; }
+.nav-btn.pulse{ animation: btnPulse 1.1s ease-in-out infinite; }
+@keyframes btnPulse{ 0%,100%{ transform: scale(1); } 50%{ transform: scale(1.04); } }
+
+/* ===== 1단계 ===== */
+.tabs{ display: flex; gap: 8px; margin: 2px 0 10px; }
+.tab{ flex: 1; min-height: 48px; border-radius: 14px; border: 1.5px solid var(--paper-line); background: var(--paper); font-family: Jua, Pretendard, sans-serif; font-size: 19px; color: var(--ink-soft); cursor: pointer; }
+.tab.on{ background: var(--acc); color: #fff; border-color: transparent; box-shadow: 0 3px 0 var(--acc-shadow); }
+.letter-card{ padding: 14px 14px 16px; display: flex; flex-direction: column; gap: 10px; }
+.letter-head{ display: flex; align-items: center; justify-content: center; gap: 14px; }
+.big-letter{ font-family: Jua, Pretendard, sans-serif; font-size: 122px; line-height: 1; min-width: 144px; min-height: 144px; padding: 0 10px; border-radius: 26px; border: none; background: var(--acc-soft); color: var(--ink); cursor: pointer; box-shadow: inset 0 -5px 0 rgba(120,80,20,.10); }
+.big-letter:active{ transform: scale(.96); }
+.big-letter.bounce{ animation: letterBounce .5s ease; }
+@keyframes letterBounce{ 0%{ transform: scale(1); } 35%{ transform: scale(1.12) rotate(-3deg); } 70%{ transform: scale(.97); } 100%{ transform: scale(1); } }
+.letter-side{ display: flex; flex-direction: column; align-items: center; gap: 2px; min-width: 92px; }
+.letter-emoji{ font-size: 46px; line-height: 1.1; }
+.letter-word{ font-family: Jua, Pretendard, sans-serif; font-size: 24px; }
+.letter-sound{ font-size: 14px; font-weight: 800; color: var(--acc-ink); background: var(--acc-soft); padding: 2px 10px; border-radius: 999px; }
+.trace-box{ display: flex; flex-direction: column; align-items: center; gap: 6px; }
+#traceCanvas{ width: 100%; max-width: 300px; aspect-ratio: 1/1; height: auto; display: block; touch-action: none; border-radius: 18px; background: var(--trace-bg); border: 2px dashed var(--paper-line); cursor: crosshair; }
+.trace-badge{ font-weight: 800; font-size: 15px; color: var(--ink-soft); text-align: center; min-height: 24px; }
+.trace-badge.won{ color: var(--acc-ink); }
+.letter-actions{ display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+
+/* ===== 2단계 ===== */
+.build-card{ padding: 16px 12px 14px; }
+.build-slots{ display: flex; align-items: center; justify-content: center; gap: 6px; }
+.slot{ display: grid; place-items: center; width: 64px; height: 64px; border-radius: 16px; background: var(--acc-soft); font-family: Jua, Pretendard, sans-serif; font-size: 38px; color: var(--ink); border: 2px dashed transparent; }
+.slot.result{ border: 2px dashed var(--acc); background: var(--paper); color: var(--acc-ink); cursor: pointer; padding: 0; }
+.slot.result:disabled{ color: var(--ink-soft); border-color: var(--paper-line); background: transparent; cursor: default; }
+.slot.result.pop{ animation: resultPop .5s cubic-bezier(.2,1.5,.4,1); }
+@keyframes resultPop{ 0%{ transform: scale(.4) rotate(-12deg); } 60%{ transform: scale(1.18) rotate(4deg); } 100%{ transform: scale(1); } }
+.op{ font-family: Jua, Pretendard, sans-serif; font-size: 30px; color: var(--ink-soft); }
+.build-msg{ text-align: center; font-weight: 800; color: var(--ink-soft); margin-top: 10px; min-height: 24px; font-size: 15px; }
+.tile-label{ font-family: Jua, Pretendard, sans-serif; font-weight: 400; font-size: 18px; margin: 16px 4px 6px; color: var(--ink-soft); }
+.tiles{ display: grid; gap: 8px; }
+.tiles-c{ grid-template-columns: repeat(6, minmax(0,1fr)); }
+.tiles-v{ grid-template-columns: repeat(4, minmax(0,1fr)); }
+.tile{ min-height: 62px; border-radius: 16px; border: 2px solid var(--paper-line); background: var(--paper); font-family: Jua, Pretendard, sans-serif; font-size: 32px; color: var(--ink); cursor: pointer; box-shadow: 0 3px 0 var(--shadow-ink); transition: transform .08s ease; padding: 0; }
+.tile:active{ transform: translateY(2px); box-shadow: none; }
+.tile.sel{ background: var(--acc); color: #fff; border-color: transparent; box-shadow: 0 3px 0 var(--acc-shadow); transform: translateY(-2px); }
+.syl-head{ display: flex; justify-content: space-between; align-items: baseline; margin: 18px 4px 8px; }
+.syl-head h2{ font-family: Jua, Pretendard, sans-serif; font-weight: 400; font-size: 18px; margin: 0; color: var(--ink-soft); }
+.syl-head span{ font-weight: 800; color: var(--ink-soft); font-size: 15px; }
+.syl-grid{ display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 8px; }
+.syli{ min-height: 52px; border-radius: 14px; border: 1.5px solid var(--paper-line); background: var(--paper); color: var(--ink); font-family: Jua, Pretendard, sans-serif; font-size: 24px; cursor: pointer; padding: 0; }
+.syli:disabled{ color: var(--soft-empty); background: transparent; border-style: dashed; font-size: 18px; cursor: default; }
+.syli.made{ background: var(--acc-soft); border-color: transparent; box-shadow: 0 2px 0 rgba(0,0,0,.08); }
+.syli.pop{ animation: tilePop .3s ease; }
+@keyframes tilePop{ 0%{ transform: scale(.9); } 50%{ transform: scale(1.12); } 100%{ transform: scale(1); } }
+
+/* ===== 3·4단계 카드 ===== */
+.word-card, .sent-card{ padding: 16px 16px 18px; display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.picture{ display: flex; align-items: center; justify-content: center; gap: 4px; width: 100%; min-height: 150px; padding: 14px 10px; border: none; border-radius: 18px; background: var(--acc-soft); cursor: pointer; }
+.picture:active .pic-emoji{ transform: scale(.94); }
+.pic-emoji{ font-size: 108px; line-height: 1.1; display: inline-block; transition: transform .12s ease; }
+.pic-emoji.small{ font-size: 52px; vertical-align: 10px; }
+.word-big{ display: flex; justify-content: center; gap: 10px; font-family: Jua, Pretendard, sans-serif; font-size: 76px; line-height: 1.15; color: var(--ink); }
+.word-big .wch{ display: inline-block; }
+.word-big.playing .wch{ animation: wchPop .45s ease both; }
+.word-big.playing .wch:nth-child(2){ animation-delay: .26s; }
+.word-big.playing .wch:nth-child(3){ animation-delay: .52s; }
+@keyframes wchPop{ 0%{ transform: translateY(0) scale(1); } 40%{ transform: translateY(-10px) scale(1.14); color: var(--acc); } 100%{ transform: none; } }
+.sentence{ margin: 4px 0 12px; font-family: Jua, Pretendard, sans-serif; font-size: 28px; line-height: 1.55; text-align: center; color: var(--ink); }
+.sentence .sw{ display: inline-block; }
+.sentence.playing .sw{ animation: wchPop .5s ease both; }
+.sentence.playing .sw:nth-child(2){ animation-delay: .24s; }
+.sentence.playing .sw:nth-child(3){ animation-delay: .52s; }
+.sentence.playing .sw:nth-child(4){ animation-delay: .8s; }
+.sentence.playing .sw:nth-child(5){ animation-delay: 1.08s; }
+.try-line{ margin: 2px 0 0; color: var(--ink-soft); font-weight: 700; font-size: 15px; }
+.stamp-btn{ margin-top: 16px; width: 100%; min-height: 62px; border-radius: 18px; border: 2.5px dashed #FFE6DE; background: var(--acc); color: #fff; font-family: Jua, Pretendard, sans-serif; font-size: 21px; cursor: pointer; box-shadow: 0 4px 0 var(--acc-shadow); transition: transform .08s ease; }
+.stamp-btn:active{ transform: translateY(3px); box-shadow: 0 1px 0 var(--acc-shadow); }
+.stamp-btn.done{ background: var(--acc-soft); color: var(--acc-ink); border: 2.5px dashed var(--acc); box-shadow: none; cursor: default; }
+
+/* ===== 5단계 퀴즈 ===== */
+.quiz-card{ padding: 16px 14px 18px; display: flex; flex-direction: column; align-items: center; gap: 12px; }
+.quiz-top{ display: flex; flex-direction: column; align-items: center; gap: 2px; }
+.quiz-num{ font-family: Jua, Pretendard, sans-serif; font-size: 24px; color: var(--acc-ink); }
+.quiz-sub{ font-size: 15px; font-weight: 700; color: var(--ink-soft); }
+.quiz-listen{ min-height: 58px; padding: 8px 26px; border-radius: 999px; border: none; background: var(--acc); color: #fff; font-family: Jua, Pretendard, sans-serif; font-size: 22px; cursor: pointer; box-shadow: 0 4px 0 var(--acc-shadow); }
+.quiz-listen:active{ transform: translateY(3px); box-shadow: 0 1px 0 var(--acc-shadow); }
+.quiz-options{ display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 10px; width: 100%; }
+.opt{ min-height: 120px; padding: 6px; border-radius: 18px; border: 2px solid var(--paper-line); background: var(--opt-bg); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; cursor: pointer; transition: transform .1s ease; }
+.opt-emoji{ font-size: 66px; line-height: 1.1; }
+.opt-word{ font-family: Jua, Pretendard, sans-serif; font-size: 20px; color: var(--ink); }
+.opt:active{ transform: scale(.95); }
+.opt.right{ background: #D9F5E3; border-color: #2E9E5B; animation: optRight .5s ease; }
+.opt.right .opt-word{ color: #14532D; }
+.opt.wrong{ background: #FBDFDB; border-color: #C0392B; animation: shake .35s ease; opacity: .55; }
+.opt.dim{ opacity: .35; }
+@keyframes optRight{ 0%{ transform: scale(1); } 50%{ transform: scale(1.08) rotate(-2deg); } 100%{ transform: scale(1); } }
+@keyframes shake{ 0%,100%{ transform: translateX(0); } 25%{ transform: translateX(-6px); } 75%{ transform: translateX(6px); } }
+.finish-card{ margin-top: 14px; padding: 24px 18px 20px; display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; }
+.finish-emoji{ font-size: 84px; line-height: 1.1; }
+.finish-card h2{ margin: 0; font-family: Jua, Pretendard, sans-serif; font-size: 26px; font-weight: 400; }
+.finish-card p{ margin: 0 0 8px; color: var(--ink-soft); font-weight: 700; }
+.finish-card .btn{ width: 100%; }
+
+/* ===== 토스트 ===== */
+.toast{ position: fixed; left: 50%; top: calc(env(safe-area-inset-top) + 62px); z-index: 300; display: flex; align-items: center; gap: 8px; padding: 9px 18px; border-radius: 999px; background: #3A2A12; color: #FFF6DD; font-weight: 800; font-size: 17px; white-space: nowrap; pointer-events: none; opacity: 0; transform: translate(-50%, -14px) scale(.85); transition: opacity .18s ease, transform .22s cubic-bezier(.2,1.5,.4,1); box-shadow: 0 8px 20px rgba(0,0,0,.25); }
+.toast.show{ opacity: 1; transform: translate(-50%, 0) scale(1); }
+.toast-glyph{ font-size: 23px; line-height: 1; font-family: Jua, Pretendard, sans-serif; }
+@media (prefers-color-scheme: dark){ .toast{ background: #FFF1C9; color: #3A2A12; } }
+
+/* ===== 보상·부모님 덮개 ===== */
+.overlay{ position: fixed; inset: 0; z-index: 100; display: flex; align-items: center; justify-content: center; padding: 14px; background: rgba(24,16,8,.62); }
+.reward-box, .parent-box{ width: min(100%, 440px); max-height: calc(100dvh - 28px); overflow: auto; background: var(--paper); border-radius: 24px; padding: 14px 14px calc(14px + env(safe-area-inset-bottom)); box-shadow: 0 22px 60px rgba(0,0,0,.4); display: flex; flex-direction: column; gap: 10px; }
+.reward-box{ background: var(--paper); }
+.reward-title{ margin: 2px 0 0; text-align: center; font-family: Jua, Pretendard, sans-serif; font-size: 27px; }
+.reward-scene{ position: relative; height: min(46vh, 360px); min-height: 230px; border-radius: 18px; overflow: hidden; background: #17203A; flex-shrink: 0; }
+.reward-caption{ margin: 0; text-align: center; font-weight: 700; font-size: 16px; color: var(--ink); }
+.reward-box .btn{ width: 100%; }
+
+/* 보상 무대 */
+.fx-canvas{ position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.scene-center-emoji{ position: absolute; left: 50%; top: 50%; z-index: 1; transform: translate(-50%,-50%); font-size: 96px; line-height: 1; filter: drop-shadow(0 6px 16px rgba(0,0,0,.35)); animation: bob 1.4s ease-in-out infinite; pointer-events: none; }
+.scene-center-emoji.small-emoji{ top: 42%; font-size: 78px; }
+@keyframes bob{ 0%,100%{ transform: translate(-50%,-50%) scale(1) rotate(-4deg); } 50%{ transform: translate(-50%,-56%) scale(1.08) rotate(4deg); } }
+
+.kind-confetti{ background: radial-gradient(circle at 50% 20%, #3A2C6B, #141A3C 70%); }
+.kind-fireworks{ background: radial-gradient(circle at 50% 72%, #25194C, #070B24 75%); }
+.kind-fireworks .scene-center-emoji{ font-size: 84px; animation: bob 1.8s ease-in-out infinite; z-index: 2; }
+
+.kind-rainbow{ background: linear-gradient(#9ED8FF, #E6F6FF 68%, #C8EFA8); }
+.rainbow-svg{ position: absolute; left: 50%; bottom: 0; width: 112%; max-width: 500px; height: 80%; transform: translateX(-50%); }
+.rb{ stroke-dasharray: 520; stroke-dashoffset: 520; animation: rbDraw 1.1s ease-out forwards; }
+.rb2{ animation-delay: .18s; } .rb3{ animation-delay: .36s; } .rb4{ animation-delay: .54s; } .rb5{ animation-delay: .72s; } .rb6{ animation-delay: .9s; }
+@keyframes rbDraw{ to{ stroke-dashoffset: 0; } }
+.cloud{ position: absolute; font-size: 42px; line-height: 1; animation: cloudDrift 6s ease-in-out infinite alternate; }
+.cloud.c1{ top: 8%; left: 4%; } .cloud.c2{ top: 3%; right: 6%; animation-delay: -2s; } .cloud.c3{ bottom: 8%; right: -2%; font-size: 34px; animation-delay: -4s; }
+@keyframes cloudDrift{ from{ transform: translateX(0); } to{ transform: translateX(14px); } }
+
+.kind-balloon{ background: linear-gradient(#FFE7F1 0%, #D9F1FF 55%, #E9FFE0 100%); }
+.balloon{ position: absolute; bottom: -120px; left: var(--x); width: 46px; height: 58px; border-radius: 50% 50% 46% 46% / 55% 55% 45% 45%; background: var(--c); animation: floatUp var(--dur) linear var(--d) infinite; box-shadow: inset -6px -8px 0 rgba(0,0,0,.08); }
+.balloon::after{ content: ''; position: absolute; left: 50%; top: 99%; width: 2px; height: 70px; background: rgba(90,70,60,.45); transform: translateX(-50%); }
+.balloon::before{ content: ''; position: absolute; left: 22%; top: 16%; width: 9px; height: 13px; border-radius: 50%; background: rgba(255,255,255,.65); transform: rotate(20deg); }
+@keyframes floatUp{ 0%{ transform: translateY(0) translateX(0) rotate(-3deg); } 50%{ transform: translateY(-330px) translateX(10px) rotate(3deg); } 100%{ transform: translateY(-660px) translateX(-6px) rotate(-2deg); } }
+
+.kind-bear{ background: radial-gradient(circle at 50% 45%, #FFE9A8 0%, #F6B85C 55%, #C96E2C 100%); }
+.kind-bear .spot{ position: absolute; top: -30%; left: 50%; width: 120px; height: 180%; background: linear-gradient(rgba(255,255,255,.5), rgba(255,255,255,0)); clip-path: polygon(45% 0, 55% 0, 100% 100%, 0 100%); transform-origin: 50% 0; animation: sweep 3s ease-in-out infinite alternate; pointer-events: none; }
+.spot.s1{ transform: rotate(-28deg); } .spot.s2{ transform: rotate(0deg); animation-delay: -1s; } .spot.s3{ transform: rotate(28deg); animation-delay: -2s; }
+@keyframes sweep{ from{ opacity: .45; } to{ opacity: .95; } }
+.bear-btn{ position: absolute; left: 50%; top: 46%; transform: translate(-50%,-50%); padding: 0; margin: 0; border: none; background: transparent; font-size: 124px; line-height: 1; cursor: pointer; animation: bearDance .7s ease-in-out infinite alternate; z-index: 1; }
+@keyframes bearDance{ from{ transform: translate(-50%,-50%) rotate(-8deg) translateY(0); } to{ transform: translate(-50%,-52%) rotate(8deg) translateY(-6px); } }
+.bear-btn.spin{ animation: bearSpin .75s ease-in-out 1; }
+@keyframes bearSpin{ from{ transform: translate(-50%,-50%) rotate(0deg) scale(1); } 50%{ transform: translate(-50%,-54%) rotate(180deg) scale(1.1); } to{ transform: translate(-50%,-50%) rotate(360deg) scale(1); } }
+.note{ position: absolute; font-size: 26px; line-height: 1; opacity: 0; animation: noteUp 2.4s linear infinite; pointer-events: none; }
+.note.n1{ left: 24%; top: 30%; animation-delay: 0s; } .note.n2{ left: 68%; top: 24%; animation-delay: -.8s; } .note.n3{ left: 76%; top: 48%; animation-delay: -1.6s; }
+@keyframes noteUp{ 0%{ transform: translateY(0) rotate(-8deg); opacity: 0; } 15%{ opacity: 1; } 100%{ transform: translateY(-90px) translateX(12px) rotate(10deg); opacity: 0; } }
+.tap-hint{ position: absolute; left: 0; right: 0; bottom: 8%; text-align: center; font-weight: 800; font-size: 14px; color: #6B3D00; background: rgba(255,255,255,.55); width: fit-content; margin: 0 auto; padding: 3px 12px; border-radius: 999px; pointer-events: none; }
+
+.kind-stars{ background: linear-gradient(#0B1036, #2B2A6B 70%, #5B4B8A); }
+.moon{ position: absolute; top: 9%; right: 9%; font-size: 54px; line-height: 1; filter: drop-shadow(0 0 14px rgba(255,240,180,.6)); }
+.shoot{ position: absolute; top: var(--top); left: var(--left); font-size: 24px; line-height: 1; opacity: 0; animation: shoot var(--dur) linear var(--delay) infinite; filter: drop-shadow(0 0 8px rgba(255,235,150,.9)); }
+@keyframes shoot{ 0%{ transform: translate(0,0) rotate(0deg); opacity: 0; } 8%{ opacity: 1; } 70%{ opacity: 1; } 100%{ transform: translate(-460px, 420px) rotate(-15deg); opacity: 0; } }
+
+.kind-crown{ background: radial-gradient(circle at 50% 45%, #FFF6CC 0%, #FFD34D 40%, #E08A00 100%); }
+.rays{ position: absolute; left: 50%; top: 45%; width: 560px; height: 560px; margin: -280px 0 0 -280px; background: repeating-conic-gradient(rgba(255,255,255,.38) 0 10deg, transparent 10deg 20deg); border-radius: 50%; animation: spin 14s linear infinite; }
+@keyframes spin{ to{ transform: rotate(360deg); } }
+.crown{ position: absolute; left: 50%; top: 36%; font-size: 120px; line-height: 1; transform: translate(-50%,-50%); filter: drop-shadow(0 8px 12px rgba(120,70,0,.35)); animation: crownIn 1.4s cubic-bezier(.2,1.4,.4,1) both; }
+@keyframes crownIn{ 0%{ transform: translate(-50%,-260px) rotate(-20deg) scale(.5); opacity: 0; } 100%{ transform: translate(-50%,-50%) rotate(0) scale(1); opacity: 1; } }
+.crown-text{ position: absolute; left: 0; right: 0; bottom: 12%; text-align: center; font-family: Jua, Pretendard, sans-serif; font-size: 44px; color: #6B3D00; text-shadow: 0 2px 0 #FFF3B8; }
+.spark{ position: absolute; font-size: 26px; animation: twinkle 1.8s ease-in-out infinite; }
+.spark.p1{ top: 18%; left: 18%; } .spark.p2{ top: 24%; right: 16%; animation-delay: -.6s; } .spark.p3{ bottom: 26%; left: 12%; animation-delay: -1.1s; }
+
+.kind-movie{ background: #150E24; }
+.theater{ position: absolute; inset: 0; display: grid; place-items: center; }
+.screen{ position: relative; width: 84%; aspect-ratio: 16/10; background: #0A1030; border-radius: 10px; overflow: hidden; border: 6px solid #E9C46A; box-shadow: 0 0 0 2px #6B3B1C, 0 12px 30px rgba(0,0,0,.5); }
+.screen video{ position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; background: #000; }
+.curtain{ position: absolute; top: 0; bottom: 0; width: 18%; background: repeating-linear-gradient(90deg, #B3122B 0 12px, #7C0B1F 12px 24px); z-index: 3; animation: curtainOpen 1.7s ease-in-out .4s forwards; }
+.curtain.left{ left: 0; } .curtain.right{ right: 0; animation-name: curtainOpenR; }
+@keyframes curtainOpen{ to{ transform: translateX(-102%); } }
+@keyframes curtainOpenR{ to{ transform: translateX(102%); } }
+.film-sky{ position: absolute; inset: 0; background: linear-gradient(#0D1648, #3B2C78 75%, #7A4E8C); }
+.film-moon{ position: absolute; top: 10%; right: 12%; font-size: 28px; line-height: 1; animation: twinkle 2.2s ease-in-out infinite; }
+.film-hill{ position: absolute; left: -10%; right: -10%; bottom: -40%; height: 70%; background: #1D4E4A; border-radius: 50%; }
+.film-walk{ position: absolute; bottom: 16%; left: -20%; font-size: 34px; line-height: 1; animation: walk 4.5s linear infinite; }
+@keyframes walk{ 0%{ left: -20%; transform: translateY(0); } 25%{ transform: translateY(-14px); } 50%{ transform: translateY(0); } 75%{ transform: translateY(-14px); } 100%{ left: 108%; transform: translateY(0); } }
+.film-caption{ position: absolute; left: 0; right: 0; bottom: 4%; text-align: center; color: #FFF4C2; font-family: Jua, Pretendard, sans-serif; font-size: 16px; z-index: 2; text-shadow: 0 1px 3px #000; }
+.tw{ position: absolute; font-size: 12px; animation: twinkle 1.8s ease-in-out infinite; }
+.tw.t1{ top: 12%; left: 12%; } .tw.t2{ top: 20%; left: 38%; animation-delay: -.5s; } .tw.t3{ top: 8%; left: 62%; animation-delay: -1s; } .tw.t4{ top: 30%; left: 82%; animation-delay: -1.4s; } .tw.t5{ top: 34%; left: 24%; animation-delay: -.8s; }
+@keyframes twinkle{ 0%,100%{ opacity: .3; transform: scale(.8); } 50%{ opacity: 1; transform: scale(1.15); } }
+
+/* 부모님 */
+.parent-box{ padding: 18px 16px calc(16px + env(safe-area-inset-bottom)); gap: 8px; }
+.parent-box h2{ margin: 0; font-family: Jua, Pretendard, sans-serif; font-weight: 400; font-size: 24px; }
+.ptotal{ margin: 0; font-weight: 700; }
+.plist{ list-style: none; margin: 2px 0 6px; padding: 0; display: flex; flex-direction: column; gap: 4px; }
+.plist li{ display: flex; justify-content: space-between; gap: 8px; font-size: 15px; color: var(--ink-soft); font-weight: 700; border-bottom: 1px dashed var(--paper-line); padding-bottom: 4px; }
+.plist li b{ color: var(--ink); white-space: nowrap; }
+.pwarn{ margin: 4px 0 0; font-weight: 800; font-size: 18px; text-align: center; }
+.pnote{ margin: 0 0 4px; font-size: 13px; color: var(--ink-soft); font-weight: 600; line-height: 1.45; }
+
+/* ===== 넓은 화면 ===== */
+@media (min-width: 900px){
+  html[data-wide] .home-wrap{ max-width: 1000px; }
+  html[data-wide] .home-grid{ display: grid; grid-template-columns: minmax(0,1.05fr) minmax(0,.95fr); grid-template-areas: "hero board" "next board" "steps shelf" "steps parent"; column-gap: 22px; align-items: start; }
+  html[data-wide] .hero{ grid-area: hero; }
+  html[data-wide] .next-card{ grid-area: next; }
+  html[data-wide] .steps-wrap{ grid-area: steps; }
+  html[data-wide] .board{ grid-area: board; margin-top: 12px; }
+  html[data-wide] .shelf{ grid-area: shelf; }
+  html[data-wide] .parent-row{ grid-area: parent; }
+  html[data-wide] .stage-wrap{ max-width: 560px; }
+}
+@media (prefers-reduced-motion: reduce){
+  *, *::before, *::after{ animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}
+</style>
+</head>
+<body>
+<div id="app">
+  <section id="screen-home" class="screen"></section>
+  <section id="screen-s1" class="screen stage-1" hidden></section>
+  <section id="screen-s2" class="screen stage-2" hidden></section>
+  <section id="screen-s3" class="screen stage-3" hidden></section>
+  <section id="screen-s4" class="screen stage-4" hidden></section>
+  <section id="screen-s5" class="screen stage-5" hidden></section>
+</div>
+
+<div id="rewardOverlay" class="overlay" hidden>
+  <div class="reward-box" role="dialog" aria-modal="true" aria-labelledby="rewardTitle">
+    <div class="reward-title" id="rewardTitle"></div>
+    <div class="reward-scene" id="rewardScene"></div>
+    <p class="reward-caption" id="rewardCaption"></p>
+    <button class="btn primary big" data-act="close-reward" id="rewardClose">🎉 신난다! 돌아가기</button>
+  </div>
+</div>
+
+<div id="parentOverlay" class="overlay" hidden>
+  <div class="parent-box" role="dialog" aria-modal="true" aria-label="부모님">
+    <h2>부모님</h2>
+    <div id="parentBody"></div>
+    <button class="btn big" data-act="close-parent">닫기</button>
+  </div>
+</div>
+
+<div id="stickerToast" class="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+'use strict';
+
+/* ======================= 데이터 ======================= */
+const LETTERS = [
+  { ch:'ㄱ', name:'기역', sound:'그', word:'고양이', emoji:'🐱', tip:"'ㄱ'은 고양이의 '그' 소리예요." },
+  { ch:'ㄴ', name:'니은', sound:'느', word:'나무',   emoji:'🌳', tip:"'ㄴ'은 나무의 '느' 소리예요." },
+  { ch:'ㄷ', name:'디귿', sound:'드', word:'달',     emoji:'🌙', tip:"'ㄷ'은 달의 '드' 소리예요." },
+  { ch:'ㄹ', name:'리을', sound:'르', word:'로봇',   emoji:'🤖', tip:"'ㄹ'은 로봇의 '르' 소리예요." },
+  { ch:'ㅁ', name:'미음', sound:'므', word:'모자',   emoji:'🎩', tip:"'ㅁ'은 모자의 '므' 소리예요." },
+  { ch:'ㅂ', name:'비읍', sound:'브', word:'바나나', emoji:'🍌', tip:"'ㅂ'은 바나나의 '브' 소리예요." },
+  { ch:'ㅅ', name:'시옷', sound:'스', word:'사과',   emoji:'🍎', tip:"'ㅅ'은 사과의 '스' 소리예요." },
+  { ch:'ㅇ', name:'이응', sound:'응', word:'우유',   emoji:'🥛', tip:"'ㅇ'은 우유처럼 '으' 소리로 시작해요." },
+  { ch:'ㅈ', name:'지읒', sound:'즈', word:'자동차', emoji:'🚗', tip:"'ㅈ'은 자동차의 '즈' 소리예요." },
+  { ch:'ㅎ', name:'히읗', sound:'흐', word:'해',     emoji:'☀️', tip:"'ㅎ'은 해의 '흐' 소리예요." },
+  { ch:'ㅏ', name:'아', sound:'아', word:'아이',     emoji:'👶', tip:"'ㅏ'는 아이의 '아' 소리예요." },
+  { ch:'ㅑ', name:'야', sound:'야', word:'야구',     emoji:'⚾', tip:"'ㅑ'는 야구의 '야' 소리예요." },
+  { ch:'ㅓ', name:'어', sound:'어', word:'어흥 호랑이', emoji:'🐯', tip:"'ㅓ'는 호랑이 '어흥'의 '어' 소리예요." },
+  { ch:'ㅕ', name:'여', sound:'여', word:'여우',     emoji:'🦊', tip:"'ㅕ'는 여우의 '여' 소리예요." },
+  { ch:'ㅗ', name:'오', sound:'오', word:'오리',     emoji:'🦆', tip:"'ㅗ'는 오리의 '오' 소리예요." },
+  { ch:'ㅛ', name:'요', sound:'요', word:'요요',     emoji:'🪀', tip:"'ㅛ'는 요요의 '요' 소리예요." },
+  { ch:'ㅜ', name:'우', sound:'우', word:'우산',     emoji:'☂️', tip:"'ㅜ'는 우산의 '우' 소리예요." },
+  { ch:'ㅠ', name:'유', sound:'유', word:'유령',     emoji:'👻', tip:"'ㅠ'는 유령의 '유' 소리예요." },
+  { ch:'ㅡ', name:'으', sound:'으', word:'으뜸',     emoji:'🥇', tip:"'ㅡ'는 으뜸의 '으' 소리예요." },
+  { ch:'ㅣ', name:'이', sound:'이', word:'이빨',     emoji:'🦷', tip:"'ㅣ'는 이빨의 '이' 소리예요." }
+];
+
+const CONSONANTS = ['ㄱ','ㄴ','ㄷ','ㅁ','ㅂ','ㅅ'];
+const VOWELS = ['ㅏ','ㅗ','ㅜ','ㅣ'];
+const SYL_CHARS = ['가','고','구','기','나','노','누','니','다','도','두','디','마','모','무','미','바','보','부','비','사','소','수','시'];
+
+const WORDS = [
+  { w:'가방',   emoji:'🎒' },
+  { w:'나비',   emoji:'🦋' },
+  { w:'다리',   emoji:'🦵' },
+  { w:'모자',   emoji:'🎩' },
+  { w:'사과',   emoji:'🍎' },
+  { w:'바나나', emoji:'🍌' },
+  { w:'우유',   emoji:'🥛' },
+  { w:'치즈',   emoji:'🧀' },
+  { w:'토끼',   emoji:'🐰' },
+  { w:'고양이', emoji:'🐱' },
+  { w:'사자',   emoji:'🦁' },
+  { w:'자동차', emoji:'🚗' }
+];
+
+const SENTENCES = [
+  { text:'고양이가 밥을 먹어요.',     emojis:['🐱','🍚'] },
+  { text:'나비가 날아요.',           emojis:['🦋','🌸'] },
+  { text:'사과가 빨개요.',           emojis:['🍎','✨'] },
+  { text:'토끼가 깡충깡충 뛰어요.',   emojis:['🐰','🌱'] },
+  { text:'엄마가 웃어요.',           emojis:['👩','😊'] },
+  { text:'아기가 쿨쿨 자요.',         emojis:['👶','😴'] },
+  { text:'우유를 마셔요.',           emojis:['🥛','😋'] },
+  { text:'해가 반짝반짝 빛나요.',     emojis:['☀️','🌟'] }
+];
+
+/* 듣기 퀴즈: a = 정답 낱말 index, opts = 그림 보기 3개 (정답 자리를 매번 바꿈) */
+const QUIZ = [
+  { a:9,  opts:[8, 9, 4] },
+  { a:4,  opts:[4, 5, 3] },
+  { a:8,  opts:[9, 8, 11] },
+  { a:5,  opts:[5, 7, 4] },
+  { a:11, opts:[1, 11, 10] },
+  { a:6,  opts:[6, 5, 7] },
+  { a:1,  opts:[10, 8, 1] },
+  { a:3,  opts:[0, 4, 3] },
+  { a:10, opts:[10, 9, 1] },
+  { a:7,  opts:[6, 4, 7] }
+];
+
+const REWARDS = [
+  { n:5,  emoji:'🎊', name:'색종이 축포',     kind:'confetti',  caption:'스티커 5개! 색종이가 활짝 터졌어요.' },
+  { n:10, emoji:'🌈', name:'무지개 미끄럼틀', kind:'rainbow',   caption:'10개 모았어요! 무지개 미끄럼틀을 타 볼까요?' },
+  { n:20, emoji:'🎈', name:'풍선 파티',       kind:'balloon',   caption:'20개 달성! 풍선이 둥실둥실 올라가요.' },
+  { n:30, emoji:'🧸', name:'곰돌이 춤판',     kind:'bear',      caption:'30개 모았어요! 곰돌이랑 같이 춤춰 봐요.' },
+  { n:40, emoji:'✨', name:'별똥별 소나기',   kind:'stars',     caption:'40개 모았어요! 별똥별이 쏟아져요.' },
+  { n:50, emoji:'🎠', name:'회전목마 불꽃놀이', kind:'fireworks', caption:'50개 모았어요! 불꽃이 펑펑 터져요.' },
+  { n:60, emoji:'👑', name:'한글 대장 왕관',  kind:'crown',     caption:'60개 모았어요! 한글 대장이 되었어요!' },
+  { n:70, emoji:'🎬', name:'특별 영화관',     kind:'movie',     caption:'70개 모았어요! 드디어 특별 영화가 열렸어요!' }
+];
+
+/* 나중에 진짜 영상 클립을 넣는 자리:
+   이 폴더에 movie.mp4 를 넣고 enabled 를 true 로 바꾸면 특별 영화관에서 그 영상이 재생됩니다.
+   (없거나 재생이 안 되면 페이지 안의 별나라 이야기 애니메이션이 나와요.) */
+const MOVIE = { enabled:false, src:'movie.mp4' };
+
+const STEP_META = [
+  { n:1, title:'소리·글자 만나기', sub:'낱글자 소리 듣고 따라 그리기', total:20 },
+  { n:2, title:'글자 만들기',      sub:'자음과 모음을 누르면 글자가 돼요', total:24 },
+  { n:3, title:'단어 카드',        sub:'그림 보고 낱말 12개 읽기', total:12 },
+  { n:4, title:'짧은 문장',        sub:'그림과 함께 짧은 문장 8개', total:8 },
+  { n:5, title:'듣고 찾기 퀴즈',   sub:'듣고 알맞은 그림 찾기 10문제', total:10 }
+];
+
+/* 오디오 경로를 데이터에 붙인다 */
+const AUD = (prefix, i) => 'audio/' + prefix + '_' + String(i + 1).padStart(2, '0') + '.mp3';
+LETTERS.forEach((L, i) => { L.audio = AUD('letter', i); });
+SYL_CHARS.forEach((s, i) => { /* 경로는 AUD('syl', i) */ });
+WORDS.forEach((w, i) => { w.audio = AUD('word', i); });
+SENTENCES.forEach((s, i) => { s.audio = AUD('sent', i); });
+QUIZ.forEach(q => { q.audio = WORDS[q.a].audio; });
+
+/* 스티커 목록 (74개) */
+const STICKERS = [];
+LETTERS.forEach((L, i) => STICKERS.push({ id:'s1-' + i, stage:1, glyph:L.ch }));
+SYL_CHARS.forEach((s, i) => STICKERS.push({ id:'s2-' + i, stage:2, glyph:s }));
+WORDS.forEach((w, i) => STICKERS.push({ id:'s3-' + i, stage:3, glyph:w.emoji }));
+SENTENCES.forEach((s, i) => STICKERS.push({ id:'s4-' + i, stage:4, glyph:s.emojis[0] }));
+QUIZ.forEach((q, i) => STICKERS.push({ id:'s5-' + i, stage:5, glyph:WORDS[q.a].emoji }));
+
+/* ======================= 저장 ======================= */
+const KEY_ST = id => 'hk_st_' + id;
+const KEY_RW = n => 'hk_rw_' + n;
+const KEY_MUTE = 'hk_mute';
+function lsGet(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } }
+function lsSet(k, v){ try{ localStorage.setItem(k, v); }catch(e){} }
+function has(id){ return lsGet(KEY_ST(id)) === '1'; }
+function countAll(){ let c = 0; for(const s of STICKERS){ if(has(s.id)) c++; } return c; }
+function countStage(st){ let c = 0; for(const s of STICKERS){ if(s.stage === st && has(s.id)) c++; } return c; }
+function stickerById(id){ for(const s of STICKERS){ if(s.id === id) return s; } return null; }
+
+/* ======================= 소리 ======================= */
+let muted = lsGet(KEY_MUTE) === '1';
+let curAudio = null;
+function play(path){
+  if(muted) return;
+  try{
+    if(curAudio){ try{ curAudio.pause(); }catch(e){} }
+    const a = new Audio(path);
+    curAudio = a;
+    const p = a.play();
+    if(p && p.catch) p.catch(()=>{});
+  }catch(e){}
+}
+let actx = null;
+function tone(freq, dur, when, type, vol){
+  if(muted) return;
+  try{
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if(!AC) return;
+    if(!actx) actx = new AC();
+    if(actx.state === 'suspended'){ actx.resume(); }
+    const t0 = actx.currentTime + (when || 0);
+    const o = actx.createOscillator(), g = actx.createGain();
+    o.type = type || 'sine'; o.frequency.value = freq;
+    g.gain.setValueAtTime(0.0001, t0);
+    g.gain.exponentialRampToValueAtTime(vol || 0.1, t0 + 0.012);
+    g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+    o.connect(g); g.connect(actx.destination);
+    o.start(t0); o.stop(t0 + dur + 0.03);
+  }catch(e){}
+}
+const sfx = {
+  tap(){ tone(540, 0.07, 0, 'triangle', 0.07); },
+  merge(){ tone(523, 0.09, 0, 'sine', 0.1); tone(659, 0.09, 0.08, 'sine', 0.1); tone(784, 0.15, 0.16, 'sine', 0.1); },
+  win(){ tone(659, 0.1, 0, 'triangle', 0.09); tone(880, 0.1, 0.1, 'triangle', 0.09); tone(1047, 0.24, 0.2, 'triangle', 0.09); },
+  oops(){ tone(330, 0.14, 0, 'sine', 0.08); tone(262, 0.2, 0.12, 'sine', 0.08); }
+};
+
+/* ======================= 토스트 ======================= */
+let toastTimer = null;
+function showToast(html, cls){
+  const el = document.getElementById('stickerToast');
+  if(!el) return;
+  el.className = 'toast ' + (cls || '');
+  el.innerHTML = html;
+  void el.offsetWidth;
+  el.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(()=>{ el.classList.remove('show'); }, 1600);
+}
+
+/* ======================= 상태 표시 ======================= */
+function refreshCounts(){
+  const c = countAll();
+  document.querySelectorAll('.js-count').forEach(el => { el.textContent = '⭐ ' + c; });
+}
+function updateMuteUI(){
+  document.querySelectorAll('.js-mute').forEach(b => { b.textContent = muted ? '🔇' : '🔊'; });
+}
+function refresh(){
+  refreshCounts();
+  if(screen === 'home') renderHome();
+}
+
+/* ======================= 보상 열기 ======================= */
+function addSticker(id){
+  if(has(id)) return false;
+  lsSet(KEY_ST(id), '1');
+  const st = stickerById(id);
+  showToast('<span class="toast-glyph">' + (st ? st.glyph : '⭐') + '</span><span>+1 스티커!</span>', 'gold');
+  refresh();
+  const c = countAll();
+  const newly = [];
+  for(const r of REWARDS){
+    if(c >= r.n && lsGet(KEY_RW(r.n)) !== '1'){
+      lsSet(KEY_RW(r.n), '1');
+      newly.push(r);
+    }
+  }
+  if(newly.length){
+    const r = newly[newly.length - 1];
+    setTimeout(()=>{ openReward(r, true); }, 1100);
+  }
+  return true;
+}
+
+/* ======================= 화면 그리기: 공통 ======================= */
+let screen = 'home';
+
+function barHTML(title, home){
+  if(home){
+    return '<header class="bar">' +
+      '<div class="bar-title">' + title + '</div>' +
+      '<button class="icon-btn js-mute" data-act="mute" aria-label="소리 켜고 끄기">' + (muted ? '🔇' : '🔊') + '</button>' +
+      '<div class="count-pill js-count">⭐ 0</div>' +
+      '</header>';
+  }
+  return '<header class="bar">' +
+    '<button class="bar-back" data-act="home" aria-label="단계 지도로">← 지도</button>' +
+    '<div class="bar-title">' + title + '</div>' +
+    '<div class="count-pill js-count">⭐ 0</div>' +
+    '</header>';
+}
+
+/* ======================= 집 화면 ======================= */
+function stepsHTML(){
+  return STEP_META.map(m => {
+    const done = countStage(m.n);
+    return '<button class="paper tape step-card stage-' + m.n + '" data-act="go" data-stage="' + m.n + '">' +
+      '<span class="step-no">' + m.n + '</span>' +
+      '<span class="step-body">' +
+        '<span class="step-title">' + m.title + '</span>' +
+        '<span class="step-sub">' + m.sub + '</span>' +
+        '<span class="step-prog">⭐ ' + done + ' / ' + m.total + '</span>' +
+      '</span>' +
+      '<span class="step-arrow" aria-hidden="true">›</span>' +
+      '</button>';
+  }).join('');
+}
+function boardHTML(){
+  return STEP_META.map(m => {
+    const items = STICKERS.filter(s => s.stage === m.n);
+    const cells = items.map(s => {
+      if(has(s.id)){
+        return '<span class="cell filled st-' + s.stage + '" aria-label="' + s.glyph + '">' + s.glyph + '</span>';
+      }
+      return '<span class="cell empty"></span>';
+    }).join('');
+    return '<div class="board-group">' +
+      '<div class="board-head"><span>' + m.n + '단계 ' + m.title + '</span><span>' + countStage(m.n) + ' / ' + items.length + '</span></div>' +
+      '<div class="board-grid">' + cells + '</div>' +
+      '</div>';
+  }).join('');
+}
+function shelfHTML(c){
+  return REWARDS.map(r => {
+    const open = c >= r.n;
+    return '<button class="reward-chip ' + (open ? 'open' : 'locked') + '" data-act="' + (open ? 'reward' : 'reward-locked') + '" data-n="' + r.n + '">' +
+      '<span class="rc-emoji" aria-hidden="true">' + r.emoji + '</span>' +
+      '<span class="rc-body"><span class="rc-n">' + r.n + '개</span><span class="rc-name">' + r.name + '</span></span>' +
+      '<span class="rc-state" aria-hidden="true">' + (open ? '🔓' : '🔒') + '</span>' +
+      '</button>';
+  }).join('');
+}
+function renderHome(){
+  const root = document.getElementById('screen-home');
+  if(!root) return;
+  const c = countAll();
+  const total = STICKERS.length;
+  const nextIdx = REWARDS.findIndex(r => c < r.n);
+  const next = nextIdx >= 0 ? REWARDS[nextIdx] : null;
+  let banner = '';
+  if(next){
+    const prevN = nextIdx > 0 ? REWARDS[nextIdx - 1].n : 0;
+    const need = next.n - prevN;
+    const have = Math.max(0, c - prevN);
+    let dots = '';
+    for(let k = 0; k < Math.min(need, 12); k++){
+      dots += '<span class="rdot ' + (k < have ? 'on' : '') + '"></span>';
+    }
+    banner = '<section class="paper next-card">' +
+      '<div class="next-top"><span>다음 보상</span><span>' + c + ' / ' + next.n + '</span></div>' +
+      '<div class="next-main">' +
+        '<span class="next-emoji" aria-hidden="true">' + next.emoji + '</span>' +
+        '<div class="next-text"><div class="next-name">' + next.name + '</div><div class="next-sub">' + (next.n - c) + '개 더 모으면 열려요!</div></div>' +
+      '</div>' +
+      '<div class="rdots" aria-hidden="true">' + dots + '</div>' +
+      '</section>';
+  } else {
+    banner = '<section class="paper next-card">' +
+      '<div class="next-main">' +
+        '<span class="next-emoji" aria-hidden="true">👑</span>' +
+        '<div class="next-text"><div class="next-name">보상을 모두 열었어요!</div><div class="next-sub">스티커 ' + c + '개 · 정말 대단해요!</div></div>' +
+      '</div>' +
+      '</section>';
+  }
+  root.innerHTML = barHTML('한글 깨우기', true) +
+    '<div class="wrap home-wrap"><div class="home-grid">' +
+      '<section class="paper tape hero">' +
+        '<div class="hero-side" aria-hidden="true"><span>✏️</span><span>🌈</span></div>' +
+        '<h1 class="hero-title">한글이랑 놀자!</h1>' +
+        '<p class="hero-sub">손가락으로 콕콕 누르며 스티커를 모아 봐.</p>' +
+        '<button class="hello-btn" data-act="hello">🔊 인사 듣기</button>' +
+      '</section>' +
+      banner +
+      '<div class="steps-wrap"><h2 class="sec-title">오늘은 뭐 할까?</h2><div class="steps">' + stepsHTML() + '</div></div>' +
+      '<section class="paper board">' +
+        '<div class="board-title-row"><h2>내 스티커 판</h2><span class="board-total">⭐ ' + c + ' / ' + total + '</span></div>' +
+        boardHTML() +
+      '</section>' +
+      '<section class="paper shelf">' +
+        '<div class="board-title-row"><h2>보상 선물 상자</h2><span class="shelf-sub">모은 스티커만큼 열려요</span></div>' +
+        '<div class="shelf-grid">' + shelfHTML(c) + '</div>' +
+      '</section>' +
+      '<div class="parent-row"><button class="parent-btn" data-act="parent">👩‍👧 부모님</button></div>' +
+    '</div></div>';
+  refreshCounts();
+  updateMuteUI();
+}
+
+/* ======================= 1단계: 소리·글자 만나기 ======================= */
+let s1 = { idx: 0 };
+let traceState = null;
+
+function initStage1(){
+  let start = 0;
+  for(let i = 0; i < LETTERS.length; i++){ if(!has('s1-' + i)){ start = i; break; } }
+  s1.idx = start;
+  renderStage1();
+  setTimeout(()=>{ if(screen === 's1') playLetter(); }, 380);
+}
+function renderStage1(){
+  const root = document.getElementById('screen-s1');
+  if(!root) return;
+  const i = s1.idx, L = LETTERS[i];
+  const kind = i < 10 ? 'c' : 'v';
+  const done = has('s1-' + i);
+  root.innerHTML = barHTML('1단계 · 소리·글자') +
+    '<div class="wrap stage-wrap">' +
+      '<div class="tabs">' +
+        '<button class="tab ' + (kind === 'c' ? 'on' : '') + '" data-act="s1-kind" data-kind="c">자음 10</button>' +
+        '<button class="tab ' + (kind === 'v' ? 'on' : '') + '" data-act="s1-kind" data-kind="v">모음 10</button>' +
+      '</div>' +
+      '<div class="progress-line"><div class="sp-bar"><i style="width:' + ((i + 1) / 20 * 100).toFixed(1) + '%"></i></div><span>' + (i + 1) + ' / 20</span></div>' +
+      '<div class="paper tape letter-card">' +
+        '<div class="letter-head">' +
+          '<button class="big-letter" id="bigLetter" data-act="s1-say" aria-label="' + L.name + ' 소리 듣기">' + L.ch + '</button>' +
+          '<div class="letter-side">' +
+            '<div class="letter-emoji" aria-hidden="true">' + L.emoji + '</div>' +
+            '<div class="letter-word">' + L.word + '</div>' +
+            '<div class="letter-sound">\'' + L.sound + '\' 소리</div>' +
+          '</div>' +
+        '</div>' +
+        '<div class="trace-box">' +
+          '<canvas id="traceCanvas" aria-label="' + L.ch + ' 따라 그리기"></canvas>' +
+          '<div class="trace-badge ' + (done ? 'won' : '') + '" id="traceBadge">' + (done ? '⭐ 다 그렸어요! 멋져!' : '👆 손가락으로 따라 그려 봐!') + '</div>' +
+        '</div>' +
+        '<div class="letter-actions">' +
+          '<button class="btn primary big" data-act="s1-say">🔊 소리 듣기</button>' +
+          '<button class="btn ghost" data-act="s1-clear">🧽 지우기</button>' +
+        '</div>' +
+        '<p class="try-line" style="text-align:center;margin:0">' + L.tip + '</p>' +
+      '</div>' +
+      '<div class="nav-row">' +
+        '<button class="btn nav-btn" data-act="s1-prev"' + (i === 0 ? ' disabled' : '') + '>← 이전</button>' +
+        '<button class="btn nav-btn primary" data-act="s1-next">' + (i === 19 ? '2단계로 →' : '다음 →') + '</button>' +
+      '</div>' +
+    '</div>';
+  refreshCounts();
+  traceState = null;
+  bindTrace();
+}
+function playLetter(){
+  const L = LETTERS[s1.idx];
+  if(!L) return;
+  play(L.audio);
+  const el = document.getElementById('bigLetter');
+  if(el){ el.classList.remove('bounce'); void el.offsetWidth; el.classList.add('bounce'); }
+  sfx.tap();
+}
+
+function bindTrace(){
+  const canvas = document.getElementById('traceCanvas');
+  if(!canvas) return;
+  let ctx = null;
+  try{ ctx = canvas.getContext('2d'); }catch(e){ ctx = null; }
+  if(!ctx){
+    canvas.style.display = 'none';
+    const b = document.getElementById('traceBadge');
+    if(b) b.textContent = '🎤 소리를 듣고 따라 말해 봐!';
+    return;
+  }
+
+  const idx = s1.idx;
+  const L = LETTERS[idx];
+  const SIZE = 300, DPR = 2, CELL = 10;
+  canvas.width = SIZE * DPR; canvas.height = SIZE * DPR;
+  ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+  ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.lineWidth = 22;
+
+  const css = getComputedStyle(document.documentElement);
+  const color = (css.getPropertyValue('--trace') || '').trim() || '#E0472F';
+  const ghost = (css.getPropertyValue('--ghost') || '').trim() || 'rgba(58,42,18,.15)';
+  const FONT = '205px Jua, Pretendard, sans-serif';
+
+  const mask = new Set();
+  function rebuildMask(){
+    mask.clear();
+    let octx = null;
+    try{
+      const off = document.createElement('canvas');
+      off.width = SIZE; off.height = SIZE;
+      octx = off.getContext('2d');
+      if(!octx) return;
+      octx.font = FONT; octx.textAlign = 'center'; octx.textBaseline = 'middle'; octx.fillStyle = '#000';
+      octx.fillText(L.ch, SIZE / 2, SIZE / 2 + 6);
+      const data = octx.getImageData(0, 0, SIZE, SIZE).data;
+      for(let gy = 0; gy < SIZE / CELL; gy++){
+        for(let gx = 0; gx < SIZE / CELL; gx++){
+          const px = gx * CELL + 5, py = gy * CELL + 5;
+          if(data[(py * SIZE + px) * 4 + 3] > 60) mask.add(gx + ',' + gy);
+        }
+      }
+    }catch(e){}
+  }
+  function drawGhost(){
+    ctx.clearRect(0, 0, SIZE, SIZE);
+    ctx.save();
+    ctx.fillStyle = ghost;
+    ctx.font = FONT; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText(L.ch, SIZE / 2, SIZE / 2 + 6);
+    ctx.restore();
+  }
+
+  let covered = new Set();
+  let drawing = false, lastPt = null;
+  let won = has('s1-' + idx);
+  const badge = document.getElementById('traceBadge');
+
+  function mark(x, y){
+    const r = 14;
+    const c0x = Math.floor((x - r) / CELL), c1x = Math.floor((x + r) / CELL);
+    const c0y = Math.floor((y - r) / CELL), c1y = Math.floor((y + r) / CELL);
+    for(let gy = c0y; gy <= c1y; gy++){
+      for(let gx = c0x; gx <= c1x; gx++){
+        if(gx < 0 || gy < 0 || gx >= SIZE / CELL || gy >= SIZE / CELL) continue;
+        const cx = gx * CELL + 5, cy = gy * CELL + 5;
+        if((cx - x) * (cx - x) + (cy - y) * (cy - y) <= r * r) covered.add(gx + ',' + gy);
+      }
+    }
+  }
+  function lineTo(x0, y0, x1, y1){
+    const dx = x1 - x0, dy = y1 - y0, len = Math.hypot(dx, dy) || 1;
+    const steps = Math.max(1, Math.ceil(len / 4));
+    ctx.strokeStyle = color; ctx.lineWidth = 22; ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x1, y1); ctx.stroke();
+    for(let k = 0; k <= steps; k++){ mark(x0 + dx * k / steps, y0 + dy * k / steps); }
+  }
+  function pos(e){
+    const r = canvas.getBoundingClientRect();
+    const w = r.width || SIZE, h = r.height || SIZE;
+    return { x: (e.clientX - r.left) / w * SIZE, y: (e.clientY - r.top) / h * SIZE };
+  }
+  function down(e){
+    if(e.pointerType === 'mouse' && e.button !== 0) return;
+    e.preventDefault();
+    drawing = true;
+    lastPt = pos(e);
+    try{ canvas.setPointerCapture(e.pointerId); }catch(err){}
+    ctx.fillStyle = color;
+    ctx.beginPath(); ctx.arc(lastPt.x, lastPt.y, 11, 0, Math.PI * 2); ctx.fill();
+    mark(lastPt.x, lastPt.y);
+  }
+  function move(e){
+    if(!drawing) return;
+    e.preventDefault();
+    const p = pos(e);
+    lineTo(lastPt.x, lastPt.y, p.x, p.y);
+    lastPt = p;
+  }
+  function up(e){
+    if(!drawing) return;
+    drawing = false;
+    finishStroke();
+  }
+  function finishStroke(){
+    if(!mask.size) return;
+    let hit = 0;
+    for(const k of covered){ if(mask.has(k)) hit++; }
+    const cov = hit / mask.size;
+    if(cov >= 0.45){
+      if(!won){
+        won = true;
+        if(badge){ badge.textContent = '⭐ 참 잘했어요! 스티커를 받았어요!'; badge.classList.add('won'); }
+        const first = addSticker('s1-' + idx);
+        if(first){ sfx.win(); setTimeout(()=>{ if(screen === 's1') play('audio/phrase_1_well.mp3'); }, 160); }
+      } else if(badge){
+        badge.textContent = '⭐ 다 그렸어요! 멋져!';
+      }
+    } else if(cov >= 0.12){
+      if(!won && badge) badge.textContent = '조금만 더! 거의 다 됐어!';
+    } else {
+      if(!won && badge) badge.textContent = '👆 글자 위를 따라 그려 봐!';
+    }
+  }
+
+  rebuildMask();
+  drawGhost();
+  canvas.addEventListener('pointerdown', down);
+  canvas.addEventListener('pointermove', move);
+  canvas.addEventListener('pointerup', up);
+  canvas.addEventListener('pointercancel', up);
+  canvas.addEventListener('pointerleave', up);
+
+  const state = {
+    redraw(){ drawGhost(); },
+    clear(){ covered = new Set(); drawGhost(); }
+  };
+  traceState = state;
+  if(document.fonts && document.fonts.ready){
+    document.fonts.ready.then(()=>{
+      if(traceState !== state || !canvas.isConnected) return;
+      rebuildMask(); drawGhost();
+    }).catch(()=>{});
+  }
+}
+
+/* ======================= 2단계: 글자 만들기 ======================= */
+let s2 = { c: -1, v: -1, last: -1, busy: false };
+function initStage2(){
+  s2 = { c: -1, v: -1, last: -1, busy: false };
+  document.getElementById('screen-s2').innerHTML = stage2HTML();
+  updateStage2();
+}
+function stage2HTML(){
+  return barHTML('2단계 · 글자 만들기') +
+    '<div class="wrap stage-wrap">' +
+      '<p class="stage-hint">자음을 누르고, 모음을 누르면 글자가 돼요!</p>' +
+      '<div class="paper tape build-card">' +
+        '<div class="build-slots">' +
+          '<div class="slot" id="slotC">?</div>' +
+          '<span class="op">+</span>' +
+          '<div class="slot" id="slotV">?</div>' +
+          '<span class="op">=</span>' +
+          '<button class="slot result" id="slotR" data-act="s2-say" aria-label="만든 글자 듣기" disabled>?</button>' +
+        '</div>' +
+        '<div class="build-msg" id="buildMsg">자음 하나, 모음 하나를 골라 봐!</div>' +
+      '</div>' +
+      '<h2 class="tile-label">자음</h2>' +
+      '<div class="tiles tiles-c">' + CONSONANTS.map((c, i) => '<button class="tile" data-act="s2-c" data-i="' + i + '">' + c + '</button>').join('') + '</div>' +
+      '<h2 class="tile-label">모음</h2>' +
+      '<div class="tiles tiles-v">' + VOWELS.map((v, i) => '<button class="tile" data-act="s2-v" data-i="' + i + '">' + v + '</button>').join('') + '</div>' +
+      '<div class="syl-head"><h2>만든 글자 모음</h2><span id="sylCount">0 / 24</span></div>' +
+      '<div class="syl-grid" id="sylGrid"></div>' +
+    '</div>';
+}
+function updateStage2(){
+  const root = document.getElementById('screen-s2');
+  if(!root) return;
+  root.querySelectorAll('.tile[data-act="s2-c"]').forEach(b => { b.classList.toggle('sel', Number(b.dataset.i) === s2.c); });
+  root.querySelectorAll('.tile[data-act="s2-v"]').forEach(b => { b.classList.toggle('sel', Number(b.dataset.i) === s2.v); });
+  const slotC = document.getElementById('slotC'), slotV = document.getElementById('slotV'), slotR = document.getElementById('slotR');
+  if(slotC) slotC.textContent = s2.c >= 0 ? CONSONANTS[s2.c] : '?';
+  if(slotV) slotV.textContent = s2.v >= 0 ? VOWELS[s2.v] : '?';
+  if(slotR){
+    slotR.disabled = s2.last < 0;
+    slotR.textContent = s2.last >= 0 ? SYL_CHARS[s2.last] : '?';
+  }
+  const grid = document.getElementById('sylGrid');
+  if(grid){
+    grid.innerHTML = SYL_CHARS.map((ch, i) => {
+      const made = has('s2-' + i);
+      if(made){
+        return '<button class="syli made" data-act="s2-chip" data-i="' + i + '" aria-label="' + ch + ' 듣기">' + ch + '</button>';
+      }
+      return '<button class="syli" disabled aria-label="아직 안 만든 글자">·</button>';
+    }).join('');
+  }
+  const cnt = document.getElementById('sylCount');
+  if(cnt) cnt.textContent = countStage(2) + ' / 24';
+  refreshCounts();
+}
+function combineS2(){
+  if(s2.busy || s2.c < 0 || s2.v < 0) return;
+  const idx = s2.c * 4 + s2.v;
+  s2.busy = true;
+  s2.last = idx;
+  sfx.merge();
+  updateStage2();
+  const slotR = document.getElementById('slotR');
+  if(slotR){ slotR.classList.remove('pop'); void slotR.offsetWidth; slotR.classList.add('pop'); }
+  const bm = document.getElementById('buildMsg');
+  if(bm) bm.textContent = '\'' + CONSONANTS[s2.c] + '\' + \'' + VOWELS[s2.v] + '\' = \'' + SYL_CHARS[idx] + '\'';
+  play(AUD('syl', idx));
+  const first = addSticker('s2-' + idx);
+  updateStage2();
+  if(slotR){ slotR.classList.remove('pop'); void slotR.offsetWidth; slotR.classList.add('pop'); }
+  if(first){
+    setTimeout(()=>{
+      if(screen === 's2' && s2.last === idx) play('audio/phrase_2_sticker.mp3');
+    }, 560);
+  }
+  const cAt = s2.c, vAt = s2.v;
+  setTimeout(()=>{
+    if(screen !== 's2') return;
+    s2.busy = false;
+    s2.v = -1;
+    updateStage2();
+    const msg = document.getElementById('buildMsg');
+    if(msg && countStage(2) === 24) msg.textContent = '24글자를 모두 만들었어요! 정말 대단해! 🎉';
+  }, 720);
+}
+
+/* ======================= 3단계: 단어 카드 ======================= */
+let s3 = { i: 0 };
+function initStage3(){
+  let i = 0;
+  for(let k = 0; k < WORDS.length; k++){ if(!has('s3-' + k)){ i = k; break; } }
+  s3.i = i;
+  renderStage3();
+  setTimeout(()=>{ if(screen === 's3') playWord3(); }, 380);
+}
+function renderStage3(){
+  const root = document.getElementById('screen-s3');
+  if(!root) return;
+  const i = s3.i, w = WORDS[i], done = has('s3-' + i);
+  root.innerHTML = barHTML('3단계 · 단어 카드') +
+    '<div class="wrap stage-wrap">' +
+      '<div class="progress-line"><div class="sp-bar"><i style="width:' + ((i + 1) / WORDS.length * 100).toFixed(1) + '%"></i></div><span>' + (i + 1) + ' / ' + WORDS.length + '</span></div>' +
+      '<div class="paper tape word-card">' +
+        '<button class="picture" data-act="s3-say" aria-label="' + w.w + ' 소리 듣기"><span class="pic-emoji">' + w.emoji + '</span></button>' +
+        '<div class="word-big" id="wordBig">' + Array.from(w.w).map(ch => '<span class="wch">' + ch + '</span>').join('') + '</div>' +
+        '<button class="btn primary big" data-act="s3-say">🔊 들어 보기</button>' +
+        '<p class="try-line">그림을 보고 같이 읽어 봐!</p>' +
+      '</div>' +
+      '<button class="stamp-btn ' + (done ? 'done' : '') + '" data-act="s3-done" id="btnWordDone"' + (done ? ' disabled' : '') + '>' + (done ? '⭐ 스티커를 받았어!' : '✋ 읽었어요! (스티커 받기)') + '</button>' +
+      '<div class="nav-row">' +
+        '<button class="btn nav-btn" data-act="s3-prev"' + (i === 0 ? ' disabled' : '') + '>← 이전</button>' +
+        '<button class="btn nav-btn primary ' + (done && i < WORDS.length - 1 ? 'pulse' : '') + '" data-act="s3-next">' + (i === WORDS.length - 1 ? '퀴즈로 →' : '다음 →') + '</button>' +
+      '</div>' +
+    '</div>';
+  refreshCounts();
+}
+function playWord3(){
+  const w = WORDS[s3.i];
+  if(!w) return;
+  play(w.audio);
+  const wb = document.getElementById('wordBig');
+  if(wb){ wb.classList.remove('playing'); void wb.offsetWidth; wb.classList.add('playing'); }
+}
+
+/* ======================= 4단계: 짧은 문장 ======================= */
+let s4 = { i: 0 };
+function initStage4(){
+  let i = 0;
+  for(let k = 0; k < SENTENCES.length; k++){ if(!has('s4-' + k)){ i = k; break; } }
+  s4.i = i;
+  renderStage4();
+  setTimeout(()=>{ if(screen === 's4') playSent4(); }, 380);
+}
+function renderStage4(){
+  const root = document.getElementById('screen-s4');
+  if(!root) return;
+  const i = s4.i, s = SENTENCES[i], done = has('s4-' + i);
+  root.innerHTML = barHTML('4단계 · 짧은 문장') +
+    '<div class="wrap stage-wrap">' +
+      '<div class="progress-line"><div class="sp-bar"><i style="width:' + ((i + 1) / SENTENCES.length * 100).toFixed(1) + '%"></i></div><span>' + (i + 1) + ' / ' + SENTENCES.length + '</span></div>' +
+      '<div class="paper tape sent-card">' +
+        '<button class="picture" data-act="s4-say" aria-label="문장 소리 듣기">' +
+          '<span class="pic-emoji">' + s.emojis[0] + '</span>' +
+          (s.emojis[1] ? '<span class="pic-emoji small">' + s.emojis[1] + '</span>' : '') +
+        '</button>' +
+        '<p class="sentence" id="sentLine">' + s.text.split(' ').map(w => '<span class="sw">' + w + '</span>').join(' ') + '</p>' +
+        '<button class="btn primary big" data-act="s4-say">🔊 들어 보기</button>' +
+        '<p class="try-line">천천히 따라 읽어 봐!</p>' +
+      '</div>' +
+      '<button class="stamp-btn ' + (done ? 'done' : '') + '" data-act="s4-done" id="btnSentDone"' + (done ? ' disabled' : '') + '>' + (done ? '⭐ 스티커를 받았어!' : '✋ 읽었어요! (스티커 받기)') + '</button>' +
+      '<div class="nav-row">' +
+        '<button class="btn nav-btn" data-act="s4-prev"' + (i === 0 ? ' disabled' : '') + '>← 이전</button>' +
+        '<button class="btn nav-btn primary ' + (done && i < SENTENCES.length - 1 ? 'pulse' : '') + '" data-act="s4-next">' + (i === SENTENCES.length - 1 ? '퀴즈로 →' : '다음 →') + '</button>' +
+      '</div>' +
+    '</div>';
+  refreshCounts();
+}
+function playSent4(){
+  const s = SENTENCES[s4.i];
+  if(!s) return;
+  play(s.audio);
+  const line = document.getElementById('sentLine');
+  if(line){ line.classList.remove('playing'); void line.offsetWidth; line.classList.add('playing'); }
+}
+
+/* ======================= 5단계: 듣고 찾기 퀴즈 ======================= */
+let s5 = { i: 0, locked: false };
+function initStage5(){
+  let i = -1;
+  for(let k = 0; k < QUIZ.length; k++){ if(!has('s5-' + k)){ i = k; break; } }
+  if(i === -1){ s5 = { i: QUIZ.length, locked: false }; renderStage5(); return; }
+  s5 = { i, locked: false };
+  renderStage5();
+  setTimeout(()=>{ if(screen === 's5') play(QUIZ[i].audio); }, 480);
+}
+function renderStage5(){
+  const root = document.getElementById('screen-s5');
+  if(!root) return;
+  if(s5.i >= QUIZ.length){
+    root.innerHTML = barHTML('5단계 · 듣고 찾기') +
+      '<div class="wrap stage-wrap">' +
+        '<div class="paper tape finish-card">' +
+          '<div class="finish-emoji" aria-hidden="true">🏆</div>' +
+          '<h2>10문제를 모두 맞혔어요!</h2>' +
+          '<p>귀로 쏙쏙, 그림도 척척! 정말 대단해요.</p>' +
+          '<button class="btn primary big" data-act="s5-again">🔁 한 번 더 놀기</button>' +
+          '<button class="btn big" data-act="home">🗺️ 단계 지도로</button>' +
+        '</div>' +
+      '</div>';
+    refreshCounts();
+    return;
+  }
+  const q = QUIZ[s5.i];
+  root.innerHTML = barHTML('5단계 · 듣고 찾기') +
+    '<div class="wrap stage-wrap">' +
+      '<div class="progress-line"><div class="sp-bar"><i style="width:' + ((s5.i + 1) / QUIZ.length * 100).toFixed(1) + '%"></i></div><span>' + (s5.i + 1) + ' / ' + QUIZ.length + '</span></div>' +
+      '<div class="paper tape quiz-card">' +
+        '<div class="quiz-top"><span class="quiz-num">문제 ' + (s5.i + 1) + '</span><span class="quiz-sub">소리를 듣고 알맞은 그림을 눌러!</span></div>' +
+        '<button class="quiz-listen" data-act="s5-play">🔊 다시 듣기</button>' +
+        '<div class="quiz-options" id="quizOptions">' +
+          q.opts.map(wi => '<button class="opt" data-act="s5-pick" data-w="' + wi + '"><span class="opt-emoji">' + WORDS[wi].emoji + '</span><span class="opt-word" hidden>' + WORDS[wi].w + '</span></button>').join('') +
+        '</div>' +
+      '</div>' +
+      '<p class="stage-hint center" id="quizMsg">잘 들어 봐!</p>' +
+    '</div>';
+  refreshCounts();
+}
+function nextQuizAfter(qi){
+  let next = qi + 1;
+  while(next < QUIZ.length && has('s5-' + next)) next++;
+  if(next >= QUIZ.length){
+    s5 = { i: QUIZ.length, locked: false };
+    renderStage5();
+  } else {
+    s5 = { i: next, locked: false };
+    renderStage5();
+    setTimeout(()=>{ if(screen === 's5' && s5.i === next) play(QUIZ[next].audio); }, 420);
+  }
+}
+
+/* ======================= 보상 무대 ======================= */
+let activeFx = null;
+function stopFx(){
+  if(activeFx && typeof activeFx.stop === 'function'){ try{ activeFx.stop(); }catch(e){} }
+  activeFx = null;
+}
+function fitCanvas(c, el){
+  const w = el.clientWidth || 360, h = el.clientHeight || 320;
+  const dpr = Math.min(2, window.devicePixelRatio || 1);
+  c.width = Math.round(w * dpr); c.height = Math.round(h * dpr);
+  let ctx = null;
+  try{ ctx = c.getContext('2d'); }catch(e){ ctx = null; }
+  if(ctx && ctx.setTransform) ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  return ctx;
+}
+function buildScene(kind, el){
+  stopFx();
+  el.className = 'reward-scene kind-' + kind;
+  el.innerHTML = '';
+  if(kind === 'confetti') sceneConfetti(el);
+  else if(kind === 'rainbow') sceneRainbow(el);
+  else if(kind === 'balloon') sceneBalloon(el);
+  else if(kind === 'bear') sceneBear(el);
+  else if(kind === 'stars') sceneStars(el);
+  else if(kind === 'fireworks') sceneFireworks(el);
+  else if(kind === 'crown') sceneCrown(el);
+  else if(kind === 'movie') sceneMovie(el);
+}
+function openReward(r, celebrate){
+  if(!r) return;
+  const ov = document.getElementById('rewardOverlay');
+  ov.dataset.n = String(r.n);
+  document.getElementById('rewardTitle').textContent = r.emoji + ' ' + r.name;
+  document.getElementById('rewardCaption').textContent = r.caption;
+  ov.hidden = false;
+  buildScene(r.kind, document.getElementById('rewardScene'));
+  if(celebrate){
+    setTimeout(()=>{ if(!ov.hidden && ov.dataset.n === String(r.n)) play('audio/phrase_4_reward.mp3'); }, 280);
+  }
+}
+function closeReward(){
+  const ov = document.getElementById('rewardOverlay');
+  ov.hidden = true;
+  stopFx();
+  const scene = document.getElementById('rewardScene');
+  if(scene) scene.innerHTML = '';
+  if(screen === 'home') renderHome(); else refreshCounts();
+}
+
+function sceneConfetti(el){
+  const c = document.createElement('canvas'); c.className = 'fx-canvas'; el.appendChild(c);
+  const emoji = document.createElement('div'); emoji.className = 'scene-center-emoji'; emoji.textContent = '🎊'; el.appendChild(emoji);
+  const ctx = fitCanvas(c, el);
+  if(!ctx) return;
+  const colors = ['#FF5D73','#FFB703','#8AC926','#4CC9F0','#B388FF','#FF8FAB','#FFF3B0'];
+  const parts = [];
+  const w0 = el.clientWidth || 360, h0 = el.clientHeight || 320;
+  function spawnBurst(fromX, dir){
+    for(let i = 0; i < 64; i++){
+      parts.push({ x: fromX, y: h0 + 10, vx: dir * (1 + Math.random() * 5), vy: -(8 + Math.random() * 8), w: 6 + Math.random() * 8, h: 4 + Math.random() * 6, rot: Math.random() * Math.PI, vr: (Math.random() - 0.5) * 0.3, color: colors[(Math.random() * colors.length) | 0] });
+    }
+  }
+  spawnBurst(w0 * 0.12, 1);
+  spawnBurst(w0 * 0.88, -1);
+  let last = 0, t0 = performance.now(), raf = 0;
+  function frame(now){
+    const w = el.clientWidth || w0, h = el.clientHeight || h0;
+    const dt = Math.min(2, (now - last) / 16.67 || 1); last = now;
+    ctx.clearRect(0, 0, w, h);
+    if(now - t0 < 4500 && parts.length < 380 && Math.random() < 0.1){
+      parts.push({ x: Math.random() * w, y: -10, vx: (Math.random() - 0.5) * 1.5, vy: 1 + Math.random() * 2, w: 5 + Math.random() * 6, h: 4 + Math.random() * 5, rot: Math.random() * 6, vr: (Math.random() - 0.5) * 0.25, color: colors[(Math.random() * colors.length) | 0] });
+    }
+    for(const p of parts){
+      p.vy += 0.16 * dt; p.vx *= 0.995;
+      p.x += p.vx * dt; p.y += p.vy * dt; p.rot += p.vr * dt;
+      ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.rot);
+      ctx.fillStyle = p.color; ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+      ctx.restore();
+    }
+    for(let i = parts.length - 1; i >= 0; i--){ if(parts[i].y > h + 40) parts.splice(i, 1); }
+    raf = requestAnimationFrame(frame);
+  }
+  raf = requestAnimationFrame(frame);
+  activeFx = { stop(){ cancelAnimationFrame(raf); } };
+}
+function sceneRainbow(el){
+  el.innerHTML =
+    '<div class="cloud c1">☁️</div><div class="cloud c2">☁️</div><div class="cloud c3">☁️</div>' +
+    '<svg class="rainbow-svg" viewBox="0 0 360 260" aria-hidden="true">' +
+      '<g fill="none" stroke-linecap="round" stroke-width="14">' +
+        '<path class="rb rb1" d="M30 250 A150 150 0 0 1 330 250" stroke="#FF5A5F"/>' +
+        '<path class="rb rb2" d="M48 250 A132 132 0 0 1 312 250" stroke="#FF9F1C"/>' +
+        '<path class="rb rb3" d="M66 250 A114 114 0 0 1 294 250" stroke="#FFD400"/>' +
+        '<path class="rb rb4" d="M84 250 A96 96 0 0 1 276 250" stroke="#4CC9A7"/>' +
+        '<path class="rb rb5" d="M102 250 A78 78 0 0 1 258 250" stroke="#4F8BF7"/>' +
+        '<path class="rb rb6" d="M120 250 A60 60 0 0 1 240 250" stroke="#9B6BF2"/>' +
+      '</g>' +
+      '<g>' +
+        '<text x="0" y="11" font-size="34" text-anchor="middle">⭐</text>' +
+        '<animateMotion dur="3.2s" repeatCount="indefinite" path="M30 250 A150 150 0 0 1 330 250 A150 150 0 0 1 30 250"/>' +
+      '</g>' +
+    '</svg>';
+  activeFx = null;
+}
+function sceneBalloon(el){
+  const colors = ['#FF6B81','#FFB703','#6BCB77','#4D96FF','#C77DFF','#FF9F68','#3FC1C9','#F06595'];
+  let html = '';
+  for(let i = 0; i < 12; i++){
+    const x = 4 + ((i * 8.3) % 92);
+    const d = (Math.random() * 6).toFixed(1);
+    const dur = (6 + Math.random() * 4).toFixed(1);
+    html += '<span class="balloon" style="--x:' + x.toFixed(1) + '%;--d:-' + d + 's;--dur:' + dur + 's;--c:' + colors[i % colors.length] + '"></span>';
+  }
+  el.innerHTML = html + '<div class="scene-center-emoji small-emoji">🎈</div>';
+  activeFx = null;
+}
+function sceneBear(el){
+  el.innerHTML =
+    '<span class="spot s1"></span><span class="spot s2"></span><span class="spot s3"></span>' +
+    '<span class="note n1">🎵</span><span class="note n2">🎶</span><span class="note n3">🎵</span>' +
+    '<button class="bear-btn" data-act="bear" aria-label="곰돌이 돌리기">🧸</button>' +
+    '<span class="tap-hint">곰돌이를 눌러 봐!</span>';
+  activeFx = null;
+}
+function sceneStars(el){
+  let html = '<div class="moon">🌙</div>';
+  for(let i = 0; i < 18; i++){
+    const top = (-25 + Math.random() * 70).toFixed(1);
+    const left = (35 + Math.random() * 75).toFixed(1);
+    const dur = (2.2 + Math.random() * 2.2).toFixed(2);
+    const delay = (Math.random() * 4).toFixed(2);
+    html += '<span class="shoot" style="--top:' + top + '%;--left:' + left + '%;--dur:' + dur + 's;--delay:' + delay + 's">' + (i % 3 === 0 ? '🌟' : '⭐') + '</span>';
+  }
+  el.innerHTML = html;
+  activeFx = null;
+}
+function sceneCrown(el){
+  el.innerHTML =
+    '<div class="rays"></div>' +
+    '<span class="spark p1">✨</span><span class="spark p2">✨</span><span class="spark p3">✨</span>' +
+    '<div class="crown">👑</div>' +
+    '<div class="crown-text">한글 대장!</div>';
+  activeFx = null;
+}
+function sceneMovie(el){
+  const fallback =
+    '<div class="curtain left"></div><div class="curtain right"></div>' +
+    '<div class="film-sky">' +
+      '<span class="film-moon">🌙</span>' +
+      '<span class="tw t1">✨</span><span class="tw t2">⭐</span><span class="tw t3">✨</span><span class="tw t4">⭐</span><span class="tw t5">✨</span>' +
+      '<div class="film-hill"></div>' +
+      '<div class="film-walk">🐰</div>' +
+      '<div class="film-caption">한글 대장의 별나라 여행</div>' +
+    '</div>';
+  el.innerHTML = '<div class="theater"><div class="screen" id="movieScreen">' +
+    (MOVIE.enabled ? '<video src="' + MOVIE.src + '" autoplay muted playsinline loop></video>' : fallback) +
+    '</div></div>';
+  if(MOVIE.enabled){
+    const v = el.querySelector('video');
+    if(v){
+      v.addEventListener('error', function(){
+        const s = document.getElementById('movieScreen');
+        if(s) s.innerHTML = fallback;
+      });
+    }
+  }
+  activeFx = null;
+}
+function sceneFireworks(el){
+  const c = document.createElement('canvas'); c.className = 'fx-canvas'; el.appendChild(c);
+  const emoji = document.createElement('div'); emoji.className = 'scene-center-emoji'; emoji.textContent = '🎠'; el.appendChild(emoji);
+  const ctx = fitCanvas(c, el);
+  if(!ctx) return;
+  let parts = [], raf = 0, lastBurst = 0;
+  function burst(){
+    const w = el.clientWidth || 360, h = el.clientHeight || 320;
+    const x = w * (0.15 + Math.random() * 0.7), y = h * (0.12 + Math.random() * 0.42);
+    const hue = (Math.random() * 360) | 0;
+    const n = 46;
+    for(let i = 0; i < n; i++){
+      const a = (i / n) * Math.PI * 2 + Math.random() * 0.1, sp = 1.2 + Math.random() * 3.2;
+      parts.push({ x, y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, life: 1, hue: hue + Math.random() * 40, size: 1.6 + Math.random() * 1.8 });
+    }
+  }
+  function frame(now){
+    const w = el.clientWidth || 360, h = el.clientHeight || 320;
+    ctx.fillStyle = 'rgba(10,8,32,0.22)'; ctx.fillRect(0, 0, w, h);
+    if(now - lastBurst > 700){ burst(); lastBurst = now; }
+    for(const p of parts){
+      p.x += p.vx; p.y += p.vy; p.vy += 0.03; p.vx *= 0.985; p.vy *= 0.985; p.life -= 0.012;
+      ctx.globalAlpha = Math.max(0, p.life);
+      ctx.fillStyle = 'hsl(' + (p.hue | 0) + ' 100% 65%)';
+      ctx.beginPath(); ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2); ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+    parts = parts.filter(p => p.life > 0);
+    raf = requestAnimationFrame(frame);
+  }
+  raf = requestAnimationFrame(frame);
+  activeFx = { stop(){ cancelAnimationFrame(raf); } };
+}
+
+/* ======================= 부모님 ======================= */
+function openParent(){
+  renderParentBody(false);
+  const ov = document.getElementById('parentOverlay');
+  ov.hidden = false;
+}
+function closeParent(){
+  const ov = document.getElementById('parentOverlay');
+  ov.hidden = true;
+}
+function renderParentBody(confirming){
+  const c = countAll();
+  const body = document.getElementById('parentBody');
+  if(!body) return;
+  if(confirming){
+    body.innerHTML =
+      '<p class="pwarn">모은 스티커 ' + c + '개를 모두 지우고 처음부터 다시 할까요?</p>' +
+      '<p class="pnote" style="text-align:center">이 단계는 되돌릴 수 없어요.</p>' +
+      '<button class="btn danger big" data-act="reset-yes" style="width:100%;margin-bottom:8px">네, 처음부터 다시 할게요</button>' +
+      '<button class="btn big" data-act="reset-no" style="width:100%">아니요, 그대로 둘게요</button>';
+  } else {
+    const rows = STEP_META.map(m => '<li><span>' + m.n + '단계 ' + m.title + '</span><b>' + countStage(m.n) + ' / ' + m.total + '</b></li>').join('');
+    body.innerHTML =
+      '<p class="ptotal">모은 스티커 <b>' + c + ' / ' + STICKERS.length + '</b></p>' +
+      '<ul class="plist">' + rows + '</ul>' +
+      '<button class="btn big" data-act="mute" style="width:100%;margin-bottom:8px">' + (muted ? '🔇 소리 켜기' : '🔊 소리 끄기') + '</button>' +
+      '<button class="btn danger big" data-act="reset-ask" style="width:100%;margin-bottom:8px">🗑️ 처음부터 다시 하기</button>' +
+      '<p class="pnote">누를 때마다 스티커가 자동으로 저장돼요. 소리 파일은 모두 앱 안에 들어 있어서 인터넷 없이도 들려요.</p>';
+  }
+}
+function clearAllProgress(){
+  try{
+    const del = [];
+    for(let i = 0; i < localStorage.length; i++){
+      const k = localStorage.key(i);
+      if(k && (k.indexOf('hk_st_') === 0 || k.indexOf('hk_rw_') === 0)) del.push(k);
+    }
+    del.forEach(k => localStorage.removeItem(k));
+  }catch(e){}
+}
+function toggleMute(){
+  muted = !muted;
+  lsSet(KEY_MUTE, muted ? '1' : '0');
+  if(muted && curAudio){ try{ curAudio.pause(); }catch(e){} }
+  updateMuteUI();
+  const pov = document.getElementById('parentOverlay');
+  if(pov && !pov.hidden) renderParentBody(false);
+  sfx.tap();
+}
+
+/* ======================= 화면 전환 ======================= */
+function showScreen(name){
+  document.querySelectorAll('.screen').forEach(el => { el.hidden = (el.id !== 'screen-' + name); });
+  screen = name;
+  try{ window.scrollTo(0, 0); }catch(e){}
+  if(name === 'home') renderHome();
+  else if(name === 's1') initStage1();
+  else if(name === 's2') initStage2();
+  else if(name === 's3') initStage3();
+  else if(name === 's4') initStage4();
+  else if(name === 's5') initStage5();
+  refreshCounts();
+  updateMuteUI();
+}
+
+/* ======================= 누르기 처리 ======================= */
+document.addEventListener('click', function(e){
+  const t = e.target && e.target.closest ? e.target.closest('[data-act]') : null;
+  if(!t) return;
+  const act = t.dataset.act;
+  if(act === 'home'){ sfx.tap(); showScreen('home'); return; }
+  if(act === 'go'){ sfx.tap(); showScreen('s' + t.dataset.stage); return; }
+  if(act === 'hello'){ sfx.tap(); play('audio/phrase_5_hello.mp3'); t.classList.remove('bounce'); return; }
+  if(act === 'mute'){ toggleMute(); return; }
+  if(act === 'parent'){ sfx.tap(); openParent(); return; }
+  if(act === 'close-parent'){ closeParent(); return; }
+  if(act === 'reset-ask'){ sfx.tap(); renderParentBody(true); return; }
+  if(act === 'reset-no'){ renderParentBody(false); return; }
+  if(act === 'reset-yes'){
+    clearAllProgress();
+    closeParent();
+    s2 = { c:-1, v:-1, last:-1, busy:false };
+    s3 = { i:0 }; s4 = { i:0 }; s5 = { i:0, locked:false };
+    showScreen('home');
+    showToast('<span class="toast-text">처음부터 다시 시작해요!</span>', 'hint');
+    return;
+  }
+  if(act === 'reward'){
+    const r = REWARDS.find(x => x.n === Number(t.dataset.n));
+    sfx.tap();
+    openReward(r, false);
+    return;
+  }
+  if(act === 'reward-locked'){
+    const n = Number(t.dataset.n);
+    showToast('<span class="toast-text">⭐ ' + n + '개를 모으면 열려요!</span>', 'hint');
+    t.classList.remove('shake'); void t.offsetWidth; t.classList.add('shake');
+    sfx.oops();
+    return;
+  }
+  if(act === 'close-reward'){ closeReward(); return; }
+  if(act === 'bear'){
+    t.classList.remove('spin'); void t.offsetWidth; t.classList.add('spin');
+    setTimeout(()=>{ t.classList.remove('spin'); }, 760);
+    sfx.win();
+    return;
+  }
+
+  /* 1단계 */
+  if(act === 's1-kind'){
+    const ni = t.dataset.kind === 'c' ? 0 : 10;
+    if(s1.idx !== ni){ s1.idx = ni; renderStage1(); playLetter(); }
+    return;
+  }
+  if(act === 's1-say'){ playLetter(); return; }
+  if(act === 's1-prev'){
+    if(s1.idx > 0){ s1.idx--; renderStage1(); playLetter(); }
+    return;
+  }
+  if(act === 's1-next'){
+    if(s1.idx < 19){ s1.idx++; renderStage1(); playLetter(); }
+    else { sfx.tap(); showScreen('s2'); }
+    return;
+  }
+  if(act === 's1-clear'){
+    if(traceState) traceState.clear();
+    const badge = document.getElementById('traceBadge');
+    if(badge && !has('s1-' + s1.idx)){ badge.textContent = '👆 손가락으로 따라 그려 봐!'; badge.classList.remove('won'); }
+    sfx.tap();
+    return;
+  }
+
+  /* 2단계 */
+  if(act === 's2-c'){
+    if(s2.busy) return;
+    s2.c = Number(t.dataset.i);
+    sfx.tap();
+    updateStage2();
+    if(s2.v >= 0) combineS2();
+    return;
+  }
+  if(act === 's2-v'){
+    if(s2.busy) return;
+    s2.v = Number(t.dataset.i);
+    sfx.tap();
+    updateStage2();
+    if(s2.c >= 0) combineS2();
+    return;
+  }
+  if(act === 's2-say'){
+    if(s2.last >= 0){
+      play(AUD('syl', s2.last));
+      const el = document.getElementById('slotR');
+      if(el){ el.classList.remove('pop'); void el.offsetWidth; el.classList.add('pop'); }
+    }
+    return;
+  }
+  if(act === 's2-chip'){
+    const i = Number(t.dataset.i);
+    if(has('s2-' + i)){
+      play(AUD('syl', i));
+      t.classList.remove('pop'); void t.offsetWidth; t.classList.add('pop');
+    }
+    return;
+  }
+
+  /* 3단계 */
+  if(act === 's3-say'){ playWord3(); return; }
+  if(act === 's3-done'){
+    if(screen === 's3' && !has('s3-' + s3.i)){
+      addSticker('s3-' + s3.i);
+      sfx.win();
+      play('audio/phrase_2_sticker.mp3');
+      renderStage3();
+    }
+    return;
+  }
+  if(act === 's3-prev'){
+    if(s3.i > 0){ s3.i--; renderStage3(); setTimeout(()=>{ if(screen === 's3') playWord3(); }, 240); }
+    return;
+  }
+  if(act === 's3-next'){
+    if(s3.i < WORDS.length - 1){ s3.i++; renderStage3(); setTimeout(()=>{ if(screen === 's3') playWord3(); }, 240); }
+    else { showScreen('s5'); }
+    return;
+  }
+
+  /* 4단계 */
+  if(act === 's4-say'){ playSent4(); return; }
+  if(act === 's4-done'){
+    if(screen === 's4' && !has('s4-' + s4.i)){
+      addSticker('s4-' + s4.i);
+      sfx.win();
+      play('audio/phrase_2_sticker.mp3');
+      renderStage4();
+    }
+    return;
+  }
+  if(act === 's4-prev'){
+    if(s4.i > 0){ s4.i--; renderStage4(); setTimeout(()=>{ if(screen === 's4') playSent4(); }, 240); }
+    return;
+  }
+  if(act === 's4-next'){
+    if(s4.i < SENTENCES.length - 1){ s4.i++; renderStage4(); setTimeout(()=>{ if(screen === 's4') playSent4(); }, 240); }
+    else { showScreen('s5'); }
+    return;
+  }
+
+  /* 5단계 */
+  if(act === 's5-play'){
+    if(s5.i < QUIZ.length){ play(QUIZ[s5.i].audio); }
+    return;
+  }
+  if(act === 's5-pick'){
+    if(s5.locked || s5.i >= QUIZ.length) return;
+    const wi = Number(t.dataset.w);
+    const q = QUIZ[s5.i];
+    if(wi === q.a){
+      s5.locked = true;
+      t.classList.add('right');
+      const wordEl = t.querySelector('.opt-word');
+      if(wordEl) wordEl.hidden = false;
+      document.querySelectorAll('#quizOptions .opt').forEach(b => { if(b !== t) b.classList.add('dim'); });
+      const msg = document.getElementById('quizMsg');
+      if(msg) msg.textContent = '정답은 \'' + WORDS[wi].w + '\'!';
+      sfx.win();
+      addSticker('s5-' + s5.i);
+      const qi = s5.i;
+      setTimeout(()=>{ if(screen === 's5' && s5.i === qi) play('audio/phrase_1_well.mp3'); }, 300);
+      setTimeout(()=>{ if(screen === 's5' && s5.i === qi) nextQuizAfter(qi); }, 1900);
+    } else {
+      t.classList.add('wrong');
+      t.disabled = true;
+      sfx.oops();
+      play('audio/phrase_3_oops.mp3');
+      const msg = document.getElementById('quizMsg');
+      if(msg) msg.textContent = '아쉬워요! 다시 들어 볼까요?';
+      const qi = s5.i;
+      setTimeout(()=>{ if(screen === 's5' && s5.i === qi && !s5.locked) play(q.audio); }, 2500);
+    }
+    return;
+  }
+  if(act === 's5-again'){
+    s5 = { i: 0, locked: false };
+    renderStage5();
+    setTimeout(()=>{ if(screen === 's5') play(QUIZ[0].audio); }, 420);
+    return;
+  }
+});
+
+/* 시작 */
+showScreen('home');
+
+})();
+</script>
+</body>
+</html>
