@@ -189,8 +189,8 @@ button:focus-visible{ outline: 3px solid var(--acc); outline-offset: 2px; }
 .board-total{ font-weight: 800; color: var(--acc-ink); white-space: nowrap; font-size: 15px; }
 .board-group + .board-group{ margin-top: 12px; }
 .board-head{ display: flex; justify-content: space-between; gap: 8px; font-size: 13px; font-weight: 800; color: var(--ink-soft); margin-bottom: 5px; }
-.board-grid{ display: grid; grid-template-columns: repeat(10, minmax(0,1fr)); gap: 5px; }
-.cell{ aspect-ratio: 1/1; border-radius: 50%; display: grid; place-items: center; min-width: 0; overflow: hidden; font-family: Jua, Pretendard, sans-serif; font-size: 14px; font-weight: 700; line-height: 1; }
+.board-grid{ display: flex; flex-wrap: wrap; justify-content: center; gap: 5px; }
+.cell{ flex: 0 0 auto; width: calc((100% - 45px) / 10); height: auto; aspect-ratio: 1/1; border-radius: 50%; display: grid; place-items: center; min-width: 0; overflow: hidden; font-family: Jua, Pretendard, sans-serif; font-size: 14px; font-weight: 700; line-height: 1; }
 .cell.empty{ background: transparent; border: 1.5px dashed var(--soft-empty); }
 .cell.filled{ color: #fff; box-shadow: inset 0 -2px 0 rgba(0,0,0,.14); }
 .cell.filled.st-1{ background: #B93A26; }
@@ -215,8 +215,11 @@ button:focus-visible{ outline: 3px solid var(--acc); outline-offset: 2px; }
 .rc-state{ font-size: 15px; flex-shrink: 0; }
 .reward-chip.shake{ animation: shake .35s ease; }
 
-.parent-row{ text-align: center; margin-top: 22px; }
+.parent-row{ display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
 .parent-btn{ min-height: 44px; padding: 8px 18px; border-radius: 999px; border: 1.5px dashed var(--ink-soft); background: transparent; color: var(--ink-soft); font-weight: 700; font-size: 14px; cursor: pointer; }
+.diary-link{ display: inline-flex; align-items: center; min-height: 44px; padding: 6px 16px; border-radius: 999px; border: 1.5px solid var(--acc); background: var(--acc-soft); color: var(--acc-ink); font-weight: 800; font-size: 14px; text-decoration: none; cursor: pointer; }
+.diary-link:active{ transform: scale(.96); }
+.ver-tag{ font-size: 11.5px; font-weight: 700; color: var(--ink-soft); opacity: .78; letter-spacing: .2px; }
 
 /* ===== 단계 공통 ===== */
 .stage-hint{ margin: 4px 2px 12px; font-size: 16px; font-weight: 700; color: var(--ink-soft); }
@@ -316,7 +319,9 @@ button:focus-visible{ outline: 3px solid var(--acc); outline-offset: 2px; }
 .stamp-btn.done{ background: var(--acc-soft); color: var(--acc-ink); border: 2.5px dashed var(--acc); box-shadow: none; cursor: default; }
 
 /* ===== 5단계 퀴즈 ===== */
-.quiz-card{ padding: 16px 14px 18px; display: flex; flex-direction: column; align-items: center; gap: 12px; }
+.quiz-card{ padding: 16px 14px 20px; display: flex; flex-direction: column; align-items: center; gap: 12px; }
+.quiz-msg{ margin: 4px 0 2px; min-height: 22px; text-align: center; font-size: 16px; font-weight: 800; color: var(--ink-soft); }
+.mute-banner{ margin: 0 2px 10px; padding: 8px 12px; border-radius: 14px; background: #FFE3E0; border: 1.5px dashed #C0392B; color: #8E2517; font-weight: 800; font-size: 14.5px; text-align: center; }
 .quiz-top{ display: flex; flex-direction: column; align-items: center; gap: 2px; }
 .quiz-num{ font-family: Jua, Pretendard, sans-serif; font-size: 24px; color: var(--acc-ink); }
 .quiz-sub{ font-size: 15px; font-weight: 700; color: var(--ink-soft); }
@@ -674,11 +679,9 @@ button:focus-visible{ outline: 3px solid var(--acc); outline-offset: 2px; }
 .s6-board-text{ font-family:Jua, Pretendard, sans-serif; font-size:36px; line-height:1.2; color:var(--acc-ink); }
 .s6-board-empty{ font-size:14px; font-weight:700; color:var(--ink-soft); }
 .s6-row-label{ margin:2px 4px 0; font-family:Jua, Pretendard, sans-serif; font-weight:400; font-size:16px; color:var(--ink-soft); }
-.tiles-c6{ grid-template-columns: repeat(10, minmax(0,1fr)); }
-.tiles-v6{ grid-template-columns: repeat(11, minmax(0,1fr)); }
-.tiles-t6{ grid-template-columns: repeat(8, minmax(0,1fr)); }
-.tiles-c6 .tile, .tiles-v6 .tile, .tiles-t6 .tile{ min-height:46px; font-size:25px; border-radius:12px; }
-.tiles-t6 .tile{ font-size:20px; }
+.tiles-c6, .tiles-v6, .tiles-t6{ width: 100%; grid-template-columns: repeat(auto-fill, minmax(44px, 1fr)); gap: 5px; }
+.tiles-c6 .tile, .tiles-v6 .tile, .tiles-t6 .tile{ min-height: 46px; font-size: 25px; border-radius: 12px; padding: 0; }
+.tiles-t6 .tile{ font-size: 20px; }
 .s6-show{ padding:12px 14px; display:flex; flex-direction:column; align-items:center; gap:8px; }
 .s6-big{ min-height:110px; width:100%; display:flex; align-items:center; justify-content:center; text-align:center; font-family:Jua, Pretendard, sans-serif; font-size:76px; line-height:1.15; color:var(--ink); word-break:keep-all; }
 .s6-big.pop{ animation:letterBounce .5s ease; }
@@ -801,6 +804,159 @@ button:focus-visible{ outline: 3px solid var(--acc); outline-offset: 2px; }
   .tab-n{ font-size:10px; }
 }
 
+/* ================= v1.2.0: 가이드 단계·보상 연출·부모님 메뉴·6단계 받침 토글·여백/캔버스 조정 ================= */
+:root{
+  --ghost-strong: rgba(58,42,18,.36);
+  --ghost-hint: rgba(58,42,18,.07);
+  --ghost-road-strong: rgba(58,42,18,.42);
+  --ghost-road-hint: rgba(58,42,18,.08);
+}
+.letter-sound.no-sound{ background:#FFE3E0; color:#9E2E1D; }
+.word-tip{ margin:0; font-size:14px; font-weight:700; color:var(--ink-soft); text-align:center; line-height:1.45; }
+.stamp-btn:disabled{ background:#F0EADA; color:var(--ink-soft); border:2.5px dashed var(--paper-line); opacity:1; filter:none; cursor:default; box-shadow:none; }
+.stamp-btn:disabled:active{ transform:none; box-shadow:none; }
+.s4-hint{ margin:8px 2px -4px; min-height:20px; text-align:center; font-size:13.5px; font-weight:700; color:var(--ink-soft); }
+.s4-hint:empty{ min-height:0; margin:0; }
+
+/* 단계별 쓰기 가이드: 흐린 힌트(faint) · 아주 흐린 힌트(hint) */
+.guide-faint .stroke-svg{ opacity:.38; }
+.guide-hint .stroke-svg{ display:none; }
+
+/* 5단계 이전/다음 버튼 줄 */
+.s5-nav{ margin-top:46px; }
+.s5-nav .nav-row{ margin-top:0; }
+
+/* 보상 상자 열기 짧은 연출 */
+.gift-burst{ position:fixed; inset:0; z-index:180; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:6px; background:rgba(24,16,8,.5); pointer-events:none; overflow:hidden; }
+.gift-burst[hidden]{ display:none; }
+.gift-stars{ position:absolute; inset:0; }
+.confetti-piece{ position:absolute; top:-26px; left:var(--x); width:10px; height:14px; border-radius:2px; background:var(--c); animation:confettiFall var(--d) linear var(--dl) forwards; }
+@keyframes confettiFall{ 0%{ transform:translateY(-20px) rotate(0deg); opacity:1; } 100%{ transform:translateY(112vh) rotate(var(--r)); opacity:.92; } }
+.gift-box{ position:relative; z-index:1; font-size:122px; line-height:1; filter:drop-shadow(0 10px 18px rgba(0,0,0,.35)); }
+.gift-box.open{ animation:giftShake .5s ease-in-out 2, giftOpen .55s ease 1s forwards; }
+@keyframes giftShake{ 0%,100%{ transform:rotate(0) scale(1); } 15%{ transform:rotate(-12deg) scale(1.06); } 30%{ transform:rotate(10deg) scale(1.06); } 45%{ transform:rotate(-8deg) scale(1.1); } 60%{ transform:rotate(8deg) scale(1.1); } 75%{ transform:rotate(-4deg) scale(1.12); } }
+@keyframes giftOpen{ 0%{ transform:scale(1.12) rotate(0deg); opacity:1; } 60%{ transform:scale(1.5) rotate(8deg); opacity:1; } 100%{ transform:scale(1.9) rotate(-6deg); opacity:0; } }
+.gift-label{ position:relative; z-index:1; font-family:Jua, Pretendard, sans-serif; font-size:26px; color:#FFF6DD; text-shadow:0 2px 6px rgba(0,0,0,.4); animation:giftLabelIn .4s ease both; }
+@keyframes giftLabelIn{ from{ opacity:0; transform:translateY(10px); } to{ opacity:1; transform:none; } }
+.reward-box.pop{ animation:rewardPop .5s cubic-bezier(.2,1.5,.4,1); }
+@keyframes rewardPop{ 0%{ transform:scale(.85) translateY(10px); opacity:.6; } 60%{ transform:scale(1.04); } 100%{ transform:none; opacity:1; } }
+
+/* 부모님 메뉴 보강 */
+.pver{ margin:-6px 0 0; font-size:12.5px; font-weight:800; color:var(--ink-soft); }
+.pver b{ color:var(--acc-ink); }
+.plist-row{ display:flex; align-items:center; gap:8px; }
+.plist-row > span:first-child{ flex:1; min-width:0; }
+.mini-reset{ flex-shrink:0; min-height:30px; padding:1px 10px; border-radius:999px; border:1.5px dashed var(--danger); background:#FFF3F1; color:var(--danger); font-weight:800; font-size:12px; cursor:pointer; }
+.mini-reset:active{ transform:scale(.95); }
+.mini-reset-space{ width:50px; flex-shrink:0; }
+.p-sec{ margin-top:2px; }
+.p-sec-title{ margin:0 0 4px; font-size:13px; font-weight:800; color:var(--ink-soft); display:flex; align-items:baseline; justify-content:space-between; gap:8px; }
+.p-lock{ font-size:11.5px; font-weight:700; opacity:.85; }
+.p-toggle{ display:flex; gap:8px; }
+.p-opt{ flex:1; min-height:40px; border-radius:12px; border:1.5px solid var(--paper-line); background:#fff; color:var(--ink); font-weight:800; font-size:14px; cursor:pointer; }
+.p-opt.on{ background:var(--acc); color:#fff; border-color:transparent; box-shadow:0 2px 0 var(--acc-shadow); }
+.p-opt:active{ transform:scale(.97); }
+
+/* 6단계 받침 토글 줄 */
+.s6-row-head{ display:flex; align-items:center; justify-content:space-between; gap:8px; margin:2px 2px 0; width:100%; }
+.s6-row-head .s6-row-label{ margin:0; }
+.s6-more{ flex-shrink:0; min-height:30px; padding:2px 10px; border-radius:999px; border:1.5px dashed var(--acc); background:var(--paper); color:var(--acc-ink); font-weight:800; font-size:12.5px; cursor:pointer; white-space:nowrap; }
+.s6-more:active{ transform:scale(.96); }
+.s6-combo.tape::before{ top:-17px; }
+.parent-box{ gap:6px; }
+
+/* ===== 태블릿 가로(≥900px) v1.2.0 조정: 여백을 줄여 쓰기 칸을 키우고, 6단계 자모 버튼을 44px 이상으로 ===== */
+@media (min-width: 900px){
+  /* 홈: 스티커 판을 가운데 정렬(마지막 줄도 가운데) · 아래 링크/버전 */
+  .parent-row{ margin-top:0; justify-content:flex-start; padding-left:4px; gap:8px; }
+  .parent-btn{ min-height:36px; padding:4px 14px; }
+  .diary-link{ min-height:36px; padding:4px 14px; font-size:13px; }
+  .board-grid{ gap:3px; justify-content:center; }
+  .cell{ width:30px; height:30px; }
+
+  /* 1단계 */
+  #traceCanvas{ width:min(100%, calc(100dvh - 236px), 560px); max-width:560px; }
+  .s1-right .trace-card{ padding:10px 14px 10px; gap:5px; }
+  .s1-left .letter-card{ padding:12px 16px; gap:10px; }
+  .big-letter{ font-size:146px; min-width:168px; min-height:168px; }
+
+  /* 2단계: 왼쪽 공식 카드 테이프 겹침 수정 + 여백 축소, 오른쪽 캔버스 확대 */
+  .s2-left .stage-hint{ margin:0 2px 6px; }
+  .s2-left .build-card{ margin-top:6px; padding:19px 14px 8px; }
+  .build-card.tape::before{ top:-13px; }
+  .s2-left .build-msg{ margin-top:5px; min-height:18px; }
+  .s2-left .tile-label{ margin:7px 4px 4px; font-size:17px; }
+  .s2-left .tile{ min-height:62px; font-size:35px; }
+  .s2-right{ gap:8px; }
+  .s2-right .syl-card{ padding:7px 12px 8px; }
+  .s2-right .syl-head{ margin-bottom:3px; }
+  .s2-right .syl-grid{ gap:4px; }
+  .s2-right .syli{ min-height:40px; font-size:23px; }
+  .s2-trace{ padding:8px 12px 8px; gap:4px; }
+  .s2-trace .tries{ min-height:30px; }
+  #traceCanvas2{ width:min(100%, calc(100dvh - 396px), 400px); max-width:400px; }
+
+  /* 3단계 */
+  .s3-wrap .progress-line{ margin-bottom:4px; }
+  .s3-wrap .s3-body{ gap:18px; }
+  .s3-wrap .word-card{ padding:14px 16px; gap:10px; }
+  .s3-wrap .picture{ min-height:190px; }
+  .s3-wrap .card-side{ gap:10px; }
+  .s3-wrap .word-tip{ font-size:15.5px; }
+  .s3-wrap .s3-trace{ padding:8px 14px 8px; gap:3px; }
+  .s3-wrap .tries{ min-height:30px; }
+  .s3-wrap .trace-badge{ min-height:20px; }
+  .s3-wrap .letter-actions .btn{ min-height:40px; padding:5px 14px; font-size:15px; }
+  #traceCanvas3{ width:min(100%, calc(100dvh - 326px), 500px); max-width:500px; }
+  .s3-wrap .nav-row{ margin:14px auto 0; }
+  .s3-wrap .nav-btn{ min-height:54px; }
+
+  /* 4단계 */
+  .s4-wrap .progress-line{ margin-bottom:8px; }
+  .s4-wrap .nav-row{ margin:20px auto 0; }
+  .s4-hint{ margin:8px auto -2px; }
+
+  /* 5단계 */
+  .s5-wrap .quiz-card{ padding:18px 22px 20px; gap:14px; }
+  .quiz-msg{ font-size:18px; margin:6px 0 0; }
+  .s5-nav{ max-width:760px; width:100%; margin:44px auto 0; }
+  .s5-nav .nav-row{ margin:0; }
+
+  /* 6단계: 왼쪽 만들기 판을 넓혀 자모 버튼이 44×44px 이상으로 줄바꿈되게 */
+  .s6-body{ grid-template-columns:minmax(0, 1.12fr) minmax(0, .88fr); gap:16px; }
+  .s6-left{ min-width:0; }
+  .s6-combo{ padding:6px 6px 6px; gap:4px; }
+  .s6-combo .s6-slots{ gap:4px; }
+  .s6-combo .s6-slots .slot{ width:44px; height:44px; font-size:26px; border-radius:14px; }
+  .s6-combo .op{ font-size:24px; }
+  .s6-combo-actions{ gap:5px; }
+  .s6-combo-actions .btn{ min-height:34px; padding:3px 9px; font-size:13.5px; }
+  .s6-combo .s6-board{ min-height:36px; padding:2px 10px; }
+  .s6-combo .s6-board-text{ font-size:24px; }
+  .s6-combo .s6-row-label{ font-size:13.5px; line-height:1.15; margin:0 2px; }
+  .s6-combo .s6-row-head .s6-row-label{ margin:0; }
+  .s6-more{ min-height:26px; font-size:12px; padding:1px 8px; }
+  .s6-combo .tiles-c6, .s6-combo .tiles-v6, .s6-combo .tiles-t6{ grid-template-columns:repeat(auto-fill, minmax(44px, 1fr)); gap:4px; }
+  .s6-combo .tile{ min-height:44px; height:44px; font-size:21px; border-radius:11px; padding:0; }
+  .s6-combo .tiles-t6 .tile{ font-size:17px; }
+  .s6-combo .s6-input-row{ gap:5px; }
+  .s6-combo .s6-input{ min-height:36px; padding:4px 10px; font-size:14px; }
+  .s6-combo .s6-input-row .btn{ min-height:36px; padding:3px 10px; font-size:13.5px; }
+  .s6-note{ margin-top:4px; font-size:11.5px; }
+  .s6-right{ gap:6px; }
+  .s6-show{ padding:5px 14px 6px; gap:3px; }
+  .s6-big{ font-size:46px; min-height:50px; }
+  .s6-show .btn.big{ min-height:36px; font-size:16px; padding:3px 18px; }
+  #traceCanvas6{ width:min(100%, calc(100dvh - 400px), 320px); max-width:320px; }
+  .s6-trace{ gap:3px; padding:7px 12px 7px; }
+  .s6-trace .tries{ min-height:28px; }
+  .s6-trace .try-dot{ width:26px; height:26px; font-size:18px; }
+  .s6-trace .letter-actions .btn{ min-height:36px; font-size:14px; padding:4px 12px; }
+  .s6-body .s6-panel:not(.s6-combo){ padding:12px 16px; gap:8px; }
+  .s6-tabs{ margin-bottom:8px; }
+  .s6-tabs .tab{ min-height:48px; font-size:19px; }
+}
+
 </style>
 </head>
 <body>
@@ -821,6 +977,12 @@ button:focus-visible{ outline: 3px solid var(--acc); outline-offset: 2px; }
     <p class="reward-caption" id="rewardCaption"></p>
     <button class="btn primary big" data-act="close-reward" id="rewardClose">🎉 신난다! 돌아가기</button>
   </div>
+</div>
+
+<div id="giftBurst" class="gift-burst" hidden aria-hidden="true">
+  <div class="gift-stars" id="giftStars"></div>
+  <div class="gift-box" id="giftBox">🎁</div>
+  <div class="gift-label" id="giftLabel">새 보상이 열렸어요!</div>
 </div>
 
 <div id="parentOverlay" class="overlay" hidden>
@@ -855,7 +1017,7 @@ const LETTERS = [
   { ch:'ㅁ', name:'미음', sound:'므', word:'모자',   emoji:'🎩', tip:"'ㅁ'은 모자의 '므' 소리예요.",   tab:'c1', audio:'audio/letter_05.mp3' },
   { ch:'ㅂ', name:'비읍', sound:'브', word:'바나나', emoji:'🍌', tip:"'ㅂ'은 바나나의 '브' 소리예요.",  tab:'c1', audio:'audio/letter_06.mp3' },
   { ch:'ㅅ', name:'시옷', sound:'스', word:'사과',   emoji:'🍎', tip:"'ㅅ'은 사과의 '스' 소리예요.",   tab:'c1', audio:'audio/letter_07.mp3' },
-  { ch:'ㅇ', name:'이응', sound:'응', word:'우유',   emoji:'🥛', tip:"'ㅇ'은 우유처럼 '으' 소리로 시작해요.", tab:'c1', audio:'audio/letter_08.mp3' },
+  { ch:'ㅇ', name:'이응', sound:'', word:'우유',   emoji:'🥛', tip:"'ㅇ'은 첫소리에서 소리가 나지 않아요! 뒤에 오는 모음 소리를 그대로 내요. '우유'의 첫 글자 '우'는 ㅇ에 ㅜ를 붙인 거예요.", tab:'c1', audio:'audio/letter_08.mp3' },
   { ch:'ㅈ', name:'지읒', sound:'즈', word:'자동차', emoji:'🚗', tip:"'ㅈ'은 자동차의 '즈' 소리예요.",  tab:'c1', audio:'audio/letter_09.mp3' },
   { ch:'ㅊ', name:'치읓', sound:'츠', word:'치마',   emoji:'👗', tip:"'ㅊ'은 치마의 '츠' 소리예요.",   tab:'c1', audio:'audio/letter_21.mp3' },
   { ch:'ㅋ', name:'키읔', sound:'크', word:'키위',   emoji:'🥝', tip:"'ㅋ'은 키위의 '크' 소리예요.",   tab:'c1', audio:'audio/letter_22.mp3' },
@@ -897,7 +1059,8 @@ const LETTERS = [
    출처: mirodn/hangul-writer (MIT License) 자모 획순 데이터를 정규화해 사용. */
 const STROKES = {"ㄱ":[[[50,50],[195,50],[195,118],[192,145],[187,172],[176,205]]],"ㄴ":[[[60,45],[60,202],[205,202]]],"ㄷ":[[[55,50],[200,50]],[[60,50],[60,202],[205,202]]],"ㄹ":[[[55,42],[195,42],[195,120]],[[60,120],[195,120]],[[60,120],[60,208],[205,208]]],"ㅁ":[[[58,50],[58,205]],[[58,50],[198,50],[198,205]],[[58,205],[198,205]]],"ㅂ":[[[60,42],[60,208]],[[195,42],[195,208]],[[60,125],[195,125]],[[60,208],[195,208]]],"ㅅ":[[[128,40],[118,75],[98,120],[72,165],[45,202]],[[123,58],[145,105],[175,152],[212,202]]],"ㅇ":[[[128,61],[115,62],[103,65],[91,70],[80,76],[71,84],[64,92],[58,102],[54,113],[53,124],[54,134],[57,145],[62,155],[69,164],[78,172],[88,179],[100,184],[112,187],[125,189],[138,188],[150,186],[162,182],[173,176],[183,169],[191,160],[197,150],[201,140],[203,129],[202,118],[200,108],[196,97],[189,88],[180,80],[170,72],[159,67],[147,64],[134,62]]],"ㅈ":[[[55,45],[200,45]],[[128,45],[118,80],[98,125],[72,168],[45,205]],[[123,62],[145,108],[175,155],[212,205]]],"ㅊ":[[[108,18],[150,18]],[[55,58],[200,58]],[[128,58],[118,90],[98,132],[72,172],[45,210]],[[123,74],[145,118],[175,162],[212,210]]],"ㅋ":[[[50,48],[195,48],[195,118],[192,145],[187,172],[176,205]],[[58,130],[188,120]]],"ㅌ":[[[55,42],[200,42]],[[65,122],[195,122]],[[60,42],[60,208],[205,208]]],"ㅍ":[[[50,45],[205,45]],[[92,45],[98,200]],[[162,45],[158,200]],[[45,202],[210,202]]],"ㅎ":[[[108,18],[150,18]],[[55,52],[200,52]],[[128,90],[118,91],[108,93],[100,97],[92,102],[84,108],[79,116],[74,124],[72,132],[70,141],[71,150],[74,159],[78,168],[83,175],[90,182],[98,187],[106,191],[116,194],[126,195],[135,194],[145,193],[154,189],[162,184],[170,178],[176,171],[181,164],[184,155],[186,146],[185,137],[183,128],[180,120],[175,112],[168,105],[161,99],[152,95],[143,92],[133,90]]],"ㅏ":[[[110,35],[110,220]],[[110,120],[170,120]]],"ㅑ":[[[105,35],[105,220]],[[105,92],[165,92]],[[105,155],[165,155]]],"ㅓ":[[[85,120],[145,120]],[[145,35],[145,220]]],"ㅕ":[[[85,92],[150,92]],[[85,155],[150,155]],[[150,35],[150,220]]],"ㅗ":[[[128,85],[128,162]],[[45,168],[210,168]]],"ㅛ":[[[98,85],[98,162]],[[158,85],[158,162]],[[45,168],[210,168]]],"ㅜ":[[[45,85],[210,85]],[[128,85],[128,188]]],"ㅠ":[[[45,85],[210,85]],[[98,85],[98,188]],[[158,85],[158,188]]],"ㅡ":[[[45,125],[210,125]]],"ㅣ":[[[128,35],[128,220]]],"ㅐ":[[[90,35],[90,220]],[[90,120],[160,120]],[[160,28],[160,228]]],"ㅒ":[[[90,35],[90,220]],[[90,92],[160,92]],[[90,155],[160,155]],[[160,28],[160,228]]],"ㅔ":[[[68,120],[125,120]],[[125,35],[125,220]],[[182,28],[182,228]]],"ㅖ":[[[65,92],[122,92]],[[65,155],[122,155]],[[122,35],[122,220]],[[182,28],[182,228]]],"ㅘ":[[[85,100],[85,158]],[[28,162],[160,162]],[[172,25],[172,228]],[[172,120],[222,120]]],"ㅙ":[[[72,100],[72,158]],[[20,162],[135,162]],[[148,30],[148,222]],[[148,120],[200,120]],[[200,22],[200,230]]],"ㅚ":[[[92,100],[92,158]],[[32,162],[162,162]],[[180,25],[180,228]]],"ㅝ":[[[22,95],[140,95]],[[80,95],[80,200]],[[118,145],[182,145]],[[182,25],[182,228]]],"ㅞ":[[[18,95],[118,95]],[[68,95],[68,200]],[[100,145],[150,145]],[[150,28],[150,225]],[[202,22],[202,230]]],"ㅟ":[[[30,95],[158,95]],[[94,95],[94,200]],[[180,25],[180,228]]],"ㅢ":[[[30,130],[160,130]],[[182,25],[182,228]]],"ㄲ":[[[35,50],[116,50],[116,118],[114,145],[111,172],[105,205]],[[140,50],[221,50],[221,118],[220,145],[216,172],[210,205]]],"ㄸ":[[[35,50],[113,50]],[[38,50],[38,202],[116,202]],[[140,50],[218,50]],[[143,50],[143,202],[221,202]]],"ㅃ":[[[25,42],[25,208]],[[103,42],[103,208]],[[25,125],[103,125]],[[25,208],[103,208]],[[153,42],[153,208]],[[231,42],[231,208]],[[153,125],[231,125]],[[153,208],[231,208]]],"ㅆ":[[[75,40],[70,75],[60,120],[48,165],[35,202]],[[72,58],[83,105],[98,152],[116,202]],[[180,40],[175,75],[166,120],[154,165],[140,202]],[[178,58],[188,105],[203,152],[221,202]]],"ㅉ":[[[40,45],[110,45]],[[75,45],[70,80],[60,125],[48,168],[35,205]],[[72,62],[83,108],[98,155],[116,205]],[[145,45],[215,45]],[[180,45],[175,80],[166,125],[154,168],[140,205]],[[178,62],[188,108],[203,155],[221,205]]]};
 
-/* 따라 쓰기·안내 음성 대본 (mp3 + Web Speech 한국어 폴백) */
+/* 따라 쓰기·안내 음성 대본 (mp3 + Web Speech 한국어 폴백)
+   GUIDE = 기본 5번 쓰기용, GUIDE3 = 부모님이 '3번'을 고른 경우 쓰는 안내 (guide_18~25) */
 const GUIDE = {
   s1_start:{ f:'audio/guide_01.mp3', t:'숫자 1번부터 화살표를 따라 그려 보세요. 다섯 번 쓰면 스티커를 받아요.' },
   try1:{ f:'audio/guide_02.mp3', t:'한 번 썼어요! 잘했어요. 네 번 남았어요.' },
@@ -917,30 +1080,51 @@ const GUIDE = {
   nostt:{ f:'audio/guide_16.mp3', t:'이 브라우저에서는 말하기를 쓸 수 없어요. 아래에 글자를 직접 써 넣거나, 마음대로 만들기를 눌러 보세요.' },
   free_pass:{ f:'audio/guide_17.mp3', t:'와! 다섯 번 다 썼어요! 정말 멋져요!' }
 };
+const GUIDE3 = {
+  s1_start:{ f:'audio/guide_18.mp3', t:'숫자 1번부터 화살표를 따라 그려 보세요. 세 번 쓰면 스티커를 받아요.' },
+  try1:{ f:'audio/guide_19.mp3', t:'한 번 썼어요! 잘했어요. 두 번 남았어요.' },
+  try2:{ f:'audio/guide_20.mp3', t:'두 번 썼어요! 이제 한 번만 더 쓰면 돼요.' },
+  pass:{ f:'audio/guide_21.mp3', t:'와! 세 번 다 썼어요! 반짝이는 화살표 버튼을 눌러서 다음으로 가요.' },
+  s2_start:{ f:'audio/guide_22.mp3', t:'자음 하나, 모음 하나를 누르면 글자가 돼요. 만들어진 글자를 세 번 써 봐요.' },
+  s2_made:{ f:'audio/guide_23.mp3', t:'글자가 만들어졌어요! 이제 세 번 따라 써 봐요.' },
+  s3_start:{ f:'audio/guide_24.mp3', t:'그림의 단어를 들어 보고, 세 번 따라 써 봐요.' },
+  free_pass:{ f:'audio/guide_25.mp3', t:'와! 세 번 다 썼어요! 정말 멋져요!' }
+};
 
 const CONSONANTS = ['ㄱ','ㄴ','ㄷ','ㅁ','ㅂ','ㅅ'];
 const VOWELS = ['ㅏ','ㅗ','ㅜ','ㅣ'];
 const SYL_CHARS = ['가','고','구','기','나','노','누','니','다','도','두','디','마','모','무','미','바','보','부','비','사','소','수','시'];
 
-/* 자유 놀이: 한글 음절 조합용 (유니코드 초성 19·중성 21·종성 7) */
+/* 자유 놀이: 한글 음절 조합용 (유니코드 초성 19·중성 21·종성 28) */
 const CHO19 = ['ㄱ','ㄲ','ㄴ','ㄷ','ㄸ','ㄹ','ㅁ','ㅂ','ㅃ','ㅅ','ㅆ','ㅇ','ㅈ','ㅉ','ㅊ','ㅋ','ㅌ','ㅍ','ㅎ'];
 const JUNG21 = ['ㅏ','ㅐ','ㅑ','ㅒ','ㅓ','ㅔ','ㅕ','ㅖ','ㅗ','ㅘ','ㅙ','ㅚ','ㅛ','ㅜ','ㅝ','ㅞ','ㅟ','ㅠ','ㅡ','ㅢ','ㅣ'];
-const JONG7 = ['', 'ㄱ','ㄴ','ㄷ','ㄹ','ㅁ','ㅂ','ㅇ'];
+/* 받침 28칸(없음 + 표준 받침 27자). 앞의 8개가 초보용 대표 받침 */
+const JONG_ALL = ['', 'ㄱ','ㄲ','ㄳ','ㄴ','ㄵ','ㄶ','ㄷ','ㄹ','ㄺ','ㄻ','ㄼ','ㄽ','ㄾ','ㄿ','ㅀ','ㅁ','ㅂ','ㅄ','ㅅ','ㅆ','ㅇ','ㅈ','ㅊ','ㅋ','ㅌ','ㅍ','ㅎ'];
+const JONG_BEGIN = ['', 'ㄱ','ㄴ','ㄷ','ㄹ','ㅁ','ㅂ','ㅇ'];
 
+/* 3단계 단어 카드: 받침 없는 기본 2음절 → 3음절 → 이중모음·쌍자음 → 받침 단어 순.
+   audio 는 v1.1.0 녹음 파일 순서(가방·나비·다리·모자·사과·바나나·우유·치즈·토끼·고양이·사자·자동차)를
+   단어별로 고정해 둔 것이라, 순서를 바꿔도 같은 단어에 같은 소리가 붙는다. */
 const WORDS = [
-  { w:'가방',   emoji:'🎒' },
-  { w:'나비',   emoji:'🦋' },
-  { w:'다리',   emoji:'🦵' },
-  { w:'모자',   emoji:'🎩' },
-  { w:'사과',   emoji:'🍎' },
-  { w:'바나나', emoji:'🍌' },
-  { w:'우유',   emoji:'🥛' },
-  { w:'치즈',   emoji:'🧀' },
-  { w:'토끼',   emoji:'🐰' },
-  { w:'고양이', emoji:'🐱' },
-  { w:'사자',   emoji:'🦁' },
-  { w:'자동차', emoji:'🚗' }
+  /* 1) 받침 없는 기본 2음절 */
+  { w:'나비',   emoji:'🦋', audio:'audio/word_02.mp3' },
+  { w:'다리',   emoji:'🦵', audio:'audio/word_03.mp3' },
+  { w:'모자',   emoji:'🎩', audio:'audio/word_04.mp3' },
+  { w:'우유',   emoji:'🥛', audio:'audio/word_07.mp3' },
+  { w:'사자',   emoji:'🦁', audio:'audio/word_11.mp3' },
+  { w:'치즈',   emoji:'🧀', audio:'audio/word_08.mp3' },
+  /* 2) 3음절 */
+  { w:'바나나', emoji:'🍌', audio:'audio/word_06.mp3' },
+  { w:'자동차', emoji:'🚗', audio:'audio/word_12.mp3' },
+  /* 3) 이중모음·쌍자음 */
+  { w:'사과',   emoji:'🍎', audio:'audio/word_05.mp3' },
+  { w:'토끼',   emoji:'🐰', audio:'audio/word_09.mp3' },
+  /* 4) 받침 단어 */
+  { w:'가방',   emoji:'🎒', audio:'audio/word_01.mp3' },
+  { w:'고양이', emoji:'🐱', audio:'audio/word_10.mp3' }
 ];
+/* v1.1.0까지의 단어 순서 (위치 번호 열쇠 hk_st_s3-0…11 을 단어 열쇠 s3-<단어> 로 옮길 때 쓴다) */
+const LEGACY_WORDS = ['가방','나비','다리','모자','사과','바나나','우유','치즈','토끼','고양이','사자','자동차'];
 
 const SENTENCES = [
   { text:'고양이가 밥을 먹어요.',     emojis:['🐱','🍚'] },
@@ -953,18 +1137,18 @@ const SENTENCES = [
   { text:'해가 반짝반짝 빛나요.',     emojis:['☀️','🌟'] }
 ];
 
-/* 듣기 퀴즈: a = 정답 낱말 index, opts = 그림 보기 3개 (정답 자리를 매번 바꿈) */
+/* 듣기 퀴즈: a = 정답 낱말 index, opts = 그림 보기 3개 (정답 자리와 문제 순서는 판마다 섞는다) */
 const QUIZ = [
-  { a:9,  opts:[8, 9, 4] },
-  { a:4,  opts:[4, 5, 3] },
-  { a:8,  opts:[9, 8, 11] },
-  { a:5,  opts:[5, 7, 4] },
-  { a:11, opts:[1, 11, 10] },
-  { a:6,  opts:[6, 5, 7] },
-  { a:1,  opts:[10, 8, 1] },
-  { a:3,  opts:[0, 4, 3] },
-  { a:10, opts:[10, 9, 1] },
-  { a:7,  opts:[6, 4, 7] }
+  { a:11, opts:[9, 11, 8] },   /* 고양이 */
+  { a:8,  opts:[8, 6, 2] },    /* 사과 */
+  { a:9,  opts:[11, 9, 7] },   /* 토끼 */
+  { a:6,  opts:[6, 5, 8] },    /* 바나나 */
+  { a:7,  opts:[0, 7, 4] },    /* 자동차 */
+  { a:3,  opts:[3, 6, 5] },    /* 우유 */
+  { a:0,  opts:[4, 9, 0] },    /* 나비 */
+  { a:2,  opts:[10, 8, 2] },   /* 모자 */
+  { a:4,  opts:[4, 11, 0] },   /* 사자 */
+  { a:5,  opts:[3, 8, 5] }     /* 치즈 */
 ];
 
 /* 보상 8종: 스티커 94개에 맞춰 기준을 5·10·20·30·40·55·70·90개로 조정 */
@@ -993,21 +1177,21 @@ const STEP_META = [
 ];
 const FREE_STEP = { n:6, title:'자유 한글 놀이', sub:'말로 하면 써 주기 · 마음대로 조합하고 읽기' };
 
-/* 오디오 경로를 데이터에 붙인다 */
+/* 오디오 경로를 데이터에 붙인다 (단어 audio 는 WORDS 안에 단어별로 고정해 두었다) */
 const AUD = (prefix, i) => 'audio/' + prefix + '_' + String(i + 1).padStart(2, '0') + '.mp3';
-WORDS.forEach((w, i) => { w.audio = AUD('word', i); });
+WORDS.forEach((w, i) => { if(!w.audio) w.audio = AUD('word', i); });
 SENTENCES.forEach((s, i) => { s.audio = AUD('sent', i); });
 QUIZ.forEach(q => { q.audio = WORDS[q.a].audio; });
 
-/* 스티커 목록 (94개): 1단계는 글자별 id(s1-ㄱ …), 2단계부터는 번호 id */
+/* 스티커 목록 (94개): 1단계는 글자별 id(s1-ㄱ …), 3단계는 단어별 id(s3-나비 …), 나머지는 번호 id */
 const STICKERS = [];
 LETTERS.forEach(L => STICKERS.push({ id:'s1-' + L.ch, stage:1, glyph:L.ch }));
 SYL_CHARS.forEach((s, i) => STICKERS.push({ id:'s2-' + i, stage:2, glyph:s }));
-WORDS.forEach((w, i) => STICKERS.push({ id:'s3-' + i, stage:3, glyph:w.emoji }));
+WORDS.forEach(w => STICKERS.push({ id:'s3-' + w.w, stage:3, glyph:w.emoji }));
 SENTENCES.forEach((s, i) => STICKERS.push({ id:'s4-' + i, stage:4, glyph:s.emojis[0] }));
 QUIZ.forEach((q, i) => STICKERS.push({ id:'s5-' + i, stage:5, glyph:WORDS[q.a].emoji }));
 
-const MAX_TRIES = 5;
+const MAX_TRIES = 5;   /* 저장된 쓰기 횟수가 가질 수 있는 가장 큰 값 (5번 모드 기준) */
 
 /* ======================= 저장 ======================= */
 const KEY_ST = id => 'hk_st_' + id;
@@ -1015,18 +1199,25 @@ const KEY_RW = n => 'hk_rw_' + n;
 const KEY_TC = id => 'hk_tc_' + id;
 const KEY_MUTE = 'hk_mute';
 const KEY_MIG = 'hk_mig_v110';
+const KEY_TRIES = 'hk_target_tries';   /* '3' | '5' (기본 5번) — 부모님 메뉴에서만 바꾼다 */
+const KEY_RATE = 'hk_speech_rate';     /* '0.8' | '1.0' (기본 1.0) — 부모님 메뉴에서만 바꾼다 */
+const APP_VERSION = 'v1.2.0';
 function lsGet(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } }
 function lsSet(k, v){ try{ localStorage.setItem(k, v); }catch(e){} }
 function lsDel(k){ try{ localStorage.removeItem(k); }catch(e){} }
+let targetTries = lsGet(KEY_TRIES) === '3' ? 3 : 5;
+let speechRate = lsGet(KEY_RATE) === '0.8' ? 0.8 : 1.0;
+function triesWord(){ return targetTries === 3 ? '세 번' : '다섯 번'; }
 function has(id){ return lsGet(KEY_ST(id)) === '1'; }
 function countAll(){ let c = 0; for(const s of STICKERS){ if(has(s.id)) c++; } return c; }
 function countStage(st){ let c = 0; for(const s of STICKERS){ if(s.stage === st && has(s.id)) c++; } return c; }
 function stickerById(id){ for(const s of STICKERS){ if(s.id === id) return s; } return null; }
 function getTries(id){ if(!id) return 0; const v = parseInt(lsGet(KEY_TC(id)) || '0', 10); return (v >= 0 && v <= MAX_TRIES) ? v : 0; }
+function savedTries(id, done){ if(done) return targetTries; return Math.min(targetTries, getTries(id)); }
 function setTries(id, n){ if(id) lsSet(KEY_TC(id), String(n)); }
 function clearTries(id){ if(id) lsDel(KEY_TC(id)); }
 
-/* v1.0.x 에서 모은 진행률을 v1.1.0 구조로 이어 준다 (한 번만) */
+/* v1.0.x → v1.1.0 이어 주기 (한 번만) + v1.2.0 3단계 단어 열쇠 옮기기 (여러 번 실행해도 안전) */
 const LEGACY_S1 = ['ㄱ','ㄴ','ㄷ','ㄹ','ㅁ','ㅂ','ㅅ','ㅇ','ㅈ','ㅎ','ㅏ','ㅑ','ㅓ','ㅕ','ㅗ','ㅛ','ㅜ','ㅠ','ㅡ','ㅣ'];
 const LEGACY_RW = [5,10,20,30,40,50,60,70];
 function migrateProgress(){
@@ -1037,6 +1228,21 @@ function migrateProgress(){
       const nk = KEY_ST('s1-' + LEGACY_S1[i]);
       if(lsGet(nk) !== '1') lsSet(nk, '1');
       lsDel(oldK);
+    }
+  }
+  /* v1.2.0: 3단계 단어 순서가 바뀌었으므로 위치 번호 열쇠(s3-0…11)를 단어 열쇠(s3-<단어>)로 옮긴다.
+     스티커와 쓰던 횟수(hk_tc_)를 모두 단어 글자에 붙여 두어, 순서가 바뀌어도 받은 스티커가 따라온다. */
+  for(let i = 0; i < LEGACY_WORDS.length; i++){
+    const wid = 's3-' + LEGACY_WORDS[i];
+    const oldSt = 'hk_st_s3-' + i, newSt = KEY_ST(wid);
+    if(lsGet(oldSt) === '1'){
+      if(lsGet(newSt) !== '1') lsSet(newSt, '1');
+      lsDel(oldSt);
+    }
+    const oldTc = 'hk_tc_s3-' + i, newTc = KEY_TC(wid);
+    if(lsGet(oldTc) != null){
+      if(lsGet(newTc) == null) lsSet(newTc, lsGet(oldTc));
+      lsDel(oldTc);
     }
   }
   if(lsGet(KEY_MIG) === '1') return;
@@ -1074,7 +1280,7 @@ function speak(text, opts){
     if(curAudio){ try{ curAudio.pause(); }catch(e){} }
     curSeq++;
     const u = new U(String(text));
-    u.lang = 'ko-KR'; u.rate = 0.92; u.pitch = 1.08;
+    u.lang = 'ko-KR'; u.rate = 0.92 * speechRate; u.pitch = 1.08;
     const v = koVoice();
     if(v) u.voice = v;
     if(opts && opts.onEnd) u.onend = opts.onEnd;
@@ -1098,15 +1304,22 @@ function play(path, opts){
   try{
     const a = new Audio(path);
     curAudio = a;
+    /* 부모님이 고른 음성 속도(보통 1.0× / 느리게 0.8×)를 mp3 에도 그대로 적용 */
+    try{
+      a.playbackRate = speechRate;
+      if('preservesPitch' in a) a.preservesPitch = true;
+      else if('mozPreservesPitch' in a) a.mozPreservesPitch = true;
+      else if('webkitPreservesPitch' in a) a.webkitPreservesPitch = true;
+    }catch(e){}
     a.onended = function(){ if(my === curSeq && opts.onEnd) opts.onEnd(); };
     a.onerror = fallback;
     const p = a.play();
     if(p && p.catch) p.catch(fallback);
   }catch(e){ fallback(); }
 }
-/* 안내 음성: GUIDE 대본(오프라인 mp3) + 글자 폴백 */
+/* 안내 음성: GUIDE 대본(오프라인 mp3) + 글자 폴백. 3번 쓰기 모드에서는 GUIDE3 를 쓴다 */
 function say(key, opts){
-  const g = GUIDE[key];
+  const g = (targetTries === 3 && GUIDE3[key]) ? GUIDE3[key] : GUIDE[key];
   if(!g) return;
   play(g.f, { fallback: g.t, onEnd: opts && opts.onEnd });
 }
@@ -1134,7 +1347,9 @@ const sfx = {
   merge(){ tone(523, 0.09, 0, 'sine', 0.1); tone(659, 0.09, 0.08, 'sine', 0.1); tone(784, 0.15, 0.16, 'sine', 0.1); },
   win(){ tone(659, 0.1, 0, 'triangle', 0.09); tone(880, 0.1, 0.1, 'triangle', 0.09); tone(1047, 0.24, 0.2, 'triangle', 0.09); },
   star(){ tone(784, 0.08, 0, 'triangle', 0.08); tone(988, 0.1, 0.07, 'triangle', 0.08); },
-  oops(){ tone(330, 0.14, 0, 'sine', 0.08); tone(262, 0.2, 0.12, 'sine', 0.08); }
+  oops(){ tone(330, 0.14, 0, 'sine', 0.08); tone(262, 0.2, 0.12, 'sine', 0.08); },
+  /* 보상 상자가 열릴 때의 짧고 따뜻한 팡파레 (음소거면 tone 이 조용히 건너뛴다) */
+  fanfare(){ tone(523, 0.16, 0, 'triangle', 0.11); tone(659, 0.16, 0.13, 'triangle', 0.11); tone(784, 0.18, 0.26, 'triangle', 0.11); tone(1047, 0.42, 0.40, 'triangle', 0.12); tone(1319, 0.32, 0.50, 'sine', 0.07); tone(784, 0.5, 0.40, 'sine', 0.05); }
 };
 
 /* ======================= 토스트 ======================= */
@@ -1160,6 +1375,8 @@ function refreshCounts(){
 }
 function updateMuteUI(){
   document.querySelectorAll('.js-mute').forEach(b => { b.textContent = muted ? '🔇' : '🔊'; });
+  document.querySelectorAll('.js-s5-mute').forEach(el => { el.hidden = !muted; });
+  if(screen === 's4') updateS4DoneBtn();
 }
 function refresh(){
   refreshCounts();
@@ -1184,13 +1401,21 @@ function addSticker(id, rewardDelay){
   }
   if(newly.length){
     const r = newly[newly.length - 1];
-    setTimeout(()=>{ openReward(r, true); }, rewardDelay || 1100);
+    setTimeout(function(){ playGiftOpen(r, function(){ openReward(r, true); }); }, rewardDelay || 1100);
   }
   return true;
 }
 function rewardOpen(r){
   const c = countAll();
   return c >= r.n || lsGet(KEY_RW(r.n)) === '1';
+}
+/* 현재 스티커 수에 맞춰 보상 열림 표시를 다시 계산한다 (단계별 초기화 뒤) */
+function reconcileRewards(){
+  try{
+    REWARDS.forEach(r => lsDel(KEY_RW(r.n)));
+    const c = countAll();
+    REWARDS.forEach(r => { if(c >= r.n) lsSet(KEY_RW(r.n), '1'); });
+  }catch(e){}
 }
 
 /* ======================= 화면 그리기: 공통 ======================= */
@@ -1213,11 +1438,11 @@ function barHTML(title, home){
     '</header>';
 }
 
-/* 5칸 별 카운트 */
+/* 별 카운트 (5번 모드 5칸 / 3번 모드 3칸) */
 function triesHTML(id){
   let dots = '';
-  for(let i = 0; i < MAX_TRIES; i++) dots += '<span class="try-dot" data-i="' + i + '">○</span>';
-  return '<div class="tries" id="' + id + '" aria-label="다섯 번 중 쓴 횟수">' + dots + '<span class="tries-n" id="' + id + 'N">0 / 5</span></div>';
+  for(let i = 0; i < targetTries; i++) dots += '<span class="try-dot" data-i="' + i + '">○</span>';
+  return '<div class="tries" id="' + id + '" aria-label="' + targetTries + '번 중 쓴 횟수">' + dots + '<span class="tries-n" id="' + id + 'N">0 / ' + targetTries + '</span></div>';
 }
 function paintTries(id, n){
   const el = document.getElementById(id);
@@ -1229,7 +1454,7 @@ function paintTries(id, n){
     d.textContent = on ? '★' : '○';
   });
   const num = document.getElementById(id + 'N');
-  if(num) num.textContent = n + ' / ' + MAX_TRIES;
+  if(num) num.textContent = n + ' / ' + targetTries;
 }
 
 /* 이전/다음 버튼 + 합격 시 반짝이는 다음 버튼(배지 포함) */
@@ -1281,7 +1506,7 @@ function stepsHTML(){
       '<span class="step-no">' + m.n + '</span>' +
       '<span class="step-body">' +
         '<span class="step-title">' + m.title + '</span>' +
-        '<span class="step-sub">' + m.sub + '</span>' +
+        '<span class="step-sub">' + m.sub.replace('다섯 번', triesWord()) + '</span>' +
         '<span class="step-prog">⭐ ' + done + ' / ' + m.total + '</span>' +
       '</span>' +
       '<span class="step-arrow" aria-hidden="true">›</span>' +
@@ -1365,7 +1590,11 @@ function renderHome(){
           '<button class="hello-btn" data-act="hello">🔊 인사 듣기</button>' +
         '</section>' +
         '<div class="steps-wrap"><h2 class="sec-title">오늘은 뭐 할까?</h2><div class="steps">' + stepsHTML() + '</div></div>' +
-        '<div class="parent-row"><button class="parent-btn" data-act="parent">👩‍👧 부모님</button></div>' +
+        '<div class="parent-row">' +
+          '<button class="parent-btn" data-act="parent">👩‍👧 부모님</button>' +
+          '<a class="diary-link" href="https://frime1234-eng.github.io/drawing-diary/" target="_blank" rel="noopener">🎨 그림일기장</a>' +
+          '<span class="ver-tag" aria-label="앱 버전">' + APP_VERSION + '</span>' +
+        '</div>' +
       '</div>' +
       '<div class="home-right">' +
         banner +
@@ -1556,10 +1785,14 @@ function mountTrace(opt){
     try{ const v = css && css.getPropertyValue(name); return (v && v.trim()) || fb; }catch(e){ return fb; }
   };
   const color = getVar('--trace', '#E0472F');
-  const ghost = opt.jamo ? getVar('--ghost-road', 'rgba(58,42,18,.19)') : getVar('--ghost', 'rgba(58,42,18,.15)');
+  /* 단계별 획 가이드 색: strong(진한 점선 따라 쓰기) → faint(흐린 힌트) → hint(아주 흐린 힌트/거의 빈칸) */
+  const ghostStrong = opt.jamo ? getVar('--ghost-road-strong', 'rgba(58,42,18,.38)') : getVar('--ghost-strong', 'rgba(58,42,18,.34)');
+  const ghostFaint  = opt.jamo ? getVar('--ghost-road', 'rgba(58,42,18,.19)') : getVar('--ghost', 'rgba(58,42,18,.15)');
+  const ghostHint   = opt.jamo ? getVar('--ghost-road-hint', 'rgba(58,42,18,.08)') : getVar('--ghost-hint', 'rgba(58,42,18,.07)');
+  const ghost = ghostFaint;
 
   const id = opt.id || null;
-  const max = opt.maxTries || MAX_TRIES;
+  const max = opt.maxTries || targetTries;
   const text = opt.text || '';
   const strokes = opt.jamo ? jamoStrokes(opt.jamo) : null;
   const freeDraw = !!opt.freeDraw;
@@ -1567,12 +1800,39 @@ function mountTrace(opt){
   let finished = tries >= max;
   const mask = freeDraw ? new Set() : (strokes ? buildStrokeMask(strokes, 17) : buildTextMask(text));
   const THRESH = strokes ? 0.5 : 0.45;
+  const wrap = canvas.parentNode;
+
+  /* 지금 몇 번째 쓰기인지에 따라 가이드 강도를 정한다.
+     5번 모드: 1~3번째 strong → 4번째 faint → 5번째 hint
+     3번 모드: 1~2번째 strong → 3번째 hint */
+  function levelFor(t, doneFlag){
+    if(doneFlag) return 'faint';
+    if(max <= 3) return t <= 1 ? 'strong' : 'hint';
+    if(t <= 2) return 'strong';
+    if(t === 3) return 'faint';
+    return 'hint';
+  }
+  let guideLevel = levelFor(tries, !!opt.done);
+  function applyGuide(){
+    try{
+      if(wrap && wrap.classList){
+        wrap.classList.remove('guide-strong', 'guide-faint', 'guide-hint');
+        wrap.classList.add('guide-' + guideLevel);
+      }
+    }catch(e){}
+    if(opt.onLevel){ try{ opt.onLevel(guideLevel, tries); }catch(e){} }
+  }
+  function threshNow(){
+    const k = guideLevel === 'strong' ? 1 : (guideLevel === 'faint' ? 0.8 : 0.62);
+    return THRESH * k;
+  }
 
   function drawGhost(){
     try{ ctx.clearRect(0, 0, SIZE, SIZE); }catch(e){}
     if(freeDraw) return;
-    if(strokes) drawJamoGhost(ctx, strokes, ghost);
-    else drawTextGhost(ctx, text, ghost);
+    const col = guideLevel === 'strong' ? ghostStrong : (guideLevel === 'faint' ? ghostFaint : ghostHint);
+    if(strokes) drawJamoGhost(ctx, strokes, col);
+    else drawTextGhost(ctx, text, col);
   }
 
   let covered = new Set();
@@ -1634,14 +1894,14 @@ function mountTrace(opt){
   function finishStroke(){
     if(freeDraw || finished) return;
     const cov = coverage();
-    if(cov >= THRESH){
+    if(cov >= threshNow()){
       pass();
     } else if(cov >= 0.15){
-      if(opt.onHint) opt.onHint('more', cov);
+      if(opt.onHint) opt.onHint('more', cov, guideLevel);
       const now = Date.now();
       if(now - retryHintAt > 5000){ retryHintAt = now; say('retry'); }
     } else {
-      if(opt.onHint) opt.onHint('low', cov);
+      if(opt.onHint) opt.onHint('low', cov, guideLevel);
     }
   }
   function pass(){
@@ -1650,8 +1910,12 @@ function mountTrace(opt){
     if(opt.onTry) opt.onTry(tries);
     if(tries >= max){
       finished = true;
+      guideLevel = levelFor(tries, false);
+      applyGuide();
       if(opt.onComplete) opt.onComplete(tries);
     } else {
+      guideLevel = levelFor(tries, false);
+      applyGuide();
       sfx.star();
       say('try' + tries);
       if(clearTimer) clearTimeout(clearTimer);
@@ -1664,6 +1928,7 @@ function mountTrace(opt){
     drawGhost();
   }
 
+  applyGuide();
   drawGhost();
   try{
     canvas.addEventListener('pointerdown', down);
@@ -1677,6 +1942,7 @@ function mountTrace(opt){
     clear: clearCanvas,
     replayOrder(){ try{ playStrokeOrder(opt.svg); }catch(e){} },
     getTries(){ return tries; },
+    getLevel(){ return guideLevel; },
     isFinished(){ return finished; },
     redraw(){ drawGhost(); },
     destroy(){
@@ -1710,8 +1976,18 @@ function enterS1(){
   const svg = document.querySelector('#screen-s1 .stroke-svg');
   playStrokeOrder(svg);
 }
+function soundPillHTML(L){
+  /* 첫소리 ㅇ은 소리가 없다 — '으/응' 소리라고 가르치지 않는다 */
+  if(L.ch === 'ㅇ') return '<div class="letter-sound no-sound">소리가 없어요</div>';
+  return '<div class="letter-sound">\'' + L.sound + '\' 소리</div>';
+}
+function guidePrompt(level){
+  if(level === 'faint') return '👀 흐린 글자를 보고 따라 써 봐!';
+  if(level === 'hint') return '🌟 이번엔 혼자 써 볼까!';
+  return '';
+}
 function s1BadgeText(L, done, saved){
-  if(done) return '🌟 다섯 번 다 썼어요! 반짝이는 다음 버튼을 눌러요!';
+  if(done) return '🌟 ' + triesWord() + ' 다 썼어요! 반짝이는 다음 버튼을 눌러요!';
   if(saved > 0) return '✍️ ' + saved + '번 썼어요! 이어서 써 봐요!';
   return '👆 ①번부터 화살표를 따라 그려 봐!';
 }
@@ -1723,7 +1999,14 @@ function renderStage1(){
   const inTab = LETTERS.filter(x => x.tab === L.tab);
   const pos = Math.max(0, inTab.indexOf(L));
   const done = has('s1-' + L.ch);
-  const saved = done ? MAX_TRIES : getTries('s1-' + L.ch);
+  const saved = savedTries('s1-' + L.ch, done);
+  /* 탭 안에서만 앞뒤로 움직인다: 탭 첫 글자에서는 ← 이전 잠금, 탭 끝에서는 다음 탭으로 이어 가기 */
+  const tabIdx = TABS.findIndex(tb => tb.id === L.tab);
+  const nextTab = TABS[tabIdx + 1] || null;
+  const atTabStart = pos === 0;
+  const atTabEnd = pos === inTab.length - 1;
+  const isLastAll = i === LETTERS.length - 1;
+  const nextLabel = isLastAll ? '2단계로 →' : (atTabEnd && nextTab ? nextTab.label + ' →' : '다음 →');
   root.innerHTML = barHTML('1단계 · 소리·글자') +
     '<div class="wrap stage-wrap s1-wrap">' +
       '<div class="s1-left">' +
@@ -1742,7 +2025,7 @@ function renderStage1(){
             '<div class="letter-side">' +
               '<div class="letter-emoji" aria-hidden="true">' + L.emoji + '</div>' +
               '<div class="letter-word">' + L.word + '</div>' +
-              '<div class="letter-sound">\'' + L.sound + '\' 소리</div>' +
+              soundPillHTML(L) +
             '</div>' +
           '</div>' +
           '<div class="letter-actions">' +
@@ -1750,7 +2033,7 @@ function renderStage1(){
           '</div>' +
           '<p class="try-line center">' + L.tip + '</p>' +
         '</div>' +
-        navHTML('s1-prev', i === 0, 's1-next', i === LETTERS.length - 1 ? '2단계로 →' : '다음 →', done) +
+        navHTML('s1-prev', atTabStart, 's1-next', nextLabel, done) +
       '</div>' +
       '<div class="s1-right">' +
         '<div class="paper tape trace-card" id="s1TraceCard">' +
@@ -1776,23 +2059,39 @@ function renderStage1(){
     jamo: L.ch,
     id: 's1-' + L.ch,
     done: done,
+    onLevel: function(level){
+      const badge = document.getElementById('traceBadge');
+      if(!badge) return;
+      const id = 's1-' + L.ch;
+      if(has(id)){
+        badge.textContent = '🌟 ' + triesWord() + ' 다 썼어요! 반짝이는 다음 버튼을 눌러요!';
+        badge.classList.add('won');
+        return;
+      }
+      const t = Math.min(targetTries, getTries(id));
+      if(level === 'hint') badge.textContent = guidePrompt('hint');
+      else if(level === 'faint') badge.textContent = guidePrompt('faint');
+      else if(t > 0) badge.textContent = '✍️ ' + t + '번 썼어요! 이어서 써 봐요!';
+      else badge.textContent = '👆 ①번부터 화살표를 따라 그려 봐!';
+      badge.classList.toggle('won', level !== 'strong' || t > 0);
+    },
     onTry: function(n){
       paintTries('s1Tries', n);
-      if(n >= MAX_TRIES) return;
+      if(n >= targetTries) return;
       const badge = document.getElementById('traceBadge');
-      if(badge){ badge.textContent = '✨ ' + n + '번째 잘했어요! (' + n + '/5)'; badge.classList.add('won'); }
+      if(badge){ badge.textContent = '✨ ' + n + '번째 잘했어요! (' + n + '/' + targetTries + ')'; badge.classList.add('won'); }
       burstSparkles(document.getElementById('s1TraceCard'), 8);
     },
-    onHint: function(kind){
+    onHint: function(kind, cov, level){
       const badge = document.getElementById('traceBadge');
       if(!badge || has('s1-' + L.ch)) return;
       if(kind === 'more') badge.textContent = '💪 조금만 더! 거의 다 됐어!';
-      else badge.textContent = '👆 ①번부터 화살표를 따라 그려 봐!';
+      else badge.textContent = (level === 'hint' || level === 'faint') ? guidePrompt(level) : '👆 ①번부터 화살표를 따라 그려 봐!';
     },
     onComplete: function(){
       const idx = s1.idx, LL = LETTERS[idx], id = 's1-' + LL.ch;
       const badge = document.getElementById('traceBadge');
-      if(badge){ badge.textContent = '🌟 다섯 번 다 썼어요! 스티커를 받았어요!'; badge.classList.add('won'); }
+      if(badge){ badge.textContent = '🌟 ' + triesWord() + ' 다 썼어요! 스티커를 받았어요!'; badge.classList.add('won'); }
       sfx.win();
       burstSparkles(document.getElementById('s1TraceCard'), 24);
       say('pass');
@@ -1854,7 +2153,7 @@ function stage2HTML(){
             '<div class="trace-empty" id="s2Empty"><span>🧩</span>자음과 모음을 누르면<br>여기에 따라 쓸 글자가 나와요</div>' +
           '</div>' +
           triesHTML('s2Tries') +
-          '<div class="trace-badge" id="s2Badge">👆 글자를 만들면 다섯 번 따라 쓸 수 있어요</div>' +
+          '<div class="trace-badge" id="s2Badge">👆 글자를 만들면 ' + triesWord() + ' 따라 쓸 수 있어요</div>' +
           '<div class="letter-actions">' +
             '<button class="btn ghost" data-act="s2-clear">🧽 지우기</button>' +
           '</div>' +
@@ -1906,35 +2205,51 @@ function mountS2Trace(idx){
     if(canvas) canvas.style.visibility = 'hidden';
     if(empty) empty.hidden = false;
     paintTries('s2Tries', 0);
-    if(badge){ badge.textContent = '👆 글자를 만들면 다섯 번 따라 쓸 수 있어요'; badge.classList.remove('won'); }
+    if(badge){ badge.textContent = '👆 글자를 만들면 ' + triesWord() + ' 따라 쓸 수 있어요'; badge.classList.remove('won'); }
     return;
   }
   if(empty) empty.hidden = true;
   if(canvas) canvas.style.visibility = 'visible';
   const ch = SYL_CHARS[idx], id = 's2-' + idx, done = has(id);
-  const saved = done ? MAX_TRIES : getTries(id);
+  const saved = savedTries(id, done);
   paintTries('s2Tries', saved);
   if(badge){
     badge.classList.toggle('won', done || saved > 0);
-    badge.textContent = done ? '🌟 다섯 번 다 썼어요! 반짝이는 다음 버튼을 눌러요!' : (saved > 0 ? '✍️ ' + saved + '번 썼어요! 이어서 써 봐요!' : '👆 손가락으로 천천히 따라 써 봐!');
+    badge.textContent = done ? '🌟 ' + triesWord() + ' 다 썼어요! 반짝이는 다음 버튼을 눌러요!' : (saved > 0 ? '✍️ ' + saved + '번 썼어요! 이어서 써 봐요!' : '👆 손가락으로 천천히 따라 써 봐!');
   }
   s2Trace = mountTrace({
     canvas: canvas, text: ch, id: id, done: done,
+    onLevel: function(level){
+      const b = document.getElementById('s2Badge');
+      if(!b) return;
+      if(has(id)){
+        b.textContent = '🌟 ' + triesWord() + ' 다 썼어요! 반짝이는 다음 버튼을 눌러요!';
+        b.classList.add('won');
+        return;
+      }
+      const t = Math.min(targetTries, getTries(id));
+      if(level === 'hint') b.textContent = guidePrompt('hint');
+      else if(level === 'faint') b.textContent = guidePrompt('faint');
+      else if(t > 0) b.textContent = '✍️ ' + t + '번 썼어요! 이어서 써 봐요!';
+      else b.textContent = '👆 손가락으로 천천히 따라 써 봐!';
+      b.classList.toggle('won', level !== 'strong' || t > 0);
+    },
     onTry: function(n){
       paintTries('s2Tries', n);
-      if(n >= MAX_TRIES) return;
+      if(n >= targetTries) return;
       const b = document.getElementById('s2Badge');
-      if(b){ b.textContent = '✨ ' + n + '번째 잘했어요! (' + n + '/5)'; b.classList.add('won'); }
+      if(b){ b.textContent = '✨ ' + n + '번째 잘했어요! (' + n + '/' + targetTries + ')'; b.classList.add('won'); }
       burstSparkles(document.getElementById('s2TraceCard'), 8);
     },
-    onHint: function(kind){
+    onHint: function(kind, cov, level){
       const b = document.getElementById('s2Badge');
-      if(!b || has('s2-' + idx)) return;
-      b.textContent = kind === 'more' ? '💪 조금만 더! 거의 다 됐어!' : '👆 글자 위를 천천히 따라 그려 봐!';
+      if(!b || has(id)) return;
+      if(kind === 'more') b.textContent = '💪 조금만 더! 거의 다 됐어!';
+      else b.textContent = (level === 'hint' || level === 'faint') ? guidePrompt(level) : '👆 글자 위를 천천히 따라 그려 봐!';
     },
     onComplete: function(){
       const b = document.getElementById('s2Badge');
-      if(b){ b.textContent = '🌟 다섯 번 다 썼어요! 스티커를 받았어요!'; b.classList.add('won'); }
+      if(b){ b.textContent = '🌟 ' + triesWord() + ' 다 썼어요! 스티커를 받았어요!'; b.classList.add('won'); }
       sfx.win();
       burstSparkles(document.getElementById('s2TraceCard'), 24);
       say('pass');
@@ -1975,22 +2290,35 @@ function loadSyllable(idx){
 /* ======================= 3단계: 단어 카드 (+ 따라 쓰기) ======================= */
 let s3 = { i: 0 };
 let s3Trace = null;
+function wordId3(i){ return 's3-' + WORDS[i].w; }
+function firstUnfinished3(){
+  for(let k = 0; k < WORDS.length; k++){ if(!has(wordId3(k))) return k; }
+  return 0;
+}
 function initStage3(){
-  let i = 0;
-  for(let k = 0; k < WORDS.length; k++){ if(!has('s3-' + k)){ i = k; break; } }
-  s3.i = i;
+  s3.i = firstUnfinished3();
   renderStage3();
   setTimeout(function(){ if(screen === 's3') enterS3(); }, 380);
 }
 function enterS3(){
   say('s3_start', { onEnd: function(){ if(screen === 's3') playWord3(true); } });
 }
+/* 단어 첫 글자 풀이: "고양이의 첫 글자는 '고'야. ㄱ에 ㅗ를 붙이면 고!" / ㅇ은 소리가 없다고 알려 준다 */
+function wordTip(w){
+  const first = Array.from(w.w)[0];
+  const code = first.charCodeAt(0) - 0xAC00;
+  if(code < 0 || code > 11171) return '';
+  const cho = CHO19[Math.floor(code / 588)];
+  const jung = JUNG21[Math.floor((code % 588) / 28)];
+  if(cho === 'ㅇ') return w.w + "의 첫 글자는 '" + first + "'야. ㅇ은 소리가 없어서 " + jung + "를 붙이면 " + first + "!";
+  return w.w + "의 첫 글자는 '" + first + "'야. " + cho + "에 " + jung + "를 붙이면 " + first + "!";
+}
 function renderStage3(){
   const root = document.getElementById('screen-s3');
   if(!root) return;
   if(s3Trace){ try{ s3Trace.destroy(); }catch(e){} s3Trace = null; }
-  const i = s3.i, w = WORDS[i], done = has('s3-' + i);
-  const saved = done ? MAX_TRIES : getTries('s3-' + i);
+  const i = s3.i, w = WORDS[i], id = wordId3(i), done = has(id);
+  const saved = savedTries(id, done);
   root.innerHTML = barHTML('3단계 · 단어 카드') +
     '<div class="wrap stage-wrap s3-wrap">' +
       '<div class="progress-line"><div class="sp-bar"><i style="width:' + ((i + 1) / WORDS.length * 100).toFixed(1) + '%"></i></div><span>' + (i + 1) + ' / ' + WORDS.length + '</span></div>' +
@@ -2000,7 +2328,8 @@ function renderStage3(){
           '<div class="card-side">' +
             '<div class="word-big" id="wordBig">' + Array.from(w.w).map(ch => '<span class="wch">' + ch + '</span>').join('') + '</div>' +
             '<button class="btn primary big" data-act="s3-say">🔊 들어 보기</button>' +
-            '<p class="try-line">그림을 보고, 다섯 번 따라 써 봐!</p>' +
+            '<p class="try-line">그림을 보고, ' + triesWord() + ' 따라 써 봐!</p>' +
+            '<p class="word-tip">' + wordTip(w) + '</p>' +
           '</div>' +
         '</div>' +
         '<div class="paper tape trace-card s3-trace" id="s3TraceCard">' +
@@ -2009,41 +2338,57 @@ function renderStage3(){
           '</div>' +
           triesHTML('s3Tries') +
           '<div class="trace-badge ' + (done || saved > 0 ? 'won' : '') + '" id="s3Badge">' +
-            (done ? '🌟 다섯 번 다 썼어요! 반짝이는 다음 버튼을 눌러요!' : (saved > 0 ? '✍️ ' + saved + '번 썼어요! 이어서 써 봐요!' : '👆 손가락으로 단어를 다섯 번 따라 써 봐!')) +
+            (done ? '🌟 ' + triesWord() + ' 다 썼어요! 반짝이는 다음 버튼을 눌러요!' : (saved > 0 ? '✍️ ' + saved + '번 썼어요! 이어서 써 봐요!' : '👆 손가락으로 단어를 ' + triesWord() + ' 따라 써 봐!')) +
           '</div>' +
           '<div class="letter-actions">' +
             '<button class="btn ghost" data-act="s3-clear">🧽 지우기</button>' +
           '</div>' +
         '</div>' +
       '</div>' +
-      navHTML('s3-prev', i === 0, 's3-next', i === WORDS.length - 1 ? '퀴즈로 →' : '다음 →', done) +
+      navHTML('s3-prev', i === 0, 's3-next', i === WORDS.length - 1 ? '4단계 짧은 문장으로 →' : '다음 →', done) +
     '</div>';
   refreshCounts();
   updateMuteUI();
   paintTries('s3Tries', saved);
   s3Trace = mountTrace({
     canvas: document.getElementById('traceCanvas3'),
-    text: w.w, id: 's3-' + i, done: done,
+    text: w.w, id: id, done: done,
+    onLevel: function(level){
+      const b = document.getElementById('s3Badge');
+      if(!b) return;
+      if(has(id)){
+        b.textContent = '🌟 ' + triesWord() + ' 다 썼어요! 반짝이는 다음 버튼을 눌러요!';
+        b.classList.add('won');
+        return;
+      }
+      const t = Math.min(targetTries, getTries(id));
+      if(level === 'hint') b.textContent = guidePrompt('hint');
+      else if(level === 'faint') b.textContent = guidePrompt('faint');
+      else if(t > 0) b.textContent = '✍️ ' + t + '번 썼어요! 이어서 써 봐요!';
+      else b.textContent = '👆 손가락으로 단어를 ' + triesWord() + ' 따라 써 봐!';
+      b.classList.toggle('won', level !== 'strong' || t > 0);
+    },
     onTry: function(n){
       paintTries('s3Tries', n);
-      if(n >= MAX_TRIES) return;
+      if(n >= targetTries) return;
       const b = document.getElementById('s3Badge');
-      if(b){ b.textContent = '✨ ' + n + '번째 잘했어요! (' + n + '/5)'; b.classList.add('won'); }
+      if(b){ b.textContent = '✨ ' + n + '번째 잘했어요! (' + n + '/' + targetTries + ')'; b.classList.add('won'); }
       burstSparkles(document.getElementById('s3TraceCard'), 8);
     },
-    onHint: function(kind){
+    onHint: function(kind, cov, level){
       const b = document.getElementById('s3Badge');
-      if(!b || has('s3-' + i)) return;
-      b.textContent = kind === 'more' ? '💪 조금만 더! 거의 다 됐어!' : '👆 단어 위를 천천히 따라 그려 봐!';
+      if(!b || has(id)) return;
+      if(kind === 'more') b.textContent = '💪 조금만 더! 거의 다 됐어!';
+      else b.textContent = (level === 'hint' || level === 'faint') ? guidePrompt(level) : '👆 단어 위를 천천히 따라 그려 봐!';
     },
     onComplete: function(){
       const b = document.getElementById('s3Badge');
-      if(b){ b.textContent = '🌟 다섯 번 다 썼어요! 스티커를 받았어요!'; b.classList.add('won'); }
+      if(b){ b.textContent = '🌟 ' + triesWord() + ' 다 썼어요! 스티커를 받았어요!'; b.classList.add('won'); }
       sfx.win();
       burstSparkles(document.getElementById('s3TraceCard'), 24);
       say('pass');
       setNextHot(true);
-      addSticker('s3-' + i, 5800);
+      addSticker(id, 5800);
       const at = i;
       setTimeout(function(){ if(screen === 's3' && s3.i === at) renderStage3(); }, 2000);
     }
@@ -2059,21 +2404,36 @@ function playWord3(noTap){
 }
 
 /* ======================= 4단계: 짧은 문장 ======================= */
-let s4 = { i: 0 };
+let s4 = { i: 0, heard: {} };
 function initStage4(){
   let i = 0;
   for(let k = 0; k < SENTENCES.length; k++){ if(!has('s4-' + k)){ i = k; break; } }
-  s4.i = i;
+  s4 = { i: i, heard: {} };
   renderStage4();
   setTimeout(function(){ if(screen === 's4') enterS4(); }, 380);
 }
 function enterS4(){
   say('s4_start', { onEnd: function(){ if(screen === 's4') playSent4(true); } });
 }
+/* 4단계: '들어 보기'를 한 번 눌러 들은 뒤에만 [다 읽었어요!]가 열린다. 소리가 꺼져 있으면 바로 열린다. */
+function s4CanFinish(){ return muted === true || !!s4.heard[s4.i] || has('s4-' + s4.i); }
+function updateS4DoneBtn(){
+  const btn = document.getElementById('btnSentDone');
+  if(!btn) return;
+  const done = has('s4-' + s4.i);
+  if(done){ btn.disabled = true; btn.classList.add('done'); btn.textContent = '⭐ 스티커를 받았어!'; return; }
+  const can = s4CanFinish();
+  btn.disabled = !can;
+  btn.classList.remove('done');
+  btn.textContent = '✋ 다 읽었어요! (스티커 받기)';
+  const hint = document.getElementById('s4Hint');
+  if(hint) hint.textContent = can ? '다 읽었으면 아래 버튼을 눌러요!' : '먼저 위 🔊 들어 보기를 한 번 눌러 봐!';
+}
 function renderStage4(){
   const root = document.getElementById('screen-s4');
   if(!root) return;
   const i = s4.i, s = SENTENCES[i], done = has('s4-' + i);
+  const can = s4CanFinish();
   root.innerHTML = barHTML('4단계 · 짧은 문장') +
     '<div class="wrap stage-wrap s4-wrap">' +
       '<div class="progress-line"><div class="sp-bar"><i style="width:' + ((i + 1) / SENTENCES.length * 100).toFixed(1) + '%"></i></div><span>' + (i + 1) + ' / ' + SENTENCES.length + '</span></div>' +
@@ -2088,7 +2448,8 @@ function renderStage4(){
           '<p class="try-line">천천히 따라 읽어 봐!</p>' +
         '</div>' +
       '</div>' +
-      '<button class="stamp-btn ' + (done ? 'done' : '') + '" data-act="s4-done" id="btnSentDone"' + (done ? ' disabled' : '') + '>' + (done ? '⭐ 스티커를 받았어!' : '✋ 다 읽었어요! (스티커 받기)') + '</button>' +
+      '<button class="stamp-btn ' + (done ? 'done' : '') + '" data-act="s4-done" id="btnSentDone"' + (done || !can ? ' disabled' : '') + '>' + (done ? '⭐ 스티커를 받았어!' : '✋ 다 읽었어요! (스티커 받기)') + '</button>' +
+      '<p class="s4-hint" id="s4Hint">' + (done ? '' : (can ? '다 읽었으면 아래 버튼을 눌러요!' : '먼저 위 🔊 들어 보기를 한 번 눌러 봐!')) + '</p>' +
       navHTML('s4-prev', i === 0, 's4-next', i === SENTENCES.length - 1 ? '퀴즈로 →' : '다음 →', done) +
     '</div>';
   refreshCounts();
@@ -2097,6 +2458,10 @@ function renderStage4(){
 function playSent4(noTap){
   const s = SENTENCES[s4.i];
   if(!s) return;
+  if(!noTap){
+    s4.heard[s4.i] = true;
+    updateS4DoneBtn();
+  }
   play(s.audio);
   if(!noTap) sfx.tap();
   const line = document.getElementById('sentLine');
@@ -2104,28 +2469,53 @@ function playSent4(noTap){
 }
 
 /* ======================= 5단계: 듣고 찾기 퀴즈 ======================= */
-let s5 = { i: 0, locked: false };
+/* 한 판 = 문제 10개(순서 섞기 · 문제마다 보기 3개 순서도 섞기). 판마다 i·ans 를 새로 시작한다. */
+let s5 = { i: 0, round: 0, order: [], optOrder: [], ans: [], wrong: [], locked: false, doneAll: false };
+function shuffleArr(arr){
+  const a = arr.slice();
+  for(let i = a.length - 1; i > 0; i--){
+    const j = Math.floor(Math.random() * (i + 1));
+    const t = a[i]; a[i] = a[j]; a[j] = t;
+  }
+  return a;
+}
+function newQuizRound(){
+  const order = shuffleArr(QUIZ.map(function(_, i){ return i; }));
+  const optOrder = order.map(function(qi){ return shuffleArr(QUIZ[qi].opts.map(function(_, k){ return k; })); });
+  return { order: order, optOrder: optOrder };
+}
+function startQuizRound(){
+  const r = newQuizRound();
+  s5 = { i: 0, round: (s5.round || 0) + 1, order: r.order, optOrder: r.optOrder, ans: QUIZ.map(function(){ return null; }), wrong: QUIZ.map(function(){ return []; }), locked: false, doneAll: false };
+  renderStage5();
+  setTimeout(function(){ if(screen === 's5' && s5.i === 0 && !s5.locked) play(QUIZ[s5.order[0]].audio); }, 420);
+}
 function initStage5(){
-  let i = -1;
-  for(let k = 0; k < QUIZ.length; k++){ if(!has('s5-' + k)){ i = k; break; } }
-  if(i === -1){ s5 = { i: QUIZ.length, locked: false }; renderStage5(); return; }
-  s5 = { i: i, locked: false };
+  if(countStage(5) >= QUIZ.length){
+    s5 = { i: QUIZ.length, round: 0, order: [], optOrder: [], ans: [], wrong: [], locked: false, doneAll: true };
+    renderStage5();
+    return;
+  }
+  const r = newQuizRound();
+  s5 = { i: 0, round: 1, order: r.order, optOrder: r.optOrder, ans: QUIZ.map(function(){ return null; }), wrong: QUIZ.map(function(){ return []; }), locked: false, doneAll: false };
   renderStage5();
   setTimeout(function(){ if(screen === 's5') enterS5(); }, 480);
 }
 function enterS5(){
-  say('s5_start', { onEnd: function(){ if(screen === 's5' && s5.i < QUIZ.length && !s5.locked) play(QUIZ[s5.i].audio); } });
+  say('s5_start', { onEnd: function(){ if(screen === 's5' && s5.i < QUIZ.length && !s5.locked) play(QUIZ[s5.order[s5.i]].audio); } });
 }
 function renderStage5(){
   const root = document.getElementById('screen-s5');
   if(!root) return;
-  if(s5.i >= QUIZ.length){
+  if(s5.i >= QUIZ.length || s5.doneAll){
+    const score = s5.doneAll ? QUIZ.length : s5.ans.filter(Boolean).length;
+    const perfect = score >= QUIZ.length;
     root.innerHTML = barHTML('5단계 · 듣고 찾기') +
       '<div class="wrap stage-wrap s5-wrap">' +
         '<div class="paper tape finish-card">' +
-          '<div class="finish-emoji" aria-hidden="true">🏆</div>' +
-          '<h2>10문제를 모두 맞혔어요!</h2>' +
-          '<p>귀로 쏙쏙, 그림도 척척! 정말 대단해요.</p>' +
+          '<div class="finish-emoji" aria-hidden="true">' + (perfect ? '🏆' : '💪') + '</div>' +
+          '<h2>' + (perfect ? '10문제를 모두 맞혔어요!' : '10문제를 다 풀었어요!') + '</h2>' +
+          '<p>' + (perfect ? '귀로 쏙쏙, 그림도 척척! 정말 대단해요.' : score + '문제를 맞혔어요! 다시 놀면 문제와 보기가 새로 섞여요.') + '</p>' +
           '<button class="btn primary big" data-act="s5-again">🔁 한 번 더 놀기</button>' +
           '<button class="btn big" data-act="home">🗺️ 단계 지도로</button>' +
         '</div>' +
@@ -2134,64 +2524,76 @@ function renderStage5(){
     updateMuteUI();
     return;
   }
-  const q = QUIZ[s5.i];
-  const lastQ = s5.i === QUIZ.length - 1;
+  const pos = s5.i, qIdx = s5.order[pos], q = QUIZ[qIdx];
+  const locked = s5.ans[pos] === 'right';
+  s5.locked = locked;
+  const lastQ = pos === QUIZ.length - 1;
+  const shownOpts = s5.optOrder[pos].map(function(k){ return q.opts[k]; });
+  const wrongs = s5.wrong[pos] || [];
+  const optsHTML = shownOpts.map(function(wi){
+    let cls = 'opt', hiddenWord = true, dis = false;
+    if(locked){
+      if(wi === q.a){ cls += ' right'; hiddenWord = false; }
+      else cls += ' dim';
+      dis = true;
+    } else if(wrongs.indexOf(wi) >= 0){
+      cls += ' wrong'; dis = true;
+    }
+    return '<button class="' + cls + '" data-act="s5-pick" data-w="' + wi + '"' + (dis ? ' disabled' : '') + '><span class="opt-emoji">' + WORDS[wi].emoji + '</span><span class="opt-word"' + (hiddenWord ? ' hidden' : '') + '>' + WORDS[wi].w + '</span></button>';
+  }).join('');
+  const msg = locked ? ('정답은 \'' + WORDS[q.a].w + '\'!') : (wrongs.length ? '아쉬워요! 다시 들어 볼까요?' : '잘 들어 봐!');
+  const nextLabel = lastQ ? '다 끝냈어요! 🏆' : '다음 →';
   root.innerHTML = barHTML('5단계 · 듣고 찾기') +
     '<div class="wrap stage-wrap s5-wrap">' +
-      '<div class="progress-line"><div class="sp-bar"><i style="width:' + ((s5.i + 1) / QUIZ.length * 100).toFixed(1) + '%"></i></div><span>' + (s5.i + 1) + ' / ' + QUIZ.length + '</span></div>' +
-      '<div class="paper tape quiz-card">' +
-        '<div class="quiz-top"><span class="quiz-num">문제 ' + (s5.i + 1) + '</span><span class="quiz-sub">소리를 듣고 알맞은 그림을 눌러!</span></div>' +
+      '<div class="progress-line"><div class="sp-bar"><i style="width:' + ((pos + 1) / QUIZ.length * 100).toFixed(1) + '%"></i></div><span>' + (pos + 1) + ' / ' + QUIZ.length + '</span></div>' +
+      '<div class="mute-banner js-s5-mute"' + (muted ? '' : ' hidden') + ' id="s5MuteBanner">🔇 소리가 꺼져 있어요! 위 🔊 버튼을 눌러 들어 보세요.</div>' +
+      '<div class="paper tape quiz-card" id="quizCard" data-q="' + qIdx + '">' +
+        '<div class="quiz-top"><span class="quiz-num">문제 ' + (pos + 1) + '</span><span class="quiz-sub">소리를 듣고 알맞은 그림을 눌러!</span></div>' +
         '<button class="quiz-listen" data-act="s5-play">🔊 다시 듣기</button>' +
-        '<div class="quiz-options" id="quizOptions">' +
-          q.opts.map(wi => '<button class="opt" data-act="s5-pick" data-w="' + wi + '"><span class="opt-emoji">' + WORDS[wi].emoji + '</span><span class="opt-word" hidden>' + WORDS[wi].w + '</span></button>').join('') +
-        '</div>' +
+        '<div class="quiz-options" id="quizOptions">' + optsHTML + '</div>' +
+        '<p class="quiz-msg" id="quizMsg">' + msg + '</p>' +
       '</div>' +
-      '<p class="stage-hint center" id="quizMsg">잘 들어 봐!</p>' +
-      '<div class="nav-row s5-next-row" id="s5NextRow" hidden>' +
-        '<div class="next-wrap hot">' +
-          '<span class="next-badge">👇 여기 눌러요!</span>' +
-          '<button class="btn nav-btn primary hot" data-act="s5-next">' + (lastQ ? '다 끝냈어요! 🏆' : '다음 문제 →') + '</button>' +
+      '<div class="s5-nav">' +
+        '<div class="nav-row">' +
+          '<button class="btn nav-btn" data-act="s5-prev"' + (pos === 0 ? ' disabled' : '') + '>← 이전</button>' +
+          '<div class="next-wrap' + (locked ? ' hot' : '') + '">' +
+            '<span class="next-badge"' + (locked ? '' : ' hidden') + '>👇 여기 눌러요!</span>' +
+            '<button class="btn nav-btn primary' + (locked ? ' hot' : '') + '" data-act="s5-next">' + nextLabel + '</button>' +
+          '</div>' +
         '</div>' +
       '</div>' +
     '</div>';
   refreshCounts();
   updateMuteUI();
 }
-function nextQuizAfter(qi){
-  let next = qi + 1;
-  while(next < QUIZ.length && has('s5-' + next)) next++;
-  if(next >= QUIZ.length){
-    s5 = { i: QUIZ.length, locked: false };
-    renderStage5();
-  } else {
-    s5 = { i: next, locked: false };
-    renderStage5();
-    setTimeout(function(){ if(screen === 's5' && s5.i === next && !s5.locked) play(QUIZ[next].audio); }, 420);
-  }
-}
 
 /* ======================= 6단계: 자유 한글 놀이 ======================= */
-let s6 = { tab:'stt', text:'', board:'', c:-1, v:-1, t:0, listening:false, freeDraw:false, rec:null, done:false };
+let s6 = { tab:'stt', text:'', board:'', c:-1, v:-1, t:'', jongAll:false, listening:false, freeDraw:false, rec:null, done:false };
 let s6Trace = null, s6Tries = 0;
 const S6_MAX_TEXT = 12;
 
 function initStage6(){
   if(s6.rec){ try{ s6.rec.onend = null; s6.rec.stop(); }catch(e){} }
-  s6 = { tab:'stt', text:'', board:'', c:-1, v:-1, t:0, listening:false, freeDraw:false, rec:null, done:false };
+  s6 = { tab:'stt', text:'', board:'', c:-1, v:-1, t:'', jongAll:false, listening:false, freeDraw:false, rec:null, done:false };
   s6Tries = 0;
   renderStage6();
   setTimeout(function(){ if(screen === 's6') say('s6_start'); }, 380);
 }
-/* 유니코드 종성 번호: 빈 받침 0, ㄱ1 ㄴ4 ㄷ7 ㄹ8 ㅁ16 ㅂ17 ㅇ21 (겹받침 번호는 건너뛴다) */
-const JONG_CODE = { '':0, 'ㄱ':1, 'ㄴ':4, 'ㄷ':7, 'ㄹ':8, 'ㅁ':16, 'ㅂ':17, 'ㅇ':21 };
+/* 받침은 JONG_ALL(유니코드 종성 28칸) 차례로 조합한다: 없음 0, ㄱ 1, ㄲ 2 … ㅎ 27 */
 function composeSyl(cho, jung, jong){
-  const ci = CHO19.indexOf(cho), vi = JUNG21.indexOf(jung), ti = JONG_CODE[jong || ''];
-  if(ci < 0 || vi < 0 || ti == null) return '';
+  const ci = CHO19.indexOf(cho), vi = JUNG21.indexOf(jung), ti = JONG_ALL.indexOf(jong || '');
+  if(ci < 0 || vi < 0 || ti < 0) return '';
   return String.fromCharCode(0xAC00 + (ci * 21 + vi) * 28 + ti);
 }
 function s6Compose(){
   if(s6.c < 0 || s6.v < 0) return '';
-  return composeSyl(CHO19[s6.c], JUNG21[s6.v], JONG7[s6.t] || '');
+  return composeSyl(CHO19[s6.c], JUNG21[s6.v], s6.t || '');
+}
+function s6JongTilesHTML(){
+  const list = s6.jongAll ? JONG_ALL : JONG_BEGIN;
+  return list.map(function(t){
+    return '<button class="tile' + (s6.t === t ? ' sel' : '') + '" data-act="s6-t" data-i="' + JONG_ALL.indexOf(t) + '">' + (t || '없음') + '</button>';
+  }).join('');
 }
 function getSR(){
   return window.SpeechRecognition || window.webkitSpeechRecognition || null;
@@ -2224,7 +2626,9 @@ function comboPanelHTML(){
     '<div class="s6-board" id="s6Board" role="button" tabindex="0" data-act="s6-board-say" aria-label="만든 글자 읽어 주기"><span class="s6-board-empty">만든 글자가 여기에 모여요</span></div>' +
     '<h3 class="s6-row-label">자음</h3><div class="tiles tiles-c6">' + CHO19.map(function(c, i){ return '<button class="tile' + (i === s6.c ? ' sel' : '') + '" data-act="s6-c" data-i="' + i + '">' + c + '</button>'; }).join('') + '</div>' +
     '<h3 class="s6-row-label">모음</h3><div class="tiles tiles-v6">' + JUNG21.map(function(v, i){ return '<button class="tile' + (i === s6.v ? ' sel' : '') + '" data-act="s6-v" data-i="' + i + '">' + v + '</button>'; }).join('') + '</div>' +
-    '<h3 class="s6-row-label">받침 (안 넣어도 돼요)</h3><div class="tiles tiles-t6">' + JONG7.map(function(t, i){ return '<button class="tile' + (i === s6.t ? ' sel' : '') + '" data-act="s6-t" data-i="' + i + '">' + (t || '없음') + '</button>'; }).join('') + '</div>' +
+    '<div class="s6-row-head"><h3 class="s6-row-label">받침 (안 넣어도 돼요)</h3>' +
+      '<button class="s6-more" id="s6More" data-act="s6-more" aria-expanded="' + (s6.jongAll ? 'true' : 'false') + '">' + (s6.jongAll ? '대표 받침만' : '더 많은 받침 보기') + '</button></div>' +
+    '<div class="tiles tiles-t6" id="s6JongTiles">' + s6JongTilesHTML() + '</div>' +
     '<div class="s6-input-row">' +
       '<input id="s6ComboInput" class="s6-input" type="text" maxlength="12" lang="ko" autocomplete="off" placeholder="직접 글자나 단어도 넣어 봐요" aria-label="직접 글자나 단어 입력">' +
       '<button class="btn" data-act="s6-combo-set">추가</button>' +
@@ -2277,13 +2681,15 @@ function updateS6(){
   if(!root) return;
   const sc = document.getElementById('s6SlotC'); if(sc) sc.textContent = s6.c >= 0 ? CHO19[s6.c] : '?';
   const sv = document.getElementById('s6SlotV'); if(sv) sv.textContent = s6.v >= 0 ? JUNG21[s6.v] : '?';
-  const st = document.getElementById('s6SlotT'); if(st) st.textContent = JONG7[s6.t] || '–';
+  const st = document.getElementById('s6SlotT'); if(st) st.textContent = s6.t || '–';
   const made = s6Compose();
   const sr = document.getElementById('s6SlotR');
   if(sr){ sr.disabled = !made; sr.textContent = made || '?'; }
   root.querySelectorAll('.tile[data-act="s6-c"]').forEach(b => { b.classList.toggle('sel', Number(b.dataset.i) === s6.c); });
   root.querySelectorAll('.tile[data-act="s6-v"]').forEach(b => { b.classList.toggle('sel', Number(b.dataset.i) === s6.v); });
-  root.querySelectorAll('.tile[data-act="s6-t"]').forEach(b => { b.classList.toggle('sel', Number(b.dataset.i) === s6.t); });
+  root.querySelectorAll('.tile[data-act="s6-t"]').forEach(b => { b.classList.toggle('sel', (JONG_ALL[Number(b.dataset.i)] || '') === s6.t); });
+  const more = document.getElementById('s6More');
+  if(more){ more.textContent = s6.jongAll ? '대표 받침만' : '더 많은 받침 보기'; more.setAttribute('aria-expanded', s6.jongAll ? 'true' : 'false'); }
   const board = document.getElementById('s6Board');
   if(board) board.innerHTML = s6.board ? '<span class="s6-board-text">' + esc(s6.board) + '</span>' : '<span class="s6-board-empty">만든 글자가 여기에 모여요</span>';
   const big = document.getElementById('s6Big');
@@ -2295,8 +2701,8 @@ function updateS6(){
   if(badge){
     badge.classList.toggle('won', !s6.freeDraw && (s6Tries > 0 || s6.done));
     if(s6.freeDraw) badge.textContent = '🖍️ 마음대로 그려 보세요!';
-    else if(!s6.text) badge.textContent = '👆 말하거나 글자를 만들면 다섯 번 따라 쓸 수 있어요';
-    else if(s6.done) badge.textContent = '🌟 다섯 번 다 썼어요! 정말 멋져요!';
+    else if(!s6.text) badge.textContent = '👆 말하거나 글자를 만들면 ' + triesWord() + ' 따라 쓸 수 있어요';
+    else if(s6.done) badge.textContent = '🌟 ' + triesWord() + ' 다 썼어요! 정말 멋져요!';
     else if(s6Tries > 0) badge.textContent = '✍️ ' + s6Tries + '번 썼어요! 이어서 써 봐요!';
     else badge.textContent = '👆 손가락으로 천천히 따라 써 봐!';
   }
@@ -2313,23 +2719,33 @@ function mountS6Trace(){
   if(!s6.text && !s6.freeDraw) return;
   s6Trace = mountTrace({
     canvas: canvas, text: s6.freeDraw ? '' : s6.text, freeDraw: s6.freeDraw, id: null, done: false,
+    onLevel: function(level){
+      const b = document.getElementById('s6Badge');
+      if(!b || s6.freeDraw) return;
+      if(level === 'hint') b.textContent = guidePrompt('hint');
+      else if(level === 'faint') b.textContent = guidePrompt('faint');
+      else if(s6Tries > 0) b.textContent = '✍️ ' + s6Tries + '번 썼어요! 이어서 써 봐요!';
+      else b.textContent = '👆 손가락으로 천천히 따라 써 봐!';
+      b.classList.toggle('won', level !== 'strong' || s6Tries > 0);
+    },
     onTry: function(n){
       s6Tries = n;
       paintTries('s6Tries', n);
-      if(n >= MAX_TRIES) return;
+      if(n >= targetTries) return;
       const b = document.getElementById('s6Badge');
-      if(b){ b.textContent = '✨ ' + n + '번째 잘했어요! (' + n + '/5)'; b.classList.add('won'); }
+      if(b){ b.textContent = '✨ ' + n + '번째 잘했어요! (' + n + '/' + targetTries + ')'; b.classList.add('won'); }
       burstSparkles(document.getElementById('s6TraceCard'), 8);
     },
-    onHint: function(kind){
+    onHint: function(kind, cov, level){
       const b = document.getElementById('s6Badge');
       if(!b) return;
-      b.textContent = kind === 'more' ? '💪 조금만 더! 거의 다 됐어!' : '👆 글자 위를 천천히 따라 그려 봐!';
+      if(kind === 'more') b.textContent = '💪 조금만 더! 거의 다 됐어!';
+      else b.textContent = (level === 'hint' || level === 'faint') ? guidePrompt(level) : '👆 글자 위를 천천히 따라 그려 봐!';
     },
     onComplete: function(){
       s6.done = true;
       const b = document.getElementById('s6Badge');
-      if(b){ b.textContent = '🌟 다섯 번 다 썼어요! 정말 멋져요!'; b.classList.add('won'); }
+      if(b){ b.textContent = '🌟 ' + triesWord() + ' 다 썼어요! 정말 멋져요!'; b.classList.add('won'); }
       sfx.win();
       burstSparkles(document.getElementById('s6TraceCard'), 24);
       say('free_pass');
@@ -2457,10 +2873,46 @@ function openReward(r, celebrate){
   document.getElementById('rewardTitle').textContent = r.emoji + ' ' + r.name;
   document.getElementById('rewardCaption').textContent = r.caption;
   ov.hidden = false;
+  const box = ov.querySelector('.reward-box');
+  if(box){ box.classList.remove('pop'); void box.offsetWidth; if(celebrate) box.classList.add('pop'); }
   buildScene(r.kind, document.getElementById('rewardScene'));
   if(celebrate){
     setTimeout(()=>{ if(!ov.hidden && ov.dataset.n === String(r.n)) play('audio/phrase_4_reward.mp3'); }, 280);
   }
+}
+/* 보상 상자 열기 짧은 연출: 상자가 흔들리다 열리며 색종이가 쏟아지고 팡파레가 울린다 (음소거면 소리만 빠짐) */
+let giftTimer = null;
+function playGiftOpen(r, cb){
+  const el = document.getElementById('giftBurst');
+  if(!el){ if(cb) cb(); return; }
+  if(giftTimer){ clearTimeout(giftTimer); giftTimer = null; }
+  const stars = document.getElementById('giftStars');
+  if(stars){
+    stars.innerHTML = '';
+    const colors = ['#FF5D73','#FFB703','#8AC926','#4CC9F0','#B388FF','#FF8FAB','#FFF3B0'];
+    for(let i = 0; i < 34; i++){
+      const p = document.createElement('span');
+      p.className = 'confetti-piece';
+      p.style.setProperty('--x', (Math.random() * 100).toFixed(1) + '%');
+      p.style.setProperty('--c', colors[i % colors.length]);
+      p.style.setProperty('--d', (1.0 + Math.random() * 0.8).toFixed(2) + 's');
+      p.style.setProperty('--dl', (Math.random() * 0.25).toFixed(2) + 's');
+      p.style.setProperty('--r', (Math.random() * 720 - 360).toFixed(0) + 'deg');
+      stars.appendChild(p);
+    }
+  }
+  const label = document.getElementById('giftLabel');
+  if(label) label.textContent = r ? ('새 보상! ' + r.emoji + ' ' + r.name) : '새 보상이 열렸어요!';
+  const box = document.getElementById('giftBox');
+  if(box){ box.classList.remove('open'); void box.offsetWidth; box.classList.add('open'); }
+  el.hidden = false;
+  sfx.fanfare();
+  giftTimer = setTimeout(function(){
+    el.hidden = true;
+    if(stars) stars.innerHTML = '';
+    giftTimer = null;
+    if(cb) cb();
+  }, 1500);
 }
 function closeReward(){
   const ov = document.getElementById('rewardOverlay');
@@ -2625,8 +3077,10 @@ function sceneFireworks(el){
 }
 
 /* ======================= 부모님 ======================= */
+let parentConfirm = null;   /* null = 기본 화면, 'all' = 전체 초기화 확인, 1~5 = 그 단계 초기화 확인 */
 function openParent(){
-  renderParentBody(false);
+  parentConfirm = null;
+  renderParentBody();
   const ov = document.getElementById('parentOverlay');
   ov.hidden = false;
 }
@@ -2634,26 +3088,56 @@ function closeParent(){
   const ov = document.getElementById('parentOverlay');
   ov.hidden = true;
 }
-function renderParentBody(confirming){
+function renderParentBody(){
   const c = countAll();
   const body = document.getElementById('parentBody');
   if(!body) return;
-  if(confirming){
+  if(parentConfirm === 'all'){
     body.innerHTML =
       '<p class="pwarn">모은 스티커 ' + c + '개를 모두 지우고 처음부터 다시 할까요?</p>' +
       '<p class="pnote" style="text-align:center">이 단계는 되돌릴 수 없어요. (쓰던 횟수도 함께 지워져요)</p>' +
       '<button class="btn danger big" data-act="reset-yes" style="width:100%;margin-bottom:8px">네, 처음부터 다시 할게요</button>' +
       '<button class="btn big" data-act="reset-no" style="width:100%">아니요, 그대로 둘게요</button>';
-  } else {
-    const rows = STEP_META.map(m => '<li><span>' + m.n + '단계 ' + m.title + '</span><b>' + countStage(m.n) + ' / ' + m.total + '</b></li>').join('') +
-      '<li><span>6단계 자유 한글 놀이</span><b>연습 (스티커 없음)</b></li>';
-    body.innerHTML =
-      '<p class="ptotal">모은 스티커 <b>' + c + ' / ' + STICKERS.length + '</b></p>' +
-      '<ul class="plist">' + rows + '</ul>' +
-      '<button class="btn big" data-act="mute" style="width:100%;margin-bottom:8px">' + (muted ? '🔇 소리 켜기' : '🔊 소리 끄기') + '</button>' +
-      '<button class="btn danger big" data-act="reset-ask" style="width:100%;margin-bottom:8px">🗑️ 처음부터 다시 하기</button>' +
-      '<p class="pnote">누를 때마다 스티커가 자동으로 저장돼요. 1~3단계는 글자·단어를 다섯 번 따라 쓰면 스티커를 받아요. 소리 파일은 모두 앱 안에 들어 있어 인터넷 없이도 들려요. 6단계의 말하기(STT)·읽어 주기(TTS)는 기기의 한국어 음성 기능을 쓰며, 임의의 손글씨를 알아맞히는 기능은 없어요.</p>';
+    return;
   }
+  if(typeof parentConfirm === 'number'){
+    const st = parentConfirm;
+    const meta = STEP_META.find(function(m){ return m.n === st; });
+    const n = countStage(st);
+    body.innerHTML =
+      '<p class="pwarn">' + st + '단계 스티커 ' + n + '개를 지울까요?</p>' +
+      '<p class="pnote" style="text-align:center">' + (meta ? meta.title : '') + '만 처음으로 되돌려요. 다른 단계 스티커는 그대로 남아요.</p>' +
+      '<button class="btn danger big" data-act="reset-stage-yes" data-stage="' + st + '" style="width:100%;margin-bottom:8px">네, ' + st + '단계만 지울게요</button>' +
+      '<button class="btn big" data-act="reset-stage-no" style="width:100%">아니요, 그대로 둘게요</button>';
+    return;
+  }
+  const rows = STEP_META.map(function(m){
+    return '<li class="plist-row"><span>' + m.n + '단계 ' + m.title + '</span>' +
+      '<b>' + countStage(m.n) + ' / ' + m.total + '</b>' +
+      '<button class="mini-reset" data-act="reset-stage-ask" data-stage="' + m.n + '" aria-label="' + m.n + '단계 초기화">초기화</button></li>';
+  }).join('') +
+    '<li class="plist-row"><span>6단계 자유 한글 놀이</span><b>연습 (스티커 없음)</b><span class="mini-reset-space"></span></li>';
+  body.innerHTML =
+    '<p class="pver">한글 깨우기 <b>' + APP_VERSION + '</b></p>' +
+    '<p class="ptotal">모은 스티커 <b>' + c + ' / ' + STICKERS.length + '</b></p>' +
+    '<ul class="plist">' + rows + '</ul>' +
+    '<div class="p-sec">' +
+      '<h3 class="p-sec-title">음성 속도</h3>' +
+      '<div class="p-toggle" role="group" aria-label="음성 속도">' +
+        '<button class="p-opt' + (speechRate === 1.0 ? ' on' : '') + '" data-act="set-rate" data-rate="1.0" aria-pressed="' + (speechRate === 1.0) + '">보통 (1.0×)</button>' +
+        '<button class="p-opt' + (speechRate === 0.8 ? ' on' : '') + '" data-act="set-rate" data-rate="0.8" aria-pressed="' + (speechRate === 0.8) + '">느리게 (0.8×)</button>' +
+      '</div>' +
+    '</div>' +
+    '<div class="p-sec">' +
+      '<h3 class="p-sec-title">쓰기 횟수 <span class="p-lock">🔒 부모님 메뉴에서만 바꿔요</span></h3>' +
+      '<div class="p-toggle" role="group" aria-label="쓰기 횟수">' +
+        '<button class="p-opt' + (targetTries === 5 ? ' on' : '') + '" data-act="set-tries" data-tries="5" aria-pressed="' + (targetTries === 5) + '">5번</button>' +
+        '<button class="p-opt' + (targetTries === 3 ? ' on' : '') + '" data-act="set-tries" data-tries="3" aria-pressed="' + (targetTries === 3) + '">3번</button>' +
+      '</div>' +
+    '</div>' +
+    '<button class="btn big" data-act="mute" style="width:100%;margin-bottom:8px">' + (muted ? '🔇 소리 켜기' : '🔊 소리 끄기') + '</button>' +
+    '<button class="btn danger big" data-act="reset-ask" style="width:100%;margin-bottom:8px">🗑️ 처음부터 다시 하기</button>' +
+    '<p class="pnote">누를 때마다 스티커가 자동으로 저장돼요. 1~3단계는 글자·단어를 ' + triesWord() + ' 따라 쓰면 스티커를 받아요. 소리 파일은 모두 앱 안에 들어 있어 인터넷 없이도 들려요. 6단계의 말하기(STT)·읽어 주기(TTS)는 기기의 한국어 음성 기능을 쓰며, 임의의 손글씨를 알아맞히는 기능은 없어요.</p>';
 }
 function clearAllProgress(){
   try{
@@ -2665,6 +3149,50 @@ function clearAllProgress(){
     del.forEach(k => localStorage.removeItem(k));
   }catch(e){}
 }
+/* 단계 하나만 초기화: 그 단계 스티커와 쓰던 횟수만 지우고, 보상 열림 표시는 남은 스티커 수에 맞춰 다시 계산 */
+function resetStageProgress(st){
+  try{
+    STICKERS.filter(function(s){ return s.stage === st; }).forEach(function(s){ lsDel(KEY_ST(s.id)); lsDel(KEY_TC(s.id)); });
+    const del = [];
+    for(let i = 0; i < localStorage.length; i++){
+      const k = localStorage.key(i);
+      if(k && k.indexOf('hk_tc_s' + st + '-') === 0) del.push(k);
+    }
+    del.forEach(function(k){ localStorage.removeItem(k); });
+  }catch(e){}
+  reconcileRewards();
+  if(screen === 'home') renderHome(); else refreshCounts();
+}
+function setSpeechRate(rate){
+  speechRate = (Number(rate) === 0.8) ? 0.8 : 1.0;
+  lsSet(KEY_RATE, speechRate === 0.8 ? '0.8' : '1.0');
+  renderParentBody();
+}
+function setTargetTries(t){
+  targetTries = (Number(t) === 3) ? 3 : 5;
+  lsSet(KEY_TRIES, String(targetTries));
+  if(targetTries === 3){
+    /* 5번 모드에서 이미 3번 이상 썼지만 아직 스티커를 못 받은 글자는 바로 스티커를 받는다 */
+    try{
+      const del = [];
+      for(let i = 0; i < localStorage.length; i++){
+        const k = localStorage.key(i);
+        if(k && k.indexOf('hk_tc_') === 0){
+          const v = parseInt(localStorage.getItem(k) || '0', 10);
+          if(v >= 3){
+            const id = k.slice('hk_tc_'.length);
+            if(stickerById(id) && !has(id)) lsSet(KEY_ST(id), '1');
+            del.push(k);
+          }
+        }
+      }
+      del.forEach(function(k){ localStorage.removeItem(k); });
+    }catch(e){}
+    reconcileRewards();
+  }
+  renderParentBody();
+  if(screen === 'home') renderHome(); else showScreen(screen);
+}
 function toggleMute(){
   muted = !muted;
   lsSet(KEY_MUTE, muted ? '1' : '0');
@@ -2674,7 +3202,7 @@ function toggleMute(){
   }
   updateMuteUI();
   const pov = document.getElementById('parentOverlay');
-  if(pov && !pov.hidden) renderParentBody(false);
+  if(pov && !pov.hidden) renderParentBody();
   sfx.tap();
 }
 
@@ -2744,15 +3272,42 @@ document.addEventListener('click', function(e){
   if(act === 'mute'){ toggleMute(); return; }
   if(act === 'parent'){ sfx.tap(); openParent(); return; }
   if(act === 'close-parent'){ closeParent(); return; }
-  if(act === 'reset-ask'){ sfx.tap(); renderParentBody(true); return; }
-  if(act === 'reset-no'){ renderParentBody(false); return; }
+  if(act === 'reset-ask'){ sfx.tap(); parentConfirm = 'all'; renderParentBody(); return; }
+  if(act === 'reset-no'){ parentConfirm = null; renderParentBody(); return; }
   if(act === 'reset-yes'){
     clearAllProgress();
     closeParent();
-    s2 = { c:-1, v:-1, last:-1, busy:false, tok:0 };
-    s3 = { i:0 }; s4 = { i:0 }; s5 = { i:0, locked:false };
+    parentConfirm = null;
+    s1.idx = 0; s2 = { c:-1, v:-1, last:-1, busy:false, tok:0 };
+    s3 = { i:0 }; s4 = { i:0, heard:{} };
+    s5 = { i:0, round:0, order:[], optOrder:[], ans:[], wrong:[], locked:false, doneAll:false };
     showScreen('home');
     showToast('<span class="toast-text">처음부터 다시 시작해요!</span>', 'hint');
+    return;
+  }
+  if(act === 'reset-stage-ask'){
+    const st = Number(t.dataset.stage);
+    if(st >= 1 && st <= 5){ sfx.tap(); parentConfirm = st; renderParentBody(); }
+    return;
+  }
+  if(act === 'reset-stage-no'){ parentConfirm = null; renderParentBody(); return; }
+  if(act === 'reset-stage-yes'){
+    const st = Number(t.dataset.stage);
+    parentConfirm = null;
+    resetStageProgress(st);
+    renderParentBody();
+    closeParent();
+    showToast('<span class="toast-text">' + st + '단계를 처음부터 다시 해요!</span>', 'hint');
+    return;
+  }
+  if(act === 'set-rate'){
+    setSpeechRate(Number(t.dataset.rate));
+    sfx.tap();
+    return;
+  }
+  if(act === 'set-tries'){
+    setTargetTries(Number(t.dataset.tries));
+    sfx.tap();
     return;
   }
   if(act === 'reward'){
@@ -2797,7 +3352,13 @@ document.addEventListener('click', function(e){
     playStrokeOrder(svg);
     return;
   }
-  if(act === 's1-prev'){ if(s1.idx > 0) changeS1(s1.idx - 1); return; }
+  if(act === 's1-prev'){
+    /* 탭 안에서만 뒤로: 탭의 첫 글자(1/5)에서는 움직이지 않는다 */
+    const cur = LETTERS[s1.idx];
+    const inTab = LETTERS.filter(x => x.tab === cur.tab);
+    if(inTab.indexOf(cur) > 0) changeS1(s1.idx - 1);
+    return;
+  }
   if(act === 's1-next'){
     if(s1.idx < LETTERS.length - 1) changeS1(s1.idx + 1);
     else { sfx.tap(); showScreen('s2'); }
@@ -2872,7 +3433,7 @@ document.addEventListener('click', function(e){
   }
   if(act === 's3-next'){
     if(s3.i < WORDS.length - 1){ s3.i++; renderStage3(); setTimeout(function(){ if(screen === 's3') playWord3(true); }, 240); }
-    else { sfx.tap(); showScreen('s5'); }
+    else { sfx.tap(); showScreen('s4'); }
     return;
   }
   if(act === 's3-clear'){
@@ -2884,12 +3445,19 @@ document.addEventListener('click', function(e){
   /* ---------- 4단계 ---------- */
   if(act === 's4-say'){ playSent4(); return; }
   if(act === 's4-done'){
-    if(screen === 's4' && !has('s4-' + s4.i)){
-      addSticker('s4-' + s4.i, 3800);
-      sfx.win();
-      say('s4_pass');
-      renderStage4();
+    if(screen !== 's4') return;
+    const sid = 's4-' + s4.i;
+    if(has(sid)) return;
+    /* 들어 보기 한 번 없이는 버튼이 열리지 않는다 (연타 방지). 소리가 꺼져 있으면 바로 열린다 */
+    if(!s4CanFinish()){
+      showToast('<span class="toast-text">먼저 🔊 들어 보기를 눌러 봐!</span>', 'hint');
+      sfx.oops();
+      return;
     }
+    addSticker(sid, 3800);
+    sfx.win();
+    say('s4_pass');
+    renderStage4();
     return;
   }
   if(act === 's4-prev'){
@@ -2904,51 +3472,70 @@ document.addEventListener('click', function(e){
 
   /* ---------- 5단계 ---------- */
   if(act === 's5-play'){
-    if(s5.i < QUIZ.length){ sfx.tap(); play(QUIZ[s5.i].audio); }
+    if(s5.i < QUIZ.length && !s5.doneAll){ sfx.tap(); play(QUIZ[s5.order[s5.i]].audio); }
     return;
   }
   if(act === 's5-pick'){
-    if(s5.locked || s5.i >= QUIZ.length) return;
+    if(s5.locked || s5.i >= QUIZ.length || s5.doneAll) return;
+    const pos = s5.i, qIdx = s5.order[pos], q = QUIZ[qIdx];
     const wi = Number(t.dataset.w);
-    const q = QUIZ[s5.i];
     if(wi === q.a){
+      s5.ans[pos] = 'right';
       s5.locked = true;
       t.classList.add('right');
       const wordEl = t.querySelector('.opt-word');
       if(wordEl) wordEl.hidden = false;
-      document.querySelectorAll('#quizOptions .opt').forEach(b => { if(b !== t) b.classList.add('dim'); });
+      document.querySelectorAll('#quizOptions .opt').forEach(b => { b.disabled = true; if(b !== t) b.classList.add('dim'); });
       const msg = document.getElementById('quizMsg');
-      if(msg) msg.textContent = '정답은 \'' + WORDS[wi].w + '\'!';
+      if(msg) msg.textContent = '정답은 \'' + WORDS[wi].w + '\'';
       sfx.win();
-      addSticker('s5-' + s5.i, 4400);
-      const row = document.getElementById('s5NextRow');
-      if(row) row.hidden = false;
-      const qi = s5.i;
-      setTimeout(function(){ if(screen === 's5' && s5.i === qi && s5.locked) say('s5_right'); }, 350);
+      const sid = 's5-' + qIdx;
+      if(!has(sid)) addSticker(sid, 4400);
+      setNextHot(true);
+      const at = pos;
+      setTimeout(function(){ if(screen === 's5' && s5.i === at && s5.locked) say('s5_right'); }, 350);
     } else {
+      if((s5.wrong[pos] || []).indexOf(wi) < 0) s5.wrong[pos].push(wi);
       t.classList.add('wrong');
       t.disabled = true;
       sfx.oops();
       play('audio/phrase_3_oops.mp3');
       const msg = document.getElementById('quizMsg');
       if(msg) msg.textContent = '아쉬워요! 다시 들어 볼까요?';
-      const qi = s5.i;
-      setTimeout(function(){ if(screen === 's5' && s5.i === qi && !s5.locked) play(q.audio); }, 2500);
+      const at = pos;
+      setTimeout(function(){ if(screen === 's5' && s5.i === at && !s5.locked) play(q.audio); }, 2500);
     }
     return;
   }
   if(act === 's5-next'){
-    if(s5.locked && s5.i < QUIZ.length){
-      sfx.tap();
-      nextQuizAfter(s5.i);
+    if(s5.i >= QUIZ.length || s5.doneAll) return;
+    sfx.tap();
+    if(s5.i >= QUIZ.length - 1){
+      s5.i = QUIZ.length; s5.locked = false;
+      renderStage5();
+      return;
     }
+    s5.i++;
+    s5.locked = s5.ans[s5.i] === 'right';
+    renderStage5();
+    const at = s5.i;
+    setTimeout(function(){ if(screen === 's5' && s5.i === at && !s5.locked) play(QUIZ[s5.order[at]].audio); }, 420);
+    return;
+  }
+  if(act === 's5-prev'){
+    if(s5.i <= 0 || s5.i >= QUIZ.length || s5.doneAll) return;
+    sfx.tap();
+    s5.i--;
+    s5.locked = s5.ans[s5.i] === 'right';
+    renderStage5();
+    const at = s5.i;
+    setTimeout(function(){ if(screen === 's5' && s5.i === at && !s5.locked) play(QUIZ[s5.order[at]].audio); }, 260);
     return;
   }
   if(act === 's5-again'){
+    /* 판을 통째로 새로 시작: 문제 순서와 보기 순서를 다시 섞고, i·정답 기록을 0으로 돌린다 (스티커는 그대로) */
     sfx.tap();
-    s5 = { i: 0, locked: false };
-    renderStage5();
-    setTimeout(function(){ if(screen === 's5') play(QUIZ[0].audio); }, 420);
+    startQuizRound();
     return;
   }
 
@@ -2993,11 +3580,20 @@ document.addEventListener('click', function(e){
     sfx.tap();
     return;
   }
+  if(act === 's6-more'){
+    /* 받침 확장 토글: 캔버스에 쓰던 그림은 그대로 두고 받침 버튼 줄만 다시 그린다 */
+    s6.jongAll = !s6.jongAll;
+    sfx.tap();
+    const host = document.getElementById('s6JongTiles');
+    if(host) host.innerHTML = s6JongTilesHTML();
+    updateS6();
+    return;
+  }
   if(act === 's6-c' || act === 's6-v' || act === 's6-t'){
     const i = Number(t.dataset.i);
     if(act === 's6-c') s6.c = (s6.c === i ? -1 : i);
     else if(act === 's6-v') s6.v = (s6.v === i ? -1 : i);
-    else s6.t = i;
+    else { const j = JONG_ALL[i] || ''; s6.t = (j === s6.t) ? '' : j; }
     sfx.tap();
     updateS6();
     const made = s6Compose();

@@ -1,7 +1,7 @@
 // sw.js — 한글 깨우기 서비스 워커 (앱 셸 + 오디오 전체 오프라인 캐시)
 //
 // 캐시 대상: 이 앱의 정적 파일 전부
-//   index.html, manifest.json, 아이콘 3종, audio/*.mp3 106개 (letter 40 · guide 17 · syl 24 · word 12 · sent 8 · phrase 5)
+//   index.html, manifest.json, 아이콘 3종, audio/*.mp3 114개 (letter 40 · guide 25 · syl 24 · word 12 · sent 8 · phrase 5)
 //   → 상대 경로 './' 로 저장하므로 저장소가 어느 주소에 올라가도 그 하위 경로(scope) 안에서만 동작한다.
 // 캐시하지 않음: 이 앱 범위 밖 요청 · 다른 출처 요청 · GET 이외의 요청.
 // 정책:
@@ -10,7 +10,7 @@
 //   · fetch    — 페이지 이동은 네트워크 우선(실패 시 캐시된 index.html),
 //                정적 파일은 캐시 우선 + 뒤에서 갱신(stale-while-revalidate)
 
-const CACHE_VERSION = 'v1.1.0';
+const CACHE_VERSION = 'v1.2.0';
 const CACHE_NAME = `hangul-kkaeugi-shell-${CACHE_VERSION}`;
 const SCOPE_URL = new URL('./', self.location.href);
 
@@ -38,6 +38,14 @@ const APP_SHELL = [
   './audio/guide_15.mp3',
   './audio/guide_16.mp3',
   './audio/guide_17.mp3',
+  './audio/guide_18.mp3',
+  './audio/guide_19.mp3',
+  './audio/guide_20.mp3',
+  './audio/guide_21.mp3',
+  './audio/guide_22.mp3',
+  './audio/guide_23.mp3',
+  './audio/guide_24.mp3',
+  './audio/guide_25.mp3',
   './audio/letter_01.mp3',
   './audio/letter_02.mp3',
   './audio/letter_03.mp3',
